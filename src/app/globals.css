@@ -239,3 +239,131 @@
   --glass-bg: rgba(10, 14, 39, 0.85);
   --glass-border: rgba(255, 255, 255, 0.08);
 }
+
+/* ─── オープニングの映像（トップページを開いたときに1回だけ） ─── */
+.intro-root { display: none; }
+html[data-intro] .intro-root {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  cursor: pointer;
+  background:
+    radial-gradient(60% 75% at 74% 58%, rgba(44, 24, 92, 0.75), transparent 70%),
+    radial-gradient(70% 80% at 88% 8%, rgba(12, 14, 96, 0.8), transparent 70%),
+    #060917;
+}
+html[data-intro] .loading-screen { display: none; }
+/* 流れている間は、裏の惑星とマスコットを最初の位置で止めておく */
+html[data-intro] [data-hero] * { animation-play-state: paused !important; }
+
+.intro-root > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+}
+.intro-root[data-phase='film'] > canvas { opacity: 1; }
+
+/* 準備に時間がかかるときだけ出る、光の粒が回る輪 */
+.intro-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  border: 1px solid rgba(160, 180, 255, 0.22);
+  border-radius: 50%;
+  opacity: 0;
+  animation: intro-in 0.5s ease-out 0.7s forwards, intro-turn 1.4s linear infinite;
+}
+.intro-ring::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: #fff3dc;
+  box-shadow: 0 0 10px 3px rgba(255, 214, 150, 0.7);
+}
+.intro-root:not([data-phase='wait']) .intro-ring { display: none; }
+
+.intro-skip {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(8, 10, 30, 0.35);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s, visibility 0.4s, color 0.2s, border-color 0.2s;
+}
+.intro-skip[data-on] { opacity: 1; visibility: visible; }
+.intro-skip:hover { color: #fff; border-color: rgba(255, 255, 255, 0.55); }
+
+/* 映像を動かせない端末のための短い版 */
+.intro-short { display: none; }
+.intro-root[data-phase='short'] .intro-short {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.intro-title {
+  width: min(76vw, 900px);
+  aspect-ratio: 2045 / 340;
+  background: url('/images/intro/title.webp') left center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 14px rgba(255, 214, 160, 0.45));
+  animation: intro-write 1.5s cubic-bezier(0.4, 0.1, 0.4, 1) 0.25s both;
+}
+.intro-title-2 { display: none; }
+.intro-short img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(30vw, 190px);
+  animation: intro-float 2.7s ease-out both;
+}
+@media (max-aspect-ratio: 25/27) {
+  .intro-root[data-phase='short'] .intro-short { flex-direction: column; gap: 1.5vw; }
+  .intro-title {
+    width: 80vw;
+    max-width: 640px;
+    aspect-ratio: 1047 / 340;
+    background-size: 195.32% 100%;
+    animation-duration: 0.8s;
+  }
+  .intro-title-2 {
+    display: block;
+    width: 76.25vw;
+    max-width: 610px;
+    aspect-ratio: 998 / 340;
+    background-size: 204.9% 100%;
+    background-position: right center;
+    animation-delay: 1s;
+  }
+}
+@keyframes intro-in { to { opacity: 1; } }
+@keyframes intro-turn { to { transform: rotate(360deg); } }
+@keyframes intro-write {
+  from { clip-path: inset(-20% 100% -20% 0); }
+  to { clip-path: inset(-20% -2% -20% 0); }
+}
+@keyframes intro-float {
+  from { opacity: 0; transform: translate(-190%, -150%) rotate(-16deg) scale(0.8); }
+  25% { opacity: 1; }
+  to { opacity: 1; transform: translate(60%, -178%) rotate(8deg) scale(1); }
+}

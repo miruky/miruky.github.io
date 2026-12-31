@@ -129,6 +129,7 @@ export default function QiitaSidebar() {
     /* ─── Single container: sidebar + toggle move together ─── */
     /* Using `x` (transform) instead of `left` → GPU-accelerated, zero layout shift */
     <motion.div
+      data-hero="side"
       className="fixed left-0 top-0 h-screen z-50 flex"
       style={{ width: SIDEBAR_W + TOGGLE_W }}
       animate={{ x: isOpen ? 0 : -SIDEBAR_W }}

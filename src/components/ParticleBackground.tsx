@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { afterIntro, introActive } from '@/lib/intro/gate';
 
 interface Particle {
   x: number;
@@ -100,13 +101,15 @@ export default function ParticleBackground() {
       if (running) animationId = requestAnimationFrame(draw);
       else cancelAnimationFrame(animationId);
     });
-    io.observe(canvas);
+    if (introActive()) draw(performance.now());
+    const cancelWait = afterIntro(() => io.observe(canvas));
 
     window.addEventListener('resize', handleResize);
 
     return () => {
       running = false;
       cancelAnimationFrame(animationId);
+      cancelWait();
       io.disconnect();
       window.removeEventListener('resize', handleResize);
     };

@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import AnalyticsTracker from '@/components/AnalyticsTracker';
 import QiitaSidebar from '@/components/QiitaSidebar';
 import LoadingScreen from '@/components/LoadingScreen';
+import { INTRO_HEAD } from '@/lib/intro/gate';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -74,6 +75,7 @@ export default function RootLayout({
           content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://qiita-user-contents.imgix.net https://avatars.githubusercontent.com https://img.shields.io data: blob:; connect-src 'self' blob: https://qiita.com https://api.github.com https://zenn.dev; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://api.github.com; upgrade-insecure-requests;"
         />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_HEAD }} />
         <link rel="alternate" type="application/rss+xml" title="mirukyのIT備忘録 RSS" href="/feed.xml" />
       </head>
       <body className="min-h-screen flex flex-col font-sans">
@@ -82,7 +84,7 @@ export default function RootLayout({
           <AnalyticsTracker />
           <Header />
           <QiitaSidebar />
-          <main className="flex-grow">{children}</main>
+          <main className="flex-grow overflow-x-clip">{children}</main>
           <Footer />
         </Providers>
       </body>

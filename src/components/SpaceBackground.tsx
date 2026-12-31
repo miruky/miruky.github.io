@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { afterIntro, introActive } from '@/lib/intro/gate';
 import { createNebulaLayer, type Blob as NebulaBlob } from '@/lib/nebulaLayer';
 
 interface Star {
@@ -599,7 +600,7 @@ export default function SpaceBackground() {
 
     resize();
 
-    // 画面に見えている間だけ描く
+    // 画面に見えている間だけ描く。オープニングの映像の間は、1枚だけ描いて休む
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting === running) return;
       running = entry.isIntersecting;
@@ -607,7 +608,8 @@ export default function SpaceBackground() {
       if (running) animId = requestAnimationFrame(draw);
       else cancelAnimationFrame(animId);
     });
-    io.observe(canvas.parentElement ?? canvas);
+    if (introActive()) draw(performance.now());
+    const cancelWait = afterIntro(() => io.observe(canvas.parentElement ?? canvas));
 
     let resizeTimer = 0;
     const onResize = () => {
@@ -621,6 +623,7 @@ export default function SpaceBackground() {
       running = false;
       cancelAnimationFrame(animId);
       window.clearTimeout(resizeTimer);
+      cancelWait();
       io.disconnect();
       nebulaLayer?.dispose();
       window.removeEventListener('resize', onResize);
@@ -628,7 +631,7 @@ export default function SpaceBackground() {
   }, []);
 
   return (
-    <div className="absolute inset-0 overflow-hidden" style={{ zIndex: 0, isolation: 'isolate' }}>
+    <div data-hero="bg" className="absolute inset-0 overflow-hidden" style={{ zIndex: 0, isolation: 'isolate' }}>
       <canvas ref={canvasRef} className="absolute inset-0" />
       <canvas ref={nebulaRef} className="absolute inset-0" />
       <canvas ref={starRef} className="absolute inset-0" />

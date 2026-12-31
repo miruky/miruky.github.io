@@ -92,6 +92,7 @@ export default function HeroSection() {
       {planets.map((p) => (
         <motion.div
           key={p.name}
+          data-hero={p.name}
           className={`absolute pointer-events-none ${p.size}`}
           style={{ ...p.style, opacity: p.opacity }}
           initial={{ opacity: 0, scale: 0.6 }}
@@ -114,6 +115,8 @@ export default function HeroSection() {
           <img
             src={p.src}
             alt=""
+            width={500}
+            height={500}
             className="w-full h-auto rounded-full"
             style={{
               animation: p.spin ? `planet-spin ${p.spin}s linear infinite` : undefined,
@@ -131,6 +134,7 @@ export default function HeroSection() {
       {/* Content */}
       <div className="relative z-10 section-container text-center">
         <motion.div
+          data-hero="panel"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
@@ -223,6 +227,7 @@ export default function HeroSection() {
 
       {/* Scroll indicator */}
       <motion.div
+        data-hero="scroll"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.6 }}
@@ -237,18 +242,21 @@ export default function HeroSection() {
         </motion.div>
       </motion.div>
 
-      {/* Mascot - happy jumping */}
+      {/* Mascot - オープニングで銀河に飛び込んだ、宇宙服のmiruky */}
       <motion.div
+        data-hero="mascot"
         initial={{ opacity: 0, x: 40, y: 20 }}
         animate={{ opacity: 1, x: 0, y: 0 }}
         transition={{ delay: 1, duration: 0.8, ease: 'easeOut' }}
-        className="absolute bottom-20 right-8 md:right-16 lg:right-24 hidden md:block pointer-events-none"
+        className="absolute bottom-20 md:right-6 xl:right-12 2xl:right-24 hidden md:block pointer-events-none"
       >
         <div className="mascot-bounce">
           <img
-            src="/images/mascot/mascot-happy.webp"
+            src="/images/mascot/mascot-space.webp"
             alt=""
-            className="w-24 lg:w-32 h-auto drop-shadow-lg opacity-90"
+            width={708}
+            height={708}
+            className="w-20 lg:w-28 h-auto drop-shadow-lg opacity-90"
           />
         </div>
       </motion.div>

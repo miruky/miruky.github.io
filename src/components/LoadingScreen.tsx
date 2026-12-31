@@ -2,12 +2,21 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { introActive } from '@/lib/intro/gate';
 
 export default function LoadingScreen() {
   const [isVisible, setIsVisible] = useState(true);
   const [progress, setProgress] = useState(0);
+  const [replaced, setReplaced] = useState(false);
 
   useEffect(() => {
+    // トップページでは、オープニングの映像が代わりを務める
+    if (introActive()) {
+      sessionStorage.setItem('site-loaded', '1');
+      setReplaced(true);
+      return;
+    }
+
     // セッション内で既にロード済みならスキップ
     if (typeof window !== 'undefined' && sessionStorage.getItem('site-loaded')) {
       setIsVisible(false);
@@ -31,6 +40,8 @@ export default function LoadingScreen() {
     return () => clearInterval(timer);
   }, []);
 
+  if (replaced) return null;
+
   return (
     <AnimatePresence>
       {isVisible && (
@@ -38,7 +49,7 @@ export default function LoadingScreen() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-white dark:bg-dark-900"
+          className="loading-screen fixed inset-0 z-[200] flex flex-col items-center justify-center bg-white dark:bg-dark-900"
         >
           <motion.img
             src="/images/icon-192.png"
