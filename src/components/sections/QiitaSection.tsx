@@ -40,7 +40,8 @@ export default function QiitaSection() {
       <div className="absolute bottom-8 left-4 md:left-12 hidden md:block pointer-events-none z-10">
         <div className="mascot-float" style={{ animationDelay: '1s' }}>
           <img
-            src="/images/mascot/mascot-reading.png"
+            src="/images/mascot/mascot-reading.webp"
+            loading="lazy"
             alt=""
             className="w-20 lg:w-28 h-auto drop-shadow-md opacity-75"
           />

@@ -41,7 +41,7 @@ export default function LoadingScreen() {
           className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-white dark:bg-dark-900"
         >
           <motion.img
-            src="/images/icon.png"
+            src="/images/icon-192.png"
             alt="miruky"
             className="w-16 h-16 rounded-2xl mb-8 shadow-lg"
             initial={{ scale: 0.7, opacity: 0 }}

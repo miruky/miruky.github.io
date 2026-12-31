@@ -2,7 +2,7 @@
 
 import { siteConfig } from '@/data/config';
 import { FaGithub, FaEnvelope, FaPaperPlane } from 'react-icons/fa';
-import { FaXTwitter } from 'react-icons/fa6';
+import { FaDev, FaXTwitter } from 'react-icons/fa6';
 import { SiQiita, SiZenn } from 'react-icons/si';
 import { motion } from 'framer-motion';
 
@@ -34,6 +34,13 @@ const socialLinks = [
     href: 'https://zenn.dev/miruky',
     color: 'hover:text-[#3EA8FF]',
     description: '技術記事・知見の共有',
+  },
+  {
+    name: 'dev.to',
+    icon: FaDev,
+    href: 'https://dev.to/miruky',
+    color: 'hover:text-white',
+    description: '英語の技術記事',
   },
 ];
 

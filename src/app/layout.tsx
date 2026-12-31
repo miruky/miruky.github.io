@@ -10,21 +10,18 @@ import LoadingScreen from '@/components/LoadingScreen';
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
   display: 'swap',
   variable: '--font-inter',
 });
 
 const notoSansJP = Noto_Sans_JP({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-noto-sans-jp',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
   display: 'swap',
   variable: '--font-jetbrains-mono',
 });
@@ -59,8 +56,8 @@ export const metadata: Metadata = {
     follow: true,
   },
   icons: {
-    icon: '/images/icon.png',
-    apple: '/images/icon.png',
+    icon: '/images/icon-192.png',
+    apple: '/images/icon-192.png',
   },
 };
 

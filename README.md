@@ -2,7 +2,7 @@
 
 [![Deploy to GitHub Pages](https://github.com/miruky/miruky.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/miruky/miruky.github.io/actions/workflows/deploy.yml)
 
-AWS 全冠エンジニア **miruky** のポートフォリオサイト・技術ブログ・学習プラットフォームです。
+AWS認定14資格を持つエンジニア **miruky** のポートフォリオサイト・技術ブログ・学習プラットフォームです。
 
 **URL**: [https://miruky.github.io](https://miruky.github.io)
 
@@ -22,7 +22,7 @@ AWS 全冠エンジニア **miruky** のポートフォリオサイト・技術�
 - **About**: 自己紹介セクション
 - **Skills**: 技術スキル一覧（カテゴリ別）
 - **Career**: 経歴・キャリアタイムライン
-- **Certifications**: 保有資格一覧（AWS 全冠含む）
+- **Certifications**: 保有資格一覧（AWS認定14資格を含む）
 - **Projects**: 個人開発プロジェクト紹介
 - **Qiita / Zenn**: 最新記事の自動取得・プレビュー
 - **Contact**: SNS リンク・連絡先
@@ -92,7 +92,7 @@ AWS 全冠エンジニア **miruky** のポートフォリオサイト・技術�
 - **単語フラッシュカード**: スワイプ式暗記カード
 
 ### コンタクト (`/contact/`)
-- GitHub / Qiita / X (Twitter) / Zenn / メールへのリンク集
+- GitHub / Qiita / X (Twitter) / Zenn / dev.to / メールへのリンク集
 
 ### サイト内検索
 - **Pagefind** による静的サイト全文検索

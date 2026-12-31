@@ -397,7 +397,7 @@ export default function TypingGame({ onBack }: { onBack?: () => void }) {
     return { score: g.score, accuracy, kpm, maxStreak: g.maxStreak, totalKeys, grade, elapsed, wordsCleared: g.wordsCleared, correct: g.correct, miss: g.miss };
   }, [timeLeft]);
 
-  const mascotSrc = `/images/mascot/mascot-${mascot}.png`;
+  const mascotSrc = `/images/mascot/mascot-${mascot}.webp`;
 
   // =============== RENDER ===============
 
@@ -414,7 +414,7 @@ export default function TypingGame({ onBack }: { onBack?: () => void }) {
 
         <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }} className="mb-8">
           <div className="mascot-bounce inline-block">
-            <img src="/images/mascot/mascot-happy.png" alt="miruky" className="w-28 h-auto mx-auto drop-shadow-lg" />
+            <img src="/images/mascot/mascot-happy.webp" alt="miruky" className="w-28 h-auto mx-auto drop-shadow-lg" />
           </div>
         </motion.div>
 

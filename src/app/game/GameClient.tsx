@@ -36,7 +36,7 @@ export default function GameClient() {
             className="mb-10"
           >
             <div className="mascot-bounce inline-block">
-              <img src="/images/mascot/mascot-happy.png" alt="" className="w-24 h-auto mx-auto drop-shadow-lg" />
+              <img src="/images/mascot/mascot-happy.webp" alt="" className="w-24 h-auto mx-auto drop-shadow-lg" />
             </div>
           </motion.div>
 

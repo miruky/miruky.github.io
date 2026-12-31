@@ -86,7 +86,7 @@ export default function TypingResultScreen({
         {/* Mascot */}
         <div className="mb-4">
           <div className={r.grade === 'SS' || r.grade === 'S' || r.grade === 'A' ? 'mascot-bounce inline-block' : 'mascot-float inline-block'}>
-            <img src={`/images/mascot/mascot-${gradeMascot}.png`} alt="" className="w-20 h-auto mx-auto drop-shadow-md" />
+            <img src={`/images/mascot/mascot-${gradeMascot}.webp`} alt="" className="w-20 h-auto mx-auto drop-shadow-md" />
           </div>
           <p className="text-slate-400 text-sm mt-2">{gradeMsg}</p>
         </div>

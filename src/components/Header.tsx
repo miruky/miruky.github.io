@@ -53,7 +53,7 @@ export default function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group shrink-0">
             <Image
-              src="/images/icon.png"
+              src="/images/icon-192.png"
               alt="miruky"
               width={32}
               height={32}

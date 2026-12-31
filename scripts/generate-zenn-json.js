@@ -1,5 +1,5 @@
 /**
- * Build-time script: fetch Zenn articles via public API
+ * Build-time script: fetch Zenn articles and books via public API
  * and write to public/data/zenn-articles.json
  */
 const fs = require('fs');
@@ -7,7 +7,32 @@ const path = require('path');
 
 const USER_ID = 'miruky';
 const ZENN_API = 'https://zenn.dev/api/articles';
+const ZENN_BOOKS_API = 'https://zenn.dev/api/books';
 const OUT_DIR = path.join(process.cwd(), 'public/data');
+
+async function fetchBooks() {
+  const books = [];
+  let page = 1;
+  while (page) {
+    const res = await fetch(
+      `${ZENN_BOOKS_API}?username=${USER_ID}&order=latest&page=${page}`
+    );
+    if (!res.ok) throw new Error(`Zenn Books API error: ${res.status}`);
+    const json = await res.json();
+    books.push(...(json.books || []));
+    page = json.next_page;
+  }
+  return books
+    .map((b) => ({
+      id: b.id,
+      title: b.title,
+      slug: b.slug,
+      url: `https://zenn.dev${b.path || `/${USER_ID}/books/${b.slug}`}`,
+      liked_count: b.liked_count || 0,
+      published_at: b.published_at,
+    }))
+    .sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+}
 
 async function main() {
   if (!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -41,6 +66,8 @@ async function main() {
     }
   }
 
+  const books = await fetchBooks();
+
   // Compute stats
   const totalLikes = allArticles.reduce((s, a) => s + (a.liked_count || 0), 0);
 
@@ -61,8 +88,10 @@ async function main() {
 
   const output = {
     articles: slim,
+    books,
     stats: {
       articleCount: allArticles.length,
+      bookCount: books.length,
       totalLikes,
     },
     updatedAt: new Date().toISOString(),
@@ -71,7 +100,7 @@ async function main() {
   const outPath = path.join(OUT_DIR, 'zenn-articles.json');
   fs.writeFileSync(outPath, JSON.stringify(output));
   console.log(
-    `Generated zenn-articles.json (${allArticles.length} articles, ${totalLikes} likes)`
+    `Generated zenn-articles.json (${allArticles.length} articles, ${books.length} books, ${totalLikes} likes)`
   );
 }
 
@@ -80,7 +109,8 @@ main().catch((err) => {
   // Don't fail the build — write empty fallback
   const fallback = {
     articles: [],
-    stats: { articleCount: 0, totalLikes: 0 },
+    books: [],
+    stats: { articleCount: 0, bookCount: 0, totalLikes: 0 },
     updatedAt: new Date().toISOString(),
   };
   fs.mkdirSync(OUT_DIR, { recursive: true });

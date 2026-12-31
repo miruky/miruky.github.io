@@ -55,6 +55,7 @@ async function main() {
   // Compute stats
   const totalLikes = allArticles.reduce((s, a) => s + a.likes_count, 0);
   const totalStocks = allArticles.reduce((s, a) => s + a.stocks_count, 0);
+  const maxLikes = allArticles.reduce((m, a) => Math.max(m, a.likes_count), 0);
   const contrib = allArticles.length + totalLikes + Math.floor(totalStocks / 2);
   const rounded = Math.floor(contrib / 100) * 100;
 
@@ -79,6 +80,7 @@ async function main() {
       articleCount: allArticles.length,
       totalLikes,
       totalStocks,
+      maxLikes,
       contribution: `${rounded}+`,
     },
     updatedAt: new Date().toISOString(),
@@ -94,7 +96,7 @@ async function main() {
 main().catch((err) => {
   console.error('Failed to generate Qiita JSON:', err.message);
   // Don't fail the build — write empty fallback
-  const fallback = { articles: [], stats: { articleCount: 0, totalLikes: 0, totalStocks: 0, contribution: '0+' }, updatedAt: new Date().toISOString() };
+  const fallback = { articles: [], stats: { articleCount: 0, totalLikes: 0, totalStocks: 0, maxLikes: 0, contribution: '0+' }, updatedAt: new Date().toISOString() };
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(path.join(OUT_DIR, 'qiita-articles.json'), JSON.stringify(fallback));
   console.log('Wrote empty fallback qiita-articles.json');

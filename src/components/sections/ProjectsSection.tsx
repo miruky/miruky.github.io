@@ -3,7 +3,7 @@
 import ScrollReveal from '@/components/ScrollReveal';
 import SectionHeading from '@/components/SectionHeading';
 import { projects } from '@/data/projects';
-import { FaGithub, FaArrowRight } from 'react-icons/fa6';
+import { FaGithub, FaArrowRight, FaArrowUpRightFromSquare } from 'react-icons/fa6';
 import Link from 'next/link';
 
 export default function ProjectsSection() {
@@ -34,14 +34,28 @@ export default function ProjectsSection() {
                     />
                   </svg>
                 </div>
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-400 hover:text-accent-cyan transition-colors"
-                >
-                  <FaGithub className="w-5 h-5" />
-                </a>
+                <div className="flex items-center gap-3">
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.name}のソースコード`}
+                    className="text-slate-400 hover:text-accent-cyan transition-colors"
+                  >
+                    <FaGithub className="w-5 h-5" />
+                  </a>
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.name}を試す`}
+                      className="text-slate-400 hover:text-accent-cyan transition-colors"
+                    >
+                      <FaArrowUpRightFromSquare className="w-4 h-4" />
+                    </a>
+                  )}
+                </div>
               </div>
 
               {/* Content */}

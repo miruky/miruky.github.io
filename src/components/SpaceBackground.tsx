@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { createNebulaLayer, type Blob as NebulaBlob } from '@/lib/nebulaLayer';
 
 interface Star {
   x: number;
@@ -280,17 +281,22 @@ function createMilkyWayTexture(w: number, h: number): HTMLCanvasElement {
 
 export default function SpaceBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const nebulaRef = useRef<HTMLCanvasElement>(null);
+  const starRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const nebulaCanvas = nebulaRef.current;
+    const starCanvas = starRef.current;
+    if (!canvas || !nebulaCanvas || !starCanvas) return;
 
     // Respect prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.innerWidth < 768;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const sctx = starCanvas.getContext('2d');
+    if (!ctx || !sctx) return;
 
     let animId: number;
     let stars: Star[] = [];
@@ -301,10 +307,66 @@ export default function SpaceBackground() {
     let w = 0;
     let h = 0;
     let time = 0;
+    let last = 0;
+    let running = false;
+    // 夜空の地、天の川、銀河、星雲はWebGLの1枚に、星は上の2Dの面に描く
+    const nebulaLayer = createNebulaLayer(nebulaCanvas);
+
+    const nebulaBlobs = (n: Nebula): NebulaBlob[] => {
+      const color = { r: n.r, g: n.g, b: n.b, alpha: n.alpha };
+      const pulse = 1 + Math.sin(time * n.pulseSpeed + n.pulseOffset) * 0.2;
+      return [
+        { x: n.x, y: n.y, radius: n.radius * pulse, kind: 0, ...color },
+        ...n.lobes.map((lobe): NebulaBlob => {
+          const a = lobe.angle + time * lobe.phaseSpeed;
+          const d = lobe.dist * (1 + Math.sin(time * 0.5 + lobe.phase) * 0.2);
+          return {
+            x: n.x + Math.cos(a) * d,
+            y: n.y + Math.sin(a) * d,
+            radius: lobe.radius * (1 + Math.sin(time * lobe.phaseSpeed * 1.3 + lobe.phase) * 0.15),
+            kind: 1,
+            ...color,
+          };
+        }),
+      ];
+    };
+
+    // WebGL2 が使えない環境の描き方
+    const drawNebula = (nctx: CanvasRenderingContext2D, n: Nebula) => {
+      // Core gradient
+      const pulse = 1 + Math.sin(time * n.pulseSpeed + n.pulseOffset) * 0.2;
+      const r = n.radius * pulse;
+      const grad = nctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r);
+      grad.addColorStop(0, `rgba(${n.r},${n.g},${n.b},${n.alpha * 1.8})`);
+      grad.addColorStop(0.3, `rgba(${n.r},${n.g},${n.b},${n.alpha})`);
+      grad.addColorStop(0.7, `rgba(${n.r},${n.g},${n.b},${n.alpha * 0.3})`);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      nctx.fillStyle = grad;
+      nctx.fillRect(n.x - r, n.y - r, r * 2, r * 2);
+
+      // Organic lobes – smaller overlapping clouds that orbit the core
+      n.lobes.forEach((lobe) => {
+        const a = lobe.angle + time * lobe.phaseSpeed;
+        const d = lobe.dist * (1 + Math.sin(time * 0.5 + lobe.phase) * 0.2);
+        const lx = n.x + Math.cos(a) * d;
+        const ly = n.y + Math.sin(a) * d;
+        const lr = lobe.radius * (1 + Math.sin(time * lobe.phaseSpeed * 1.3 + lobe.phase) * 0.15);
+
+        const lgrad = nctx.createRadialGradient(lx, ly, 0, lx, ly, lr);
+        lgrad.addColorStop(0, `rgba(${n.r + 30},${n.g + 20},${n.b + 20},${n.alpha * 1.2})`);
+        lgrad.addColorStop(0.5, `rgba(${n.r},${n.g},${n.b},${n.alpha * 0.5})`);
+        lgrad.addColorStop(1, 'rgba(0,0,0,0)');
+        nctx.fillStyle = lgrad;
+        nctx.fillRect(lx - lr, ly - lr, lr * 2, lr * 2);
+      });
+    };
 
     const resize = () => {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
+      starCanvas.width = w;
+      starCanvas.height = h;
+      nebulaLayer?.resize(w, h);
       init();
     };
 
@@ -382,6 +444,7 @@ export default function SpaceBackground() {
 
       // Milky way – skip on mobile for performance
       milkyWayTex = isMobile ? null : createMilkyWayTexture(w, h);
+      nebulaLayer?.setTextures(milkyWayTex, galaxies.map((g) => g.texture));
     };
 
     const spawnShootingStar = () => {
@@ -398,82 +461,70 @@ export default function SpaceBackground() {
       });
     };
 
-    const draw = () => {
-      time += 0.016; // ~60fps
+    const draw = (now: number) => {
+      // 毎秒60回を基準に、画面の更新回数が違っても同じ速さで動かす
+      const k = last ? Math.min((now - last) / (1000 / 60), 3) : 1;
+      last = now;
+      time += 0.016 * k;
 
-      // Deep space base
-      ctx.fillStyle = '#0a0e27';
-      ctx.fillRect(0, 0, w, h);
-
-      // Milky way band (pre-rendered, very slight drift)
-      if (milkyWayTex) {
-        const mx = Math.sin(time * 0.02) * 8;
-        const my = Math.cos(time * 0.015) * 5;
-        ctx.globalAlpha = 0.85;
-        ctx.drawImage(milkyWayTex, mx, my);
-        ctx.globalAlpha = 1;
-      }
-
-      // Spiral galaxies (pre-rendered textures, slowly rotating)
-      ctx.globalCompositeOperation = 'screen';
-      galaxies.forEach((g) => {
-        g.angle += g.rotSpeed * 0.016;
-        const pulse = 1 + Math.sin(time * 0.3) * 0.05;
-        ctx.save();
-        ctx.translate(g.x, g.y);
-        ctx.rotate(g.angle);
-        ctx.globalAlpha = g.brightness * pulse;
-        const s = g.size * 2;
-        ctx.drawImage(g.texture, -s / 2, -s / 2, s, s);
-        ctx.restore();
-      });
-      ctx.globalAlpha = 1;
-      ctx.globalCompositeOperation = 'source-over';
+      const mx = Math.sin(time * 0.02) * 8;
+      const my = Math.cos(time * 0.015) * 5;
+      const pulse = 1 + Math.sin(time * 0.3) * 0.05;
+      galaxies.forEach((g) => { g.angle += g.rotSpeed * 0.016 * k; });
 
       // Nebulae (multi-lobe organic gas clouds)
-      ctx.globalCompositeOperation = 'screen';
       nebulae.forEach((n) => {
-        n.x += n.driftX;
-        n.y += n.driftY;
+        n.x += n.driftX * k;
+        n.y += n.driftY * k;
         // wrap
         if (n.x < -n.radius * 1.5) n.x = w + n.radius * 1.5;
         if (n.x > w + n.radius * 1.5) n.x = -n.radius * 1.5;
         if (n.y < -n.radius * 1.5) n.y = h + n.radius * 1.5;
         if (n.y > h + n.radius * 1.5) n.y = -n.radius * 1.5;
-
-        // Core gradient
-        const pulse = 1 + Math.sin(time * n.pulseSpeed + n.pulseOffset) * 0.2;
-        const r = n.radius * pulse;
-        const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r);
-        grad.addColorStop(0, `rgba(${n.r},${n.g},${n.b},${n.alpha * 1.8})`);
-        grad.addColorStop(0.3, `rgba(${n.r},${n.g},${n.b},${n.alpha})`);
-        grad.addColorStop(0.7, `rgba(${n.r},${n.g},${n.b},${n.alpha * 0.3})`);
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(n.x - r, n.y - r, r * 2, r * 2);
-
-        // Organic lobes – smaller overlapping clouds that orbit the core
-        n.lobes.forEach((lobe) => {
-          const a = lobe.angle + time * lobe.phaseSpeed;
-          const d = lobe.dist * (1 + Math.sin(time * 0.5 + lobe.phase) * 0.2);
-          const lx = n.x + Math.cos(a) * d;
-          const ly = n.y + Math.sin(a) * d;
-          const lr = lobe.radius * (1 + Math.sin(time * lobe.phaseSpeed * 1.3 + lobe.phase) * 0.15);
-
-          const lgrad = ctx.createRadialGradient(lx, ly, 0, lx, ly, lr);
-          lgrad.addColorStop(0, `rgba(${n.r + 30},${n.g + 20},${n.b + 20},${n.alpha * 1.2})`);
-          lgrad.addColorStop(0.5, `rgba(${n.r},${n.g},${n.b},${n.alpha * 0.5})`);
-          lgrad.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = lgrad;
-          ctx.fillRect(lx - lr, ly - lr, lr * 2, lr * 2);
-        });
       });
-      ctx.globalCompositeOperation = 'source-over';
+      const sprites = galaxies.map((g) => ({
+        x: g.x, y: g.y, size: g.size * 2, angle: g.angle, alpha: g.brightness * pulse,
+      }));
+      const drawn = nebulaLayer?.draw(nebulae.flatMap(nebulaBlobs), [mx, my], sprites) ?? false;
+      nebulaCanvas.style.display = drawn ? '' : 'none';
+      canvas.style.display = drawn ? 'none' : '';
+      if (!drawn) {
+        // Deep space base
+        ctx.fillStyle = '#0a0e27';
+        ctx.fillRect(0, 0, w, h);
+
+        // Milky way band (pre-rendered, very slight drift)
+        if (milkyWayTex) {
+          ctx.globalAlpha = 0.85;
+          ctx.drawImage(milkyWayTex, mx, my);
+          ctx.globalAlpha = 1;
+        }
+
+        // Spiral galaxies (pre-rendered textures, slowly rotating)
+        ctx.globalCompositeOperation = 'screen';
+        galaxies.forEach((g) => {
+          ctx.save();
+          ctx.translate(g.x, g.y);
+          ctx.rotate(g.angle);
+          ctx.globalAlpha = g.brightness * pulse;
+          const s = g.size * 2;
+          ctx.drawImage(g.texture, -s / 2, -s / 2, s, s);
+          ctx.restore();
+        });
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'source-over';
+
+        ctx.globalCompositeOperation = 'screen';
+        nebulae.forEach((n) => drawNebula(ctx, n));
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      sctx.clearRect(0, 0, w, h);
 
       // Stars
       stars.forEach((s) => {
-        s.x += s.vx;
-        s.y += s.vy;
+        s.x += s.vx * k;
+        s.y += s.vy * k;
         // wrap
         if (s.x < -2) s.x = w + 2;
         if (s.x > w + 2) s.x = -2;
@@ -485,25 +536,25 @@ export default function SpaceBackground() {
 
         // Glow
         if (s.size > 1) {
-          const glow = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.size * 3);
+          const glow = sctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.size * 3);
           glow.addColorStop(0, `rgba(200,220,255,${alpha * 0.3})`);
           glow.addColorStop(1, 'rgba(200,220,255,0)');
-          ctx.fillStyle = glow;
-          ctx.fillRect(s.x - s.size * 3, s.y - s.size * 3, s.size * 6, s.size * 6);
+          sctx.fillStyle = glow;
+          sctx.fillRect(s.x - s.size * 3, s.y - s.size * 3, s.size * 6, s.size * 6);
         }
 
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size * (0.7 + twinkle * 0.3), 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(220,230,255,${alpha})`;
-        ctx.fill();
+        sctx.beginPath();
+        sctx.arc(s.x, s.y, s.size * (0.7 + twinkle * 0.3), 0, Math.PI * 2);
+        sctx.fillStyle = `rgba(220,230,255,${alpha})`;
+        sctx.fill();
       });
 
       // Shooting stars
-      if (Math.random() < 0.008) spawnShootingStar(); // ~every 2 seconds on average
+      if (Math.random() < 0.008 * k) spawnShootingStar(); // ~every 2 seconds on average
       shootingStars = shootingStars.filter((ss) => {
-        ss.x += ss.vx;
-        ss.y += ss.vy;
-        ss.life++;
+        ss.x += ss.vx * k;
+        ss.y += ss.vy * k;
+        ss.life += k;
         if (ss.life > ss.maxLife) return false;
 
         const progress = ss.life / ss.maxLife;
@@ -513,7 +564,7 @@ export default function SpaceBackground() {
 
         // Trail
         const tailLen = 30 + ss.size * 10;
-        const grad = ctx.createLinearGradient(
+        const grad = sctx.createLinearGradient(
           ss.x, ss.y,
           ss.x - ss.vx * (tailLen / Math.sqrt(ss.vx ** 2 + ss.vy ** 2)),
           ss.y - ss.vy * (tailLen / Math.sqrt(ss.vx ** 2 + ss.vy ** 2))
@@ -521,46 +572,66 @@ export default function SpaceBackground() {
         grad.addColorStop(0, `rgba(255,255,255,${alpha})`);
         grad.addColorStop(1, 'rgba(255,255,255,0)');
 
-        ctx.beginPath();
-        ctx.moveTo(ss.x, ss.y);
+        sctx.beginPath();
+        sctx.moveTo(ss.x, ss.y);
         const norm = Math.sqrt(ss.vx ** 2 + ss.vy ** 2);
-        ctx.lineTo(
+        sctx.lineTo(
           ss.x - ss.vx * (tailLen / norm),
           ss.y - ss.vy * (tailLen / norm)
         );
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = ss.size * alpha;
-        ctx.lineCap = 'round';
-        ctx.stroke();
+        sctx.strokeStyle = grad;
+        sctx.lineWidth = ss.size * alpha;
+        sctx.lineCap = 'round';
+        sctx.stroke();
 
         // Head glow
-        const headGlow = ctx.createRadialGradient(ss.x, ss.y, 0, ss.x, ss.y, ss.size * 3);
+        const headGlow = sctx.createRadialGradient(ss.x, ss.y, 0, ss.x, ss.y, ss.size * 3);
         headGlow.addColorStop(0, `rgba(255,255,255,${alpha})`);
         headGlow.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = headGlow;
-        ctx.fillRect(ss.x - ss.size * 3, ss.y - ss.size * 3, ss.size * 6, ss.size * 6);
+        sctx.fillStyle = headGlow;
+        sctx.fillRect(ss.x - ss.size * 3, ss.y - ss.size * 3, ss.size * 6, ss.size * 6);
 
         return true;
       });
 
-      animId = requestAnimationFrame(draw);
+      if (running) animId = requestAnimationFrame(draw);
     };
 
     resize();
-    draw();
 
-    window.addEventListener('resize', resize);
+    // 画面に見えている間だけ描く
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting === running) return;
+      running = entry.isIntersecting;
+      last = 0;
+      if (running) animId = requestAnimationFrame(draw);
+      else cancelAnimationFrame(animId);
+    });
+    io.observe(canvas.parentElement ?? canvas);
+
+    let resizeTimer = 0;
+    const onResize = () => {
+      // スマートフォンのアドレスバーの出入りでは星を作り直さない
+      if (isMobile && window.innerWidth === w) return;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 150);
+    };
+    window.addEventListener('resize', onResize);
     return () => {
+      running = false;
       cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
+      window.clearTimeout(resizeTimer);
+      io.disconnect();
+      nebulaLayer?.dispose();
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0"
-      style={{ zIndex: 0 }}
-    />
+    <div className="absolute inset-0 overflow-hidden" style={{ zIndex: 0, isolation: 'isolate' }}>
+      <canvas ref={canvasRef} className="absolute inset-0" />
+      <canvas ref={nebulaRef} className="absolute inset-0" />
+      <canvas ref={starRef} className="absolute inset-0" />
+    </div>
   );
 }

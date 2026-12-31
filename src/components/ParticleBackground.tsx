@@ -23,6 +23,8 @@ export default function ParticleBackground() {
 
     let animationId: number;
     let particles: Particle[] = [];
+    let last = 0;
+    let running = false;
 
     const resize = () => {
       canvas.width = window.innerWidth;
@@ -41,13 +43,15 @@ export default function ParticleBackground() {
       }));
     };
 
-    const draw = () => {
+    const draw = (now: number) => {
+      const k = last ? Math.min((now - last) / (1000 / 60), 3) : 1;
+      last = now;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       // Update and draw particles
       particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
+        p.x += p.vx * k;
+        p.y += p.vy * k;
 
         if (p.x < 0) p.x = canvas.width;
         if (p.x > canvas.width) p.x = 0;
@@ -78,7 +82,7 @@ export default function ParticleBackground() {
         }
       }
 
-      animationId = requestAnimationFrame(draw);
+      if (running) animationId = requestAnimationFrame(draw);
     };
 
     const handleResize = () => {
@@ -88,12 +92,22 @@ export default function ParticleBackground() {
 
     resize();
     createParticles();
-    draw();
+
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting === running) return;
+      running = entry.isIntersecting;
+      last = 0;
+      if (running) animationId = requestAnimationFrame(draw);
+      else cancelAnimationFrame(animationId);
+    });
+    io.observe(canvas);
 
     window.addEventListener('resize', handleResize);
 
     return () => {
+      running = false;
       cancelAnimationFrame(animationId);
+      io.disconnect();
       window.removeEventListener('resize', handleResize);
     };
   }, []);

@@ -38,6 +38,7 @@ export default function ProjectsClient() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${project.name}のソースコード`}
                       className="text-slate-400 hover:text-cyan-700 dark:hover:text-accent-cyan transition-colors"
                     >
                       <FaGithub className="w-5 h-5" />
@@ -48,6 +49,7 @@ export default function ProjectsClient() {
                       href={project.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${project.name}を試す`}
                       className="text-slate-400 hover:text-cyan-700 dark:hover:text-accent-cyan transition-colors"
                     >
                       <FaExternalLinkAlt className="w-4 h-4" />

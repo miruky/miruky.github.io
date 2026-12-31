@@ -24,7 +24,8 @@ export default function SkillsSection() {
       <div className="absolute -top-4 right-4 md:right-12 lg:right-20 hidden md:block pointer-events-none z-10">
         <div className="mascot-float">
           <img
-            src="/images/mascot/mascot-question.png"
+            src="/images/mascot/mascot-question.webp"
+            loading="lazy"
             alt=""
             className="w-20 lg:w-24 h-auto drop-shadow-md opacity-80"
           />

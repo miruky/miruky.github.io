@@ -1,18 +1,18 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { FaGithub } from 'react-icons/fa6';
 import { SiQiita, SiZenn } from 'react-icons/si';
 import ParticleBackground from '@/components/ParticleBackground';
 import SpaceBackground from '@/components/SpaceBackground';
+import { useQiitaStats } from '@/hooks/useQiitaStats';
 
 /* ─── Planet Config ─────────────────────────────────────────── */
 const planets = [
   {
     name: 'earth',
-    src: '/images/hero/earth.png',
+    src: '/images/hero/earth.webp',
     style: { bottom: '25%', right: '14%' } as React.CSSProperties,
     size: 'w-[21rem] md:w-[28.5rem] lg:w-[36rem]',
     orbit: { dur: 55, x: 12, y: 18 },
@@ -23,7 +23,7 @@ const planets = [
   },
   {
     name: 'jupiter',
-    src: '/images/hero/jupiter.png',
+    src: '/images/hero/jupiter.webp',
     style: { top: '4%', right: '6%' } as React.CSSProperties,
     size: 'w-28 md:w-40 lg:w-48',
     orbit: { dur: 70, x: 18, y: 10 },
@@ -34,7 +34,7 @@ const planets = [
   },
   {
     name: 'saturn',
-    src: '/images/hero/saturn.png',
+    src: '/images/hero/saturn.webp',
     style: { top: '10%', left: '1%' } as React.CSSProperties,
     size: 'w-32 md:w-44 lg:w-52',
     orbit: { dur: 62, x: 14, y: 20 },
@@ -45,7 +45,7 @@ const planets = [
   },
   {
     name: 'mars',
-    src: '/images/hero/mars.png',
+    src: '/images/hero/mars.webp',
     style: { top: '18%', left: '18%' } as React.CSSProperties,
     size: 'w-14 md:w-22 lg:w-28',
     orbit: { dur: 46, x: 24, y: 16 },
@@ -56,7 +56,7 @@ const planets = [
   },
   {
     name: 'moon',
-    src: '/images/hero/moon.png',
+    src: '/images/hero/moon.webp',
     style: { bottom: '14%', left: '6%' } as React.CSSProperties,
     size: 'w-10 md:w-16 lg:w-20',
     orbit: { dur: 38, x: 22, y: 28 },
@@ -67,7 +67,7 @@ const planets = [
   },
   {
     name: 'venus',
-    src: '/images/hero/venus.png',
+    src: '/images/hero/venus.webp',
     style: { bottom: '32%', right: '1%' } as React.CSSProperties,
     size: 'w-12 md:w-18 lg:w-24',
     orbit: { dur: 52, x: 10, y: 22 },
@@ -79,25 +79,7 @@ const planets = [
 ];
 
 export default function HeroSection() {
-  const [qiitaStats, setQiitaStats] = useState({ articles: '49+', contribution: '1900+' });
-
-  useEffect(() => {
-    async function loadStats() {
-      try {
-        const res = await fetch('/data/qiita-articles.json');
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data.stats || data.stats.articleCount === 0) return;
-        setQiitaStats({
-          articles: `${data.stats.articleCount}+`,
-          contribution: data.stats.contribution,
-        });
-      } catch {
-        // keep defaults
-      }
-    }
-    loadStats();
-  }, []);
+  const qiitaStats = useQiitaStats();
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -116,16 +98,19 @@ export default function HeroSection() {
           animate={{
             opacity: p.opacity,
             scale: 1,
-            x: [0, p.orbit.x, 0, -p.orbit.x, 0],
-            y: [0, -p.orbit.y, 0, p.orbit.y, 0],
           }}
           transition={{
             opacity: { delay: p.delay * 0.3, duration: 1.5 },
             scale: { delay: p.delay * 0.3, duration: 1.5, ease: 'easeOut' },
-            x: { duration: p.orbit.dur, repeat: Infinity, ease: 'linear', delay: p.delay * 0.3 },
-            y: { duration: p.orbit.dur, repeat: Infinity, ease: 'linear', delay: p.delay * 0.3 },
           }}
         >
+          <div
+            style={{
+              animation: `planet-orbit ${p.orbit.dur}s linear ${p.delay * 0.3}s infinite`,
+              '--ox': `${p.orbit.x}px`,
+              '--oy': `${p.orbit.y}px`,
+            } as React.CSSProperties}
+          >
           <img
             src={p.src}
             alt=""
@@ -136,6 +121,7 @@ export default function HeroSection() {
               borderRadius: p.name === 'saturn' ? '0' : '50%',
             }}
           />
+          </div>
         </motion.div>
       ))}
 
@@ -184,8 +170,8 @@ export default function HeroSection() {
             className="flex items-center justify-center gap-8 md:gap-12 mb-10"
           >
             {[
-              { label: 'AWS認定資格', value: '12冠' },
-              { label: 'Qiita記事', value: qiitaStats.articles },
+              { label: 'AWS認定資格', value: '14' },
+              { label: 'Qiita記事', value: `${qiitaStats.articleCount}+` },
               { label: 'Contribution', value: qiitaStats.contribution },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
@@ -260,7 +246,7 @@ export default function HeroSection() {
       >
         <div className="mascot-bounce">
           <img
-            src="/images/mascot/mascot-happy.png"
+            src="/images/mascot/mascot-happy.webp"
             alt=""
             className="w-24 lg:w-32 h-auto drop-shadow-lg opacity-90"
           />

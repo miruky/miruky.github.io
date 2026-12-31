@@ -5,26 +5,26 @@
     <link>https://miruky.github.io</link>
     <description>AWSエンジニア miruky のポートフォリオ・技術ブログサイト。AWS・AI関連の技術情報を発信しています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 02 Apr 2026 13:51:44 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 07:39:40 GMT</lastBuildDate>
     <atom:link href="https://miruky.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>test2</title>
-      <link>https://miruky.github.io/blog/test2/</link>
-      <guid isPermaLink="true">https://miruky.github.io/blog/test2/</guid>
+      <title>こんばんは</title>
+      <link>https://miruky.github.io/blog/こんばんは/</link>
+      <guid isPermaLink="true">https://miruky.github.io/blog/こんばんは/</guid>
       <description>
-test2
-</description>
-      <pubDate>Sun, 29 Mar 2026 00:00:00 GMT</pubDate>
+こんばんは、mirukyです。
 
-    </item>
-    <item>
-      <title>test</title>
-      <link>https://miruky.github.io/blog/test/</link>
-      <guid isPermaLink="true">https://miruky.github.io/blog/test/</guid>
-      <description>
-test
+もう気がつけば2年目になっていました。
+
+とはいえ何かが決定的に変わるわけではなく、今日も今日とて趣味のようにITを楽しんでいます、笑。
+
+技術記事もそうですが、個人開発もたくさんやっていきたいです。
+
+個人開発の世界はアイデアと技術力が両方必要な、非常に面白い世界だと思いますので、このサイトもそうですがぼちぼち挑戦しますかね、、。
+
+では、おやすみなさい。
 </description>
-      <pubDate>Sun, 29 Mar 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 11 Apr 2026 00:00:00 GMT</pubDate>
 
     </item>
     <item>
@@ -32,7 +32,7 @@ test
       <link>https://miruky.github.io/blog/hello-world/</link>
       <guid isPermaLink="true">https://miruky.github.io/blog/hello-world/</guid>
       <description>mirukyのIT備忘録のブログ機能を開設しました。技術メモや考察を発信していきます。</description>
-      <pubDate>Sun, 01 Jun 2025 00:00:00 GMT</pubDate>
+      <pubDate>Sun, 29 Mar 2026 00:00:00 GMT</pubDate>
       <category>雑記</category>
     </item>
   </channel>

@@ -227,6 +227,13 @@
   to { transform: rotate(360deg); }
 }
 
+/* Planet orbit */
+@keyframes planet-orbit {
+  0%, 50%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(var(--ox), calc(var(--oy) * -1)); }
+  75% { transform: translate(calc(var(--ox) * -1), var(--oy)); }
+}
+
 /* Dark context: force dark glass variables on always-dark pages */
 .dark-context {
   --glass-bg: rgba(10, 14, 39, 0.85);

@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
 import { SiQiita, SiZenn } from 'react-icons/si';
-import { FiExternalLink, FiChevronLeft, FiChevronRight, FiFileText } from 'react-icons/fi';
+import { FiExternalLink, FiChevronLeft, FiChevronRight, FiFileText, FiBookOpen } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { safeUrl } from '@/lib/sanitize';
@@ -42,11 +42,20 @@ interface ZennItem {
   topics: string[];
 }
 
+interface ZennBook {
+  id: number;
+  title: string;
+  url: string;
+  liked_count: number;
+  published_at: string;
+}
+
 export default function QiitaSidebar() {
   const pathname = usePathname();
   const [qiitaArticles, setQiitaArticles] = useState<QiitaItem[]>([]);
   const [blogPosts, setBlogPosts] = useState<BlogItem[]>([]);
   const [zennArticles, setZennArticles] = useState<ZennItem[]>([]);
+  const [zennBooks, setZennBooks] = useState<ZennBook[]>([]);
   const [loading, setLoading] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -98,6 +107,7 @@ export default function QiitaSidebar() {
         if (zennRes.status === 'fulfilled' && zennRes.value.ok) {
           const json = await zennRes.value.json();
           setZennArticles((json.articles || []).slice(0, 6));
+          setZennBooks(json.books || []);
         }
       } catch {
         // silent fail
@@ -202,6 +212,9 @@ export default function QiitaSidebar() {
                 <span className="font-bold text-sm text-slate-700 dark:text-slate-300">
                   Zenn
                 </span>
+                {zennBooks.length > 0 && (
+                  <span className="text-xs text-slate-400">無料の本 {zennBooks.length}冊</span>
+                )}
               </div>
 
               {/* Zenn List */}
@@ -210,12 +223,39 @@ export default function QiitaSidebar() {
                   <div className="flex items-center justify-center h-20">
                     <div className="w-5 h-5 border-2 border-[#3EA8FF] border-t-transparent rounded-full animate-spin" />
                   </div>
-                ) : zennArticles.length === 0 ? (
+                ) : zennArticles.length === 0 && zennBooks.length === 0 ? (
                   <div className="flex items-center justify-center h-20 text-xs text-slate-400">
                     Coming Soon
                   </div>
                 ) : (
-                  zennArticles.map((article) => (
+                  <>
+                  {zennBooks.map((book) => (
+                    <a
+                      key={`book-${book.id}`}
+                      href={safeUrl(book.url)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block px-3 py-3 border-b border-slate-100 dark:border-dark-700/50 hover:bg-slate-50 dark:hover:bg-dark-800 transition-colors group"
+                    >
+                      <div className="flex items-start gap-1.5">
+                        <FiBookOpen className="w-3.5 h-3.5 text-[#3EA8FF] shrink-0 mt-0.5" />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-xs font-medium text-slate-800 dark:text-slate-200 leading-snug line-clamp-2 group-hover:text-[#3EA8FF] transition-colors">
+                            {book.title}
+                          </p>
+                          <div className="flex items-center gap-2 mt-1.5">
+                            <span className="text-[10px] text-slate-400">
+                              {new Date(book.published_at).toLocaleDateString('ja-JP')}
+                            </span>
+                            <span className="text-[10px] text-[#3EA8FF] font-medium">
+                              {book.liked_count} likes
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </a>
+                  ))}
+                  {zennArticles.map((article) => (
                     <a
                       key={article.id}
                       href={safeUrl(article.url)}
@@ -253,7 +293,8 @@ export default function QiitaSidebar() {
                         <FiExternalLink className="w-3 h-3 text-slate-300 dark:text-slate-600 shrink-0 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                       </div>
                     </a>
-                  ))
+                  ))}
+                  </>
                 )}
               </div>
 

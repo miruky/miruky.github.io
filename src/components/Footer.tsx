@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { FaGithub, FaXTwitter } from 'react-icons/fa6';
+import { FaDev, FaGithub, FaXTwitter } from 'react-icons/fa6';
 import { SiQiita, SiZenn } from 'react-icons/si';
 import { navItems } from '@/data/config';
 
@@ -22,7 +22,7 @@ export default function Footer() {
           <div>
             <Link href="/" className="flex items-center gap-2 mb-4">
               <Image
-                src="/images/icon.png"
+                src="/images/icon-192.png"
                 alt="miruky"
                 width={32}
                 height={32}
@@ -89,6 +89,15 @@ export default function Footer() {
                 aria-label="Zenn"
               >
                 <SiZenn className="w-5 h-5" />
+              </a>
+              <a
+                href="https://dev.to/miruky"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-lg flex items-center justify-center bg-slate-100 dark:bg-dark-700 text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-accent-cyan hover:bg-slate-200 dark:hover:bg-dark-600 transition-all"
+                aria-label="dev.to"
+              >
+                <FaDev className="w-5 h-5" />
               </a>
               <a
                 href="https://x.com/miruky_tech"

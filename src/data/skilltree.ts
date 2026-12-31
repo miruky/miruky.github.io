@@ -69,7 +69,7 @@ export const skillTreeData: SkillBranch[] = [
     icon: '',
     color: '#00d4ff',
     skills: [
-      { id: 'aws', name: 'Amazon Web Services', shortName: 'AWS', level: 95, description: 'クラウドインフラ全般の設計・構築・運用。12冠達成。' },
+      { id: 'aws', name: 'Amazon Web Services', shortName: 'AWS', level: 95, description: 'クラウドインフラ全般の設計・構築・運用。AWS認定14資格を保有。' },
       { id: 'ec2', name: 'Amazon EC2', shortName: 'EC2', level: 90, description: '仮想サーバーの構築・オートスケーリング・AMI管理' },
       { id: 's3', name: 'Amazon S3', shortName: 'S3', level: 90, description: 'オブジェクトストレージ・静的ホスティング・ライフサイクル' },
       { id: 'lambda', name: 'AWS Lambda', shortName: 'Lambda', level: 85, description: 'サーバーレス関数の開発・デプロイ・運用' },

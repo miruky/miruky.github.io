@@ -3,9 +3,9 @@ import { CareerItem } from '@/types';
 export const careerTimeline: CareerItem[] = [
   {
     year: '~ 2025.03',
-    title: '大学時代・独学でCS基礎と資格取得',
+    title: '独学でITの勉強を開始',
     description:
-      '文系（歴史学科）に在籍しながら大学2年次より独学でCS基礎を学習。ITパスポート → 基本情報 → 応用情報 → ネットワークスペシャリスト → 情報処理安全確保支援士に合格。AWS CLF・SAA、LPIC-3も在学中に取得。',
+      '文系（歴史学科）から、ITパスポートを入り口にIPAの試験やAWS認定の勉強を進める。',
   },
   {
     year: '2025.04',
@@ -21,15 +21,30 @@ export const careerTimeline: CareerItem[] = [
   },
   {
     year: '2026.02 -',
-    title: 'Qiita記事投稿・技術発信開始',
+    title: 'Qiitaで技術発信を開始',
     description:
-      'AWS・AIを中心に技術記事の投稿を開始。最高363いいねを獲得した「Claude Codeで行うべきセキュリティ設定 10選」をはじめ、多数の記事を執筆。',
+      'AWS・AIを中心に投稿。「Claude Codeで行うべきセキュリティ設定 10選」が555いいねを獲得。Qiita Tech Festa 2026でいいね賞2位。',
   },
   {
     year: '2026.03 -',
-    title: 'ポートフォリオ構築・さらなる挑戦',
+    title: 'サイトの公開と登壇',
+    description: 'このサイトを公開。社外の勉強会で5回登壇。',
+  },
+  {
+    year: '2026.09 -',
+    title: 'OSSへの貢献',
+    description: 'OpenTelemetryなどのリポジトリで、修正が3件マージ。',
+  },
+  {
+    year: '2026.11 -',
+    title: 'AWS認定14資格に',
     description:
-      'GitHubでポートフォリオを構築開始。LLM RAG Chatbot、AWS Serverless URL Shortenerなどのプロジェクトを公開し、OSSへの貢献やさらなる技術領域の拡大を目指す。',
+      '生成AI関連の2資格を追加。AWS Microcredentialsも10種を取得。',
+  },
+  {
+    year: '2026.12',
+    title: 'アドベントカレンダーを主催',
+    description:
+      'Qiitaで「AWSのあれこれ」を主催。25日連載を1人で2本、計50本を公開。',
   },
 ];
-

@@ -319,7 +319,7 @@ export default function BlockGame({ onBack }: { onBack: () => void }) {
       <div className="flex flex-col items-center justify-center text-center">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <div className="mascot-bounce inline-block mb-6">
-            <img src="/images/mascot/mascot-happy.png" alt="" className="w-24 h-auto drop-shadow-lg" />
+            <img src="/images/mascot/mascot-happy.webp" alt="" className="w-24 h-auto drop-shadow-lg" />
           </div>
           <h2 className="text-3xl font-bold text-white mb-2">
             Block <span className="gradient-text">Stack</span>
@@ -370,7 +370,7 @@ export default function BlockGame({ onBack }: { onBack: () => void }) {
 
           <div className="mb-6">
             <div className="mascot-float inline-block">
-              <img src="/images/mascot/mascot-question.png" alt="" className="w-20 h-auto drop-shadow-md" />
+              <img src="/images/mascot/mascot-question.webp" alt="" className="w-20 h-auto drop-shadow-md" />
             </div>
           </div>
 
@@ -515,7 +515,7 @@ export default function BlockGame({ onBack }: { onBack: () => void }) {
           <div className="flex justify-center">
             <div className={mascotMood === 'happy' ? 'mascot-bounce' : 'mascot-float'}>
               <img
-                src={`/images/mascot/mascot-${mascotMood}.png`}
+                src={`/images/mascot/mascot-${mascotMood}.webp`}
                 alt=""
                 className="w-14 h-auto drop-shadow-md opacity-70"
               />

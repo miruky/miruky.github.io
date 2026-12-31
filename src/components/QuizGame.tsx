@@ -152,7 +152,7 @@ export default function QuizGame({ onBack }: { onBack?: () => void }) {
     return { correct, total, accuracy, avgTime, grade, totalTime: elapsed };
   }, [answers, elapsed]);
 
-  const mascotSrc = `/images/mascot/mascot-${mascot}.png`;
+  const mascotSrc = `/images/mascot/mascot-${mascot}.webp`;
 
   // ─── メニュー画面 ───
   if (phase === 'menu') {
@@ -176,7 +176,7 @@ export default function QuizGame({ onBack }: { onBack?: () => void }) {
           className="mb-8"
         >
           <div className="mascot-bounce inline-block">
-            <img src="/images/mascot/mascot-question.png" alt="miruky" className="w-28 h-auto mx-auto drop-shadow-lg" />
+            <img src="/images/mascot/mascot-question.webp" alt="miruky" className="w-28 h-auto mx-auto drop-shadow-lg" />
           </div>
         </motion.div>
 
@@ -396,7 +396,7 @@ export default function QuizGame({ onBack }: { onBack?: () => void }) {
 
           <div className="mb-6">
             <div className={r.grade === 'S' || r.grade === 'A' ? 'mascot-bounce inline-block' : 'mascot-float inline-block'}>
-              <img src={`/images/mascot/mascot-${gradeMascot}.png`} alt="" className="w-24 h-auto mx-auto drop-shadow-md" />
+              <img src={`/images/mascot/mascot-${gradeMascot}.webp`} alt="" className="w-24 h-auto mx-auto drop-shadow-md" />
             </div>
             <p className="text-slate-400 text-sm mt-2">{gradeMsg}</p>
           </div>

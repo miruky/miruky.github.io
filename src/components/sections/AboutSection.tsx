@@ -2,8 +2,11 @@
 
 import ScrollReveal from '@/components/ScrollReveal';
 import SectionHeading from '@/components/SectionHeading';
+import { useQiitaStats } from '@/hooks/useQiitaStats';
 
 export default function AboutSection() {
+  const qiitaStats = useQiitaStats();
+
   return (
     <SectionHeading
       title="About"
@@ -18,9 +21,10 @@ export default function AboutSection() {
               <div className="w-64 h-64 md:w-72 md:h-72 rounded-2xl overflow-hidden neon-border">
                 <div className="w-full h-full bg-gradient-to-br from-accent-cyan/20 to-accent-purple/20 flex items-center justify-center">
                   <img
-                    src="/images/icon.png"
+                    src="/images/mascot/mascot-books.webp"
+                    loading="lazy"
                     alt="miruky"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain p-5"
                   />
                 </div>
               </div>
@@ -40,13 +44,15 @@ export default function AboutSection() {
                 また、QiitaにてAWS・AIを中心とした技術記事を投稿しています。
               </p>
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                大学時代に独学でIPA資格（NW・SC）やLPIC-3、AWS CLF・SAAを取得。
-                25卒として入社後、2025年10月から集中受験を開始し、2026年1月に<span className="text-cyan-700 dark:text-accent-cyan font-semibold">AWS認定12冠</span>を達成しました。
+                文系（歴史学科）出身で、ITは独学で始めました。
+                AWS認定は2026年1月に12冠を達成し、今は<span className="text-cyan-700 dark:text-accent-cyan font-semibold">14資格</span>を持っています。
+                応用情報、ネットワークスペシャリスト、LPIC-3なども取得しました。
               </p>
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                Qiitaでは<span className="text-cyan-700 dark:text-accent-cyan font-semibold">49本以上</span>の技術記事を投稿し、
-                最高<span className="text-cyan-700 dark:text-accent-cyan font-semibold">363いいね</span>を獲得。
-                クラウドインフラ・AI・セキュリティを中心に発信しています。
+                Qiitaでは<span className="text-cyan-700 dark:text-accent-cyan font-semibold">{qiitaStats.articleCount}本</span>の技術記事を公開し、
+                最高<span className="text-cyan-700 dark:text-accent-cyan font-semibold">{qiitaStats.maxLikes}いいね</span>を獲得。
+                2026年は約311万回読まれ、月間Contributor賞を4か月連続で受賞しました。
+                Zennの無料の本9冊と、dev.toの英語記事37本も公開しています。
               </p>
             </div>
 
