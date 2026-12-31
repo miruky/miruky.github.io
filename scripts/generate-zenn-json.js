@@ -106,7 +106,12 @@ async function main() {
 
 main().catch((err) => {
   console.error('Failed to generate Zenn JSON:', err.message);
-  // Don't fail the build — write empty fallback
+  // Don't fail the build — keep the last known data, or write an empty fallback
+  const previousPath = path.join(OUT_DIR, 'zenn-articles.json');
+  if (fs.existsSync(previousPath)) {
+    console.log('Kept the previous zenn-articles.json');
+    return;
+  }
   const fallback = {
     articles: [],
     books: [],

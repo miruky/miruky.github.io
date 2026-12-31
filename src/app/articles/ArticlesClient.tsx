@@ -162,7 +162,7 @@ export default function ArticlesClient() {
                     {article.stocks_count}
                   </div>
                   <span className="font-mono">
-                    {new Date(article.created_at).toLocaleDateString('ja-JP')}
+                    {new Date(article.published_at ?? article.created_at).toLocaleDateString('ja-JP')}
                   </span>
                 </div>
               </motion.a>

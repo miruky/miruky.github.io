@@ -6,6 +6,8 @@ export interface QiitaArticle {
   stocks_count: number;
   created_at: string;
   updated_at: string;
+  /** 公開日。限定共有から公開した記事では created_at より後になる */
+  published_at?: string;
   tags: QiitaTag[];
   body: string;
   rendered_body: string;

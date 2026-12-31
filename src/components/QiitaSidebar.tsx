@@ -20,6 +20,7 @@ interface QiitaItem {
   url: string;
   likes_count: number;
   created_at: string;
+  published_at?: string;
   tags: { name: string }[];
 }
 
@@ -344,7 +345,7 @@ export default function QiitaSidebar() {
                           </p>
                           <div className="flex items-center gap-2 mt-1.5">
                             <span className="text-[10px] text-slate-400">
-                              {new Date(article.created_at).toLocaleDateString('ja-JP')}
+                              {new Date(article.published_at ?? article.created_at).toLocaleDateString('ja-JP')}
                             </span>
                             <span className="text-[10px] text-[#55C500] font-medium">
                               {article.likes_count} likes
