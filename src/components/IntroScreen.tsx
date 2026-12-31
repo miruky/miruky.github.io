@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { INTRO_KEY, introActive, introDone } from '@/lib/intro/gate';
+import { play } from '@/lib/intro/player';
 
 type Phase = 'wait' | 'film' | 'short' | 'done';
 
@@ -29,8 +30,7 @@ export default function IntroScreen() {
     };
     leave.current = finish;
     const nodes = { root: box, canvas: canvas.current };
-    import('@/lib/intro/player').then(({ play }) => {
-      if (stopped) return;
+    try {
       const film = play({
         ...nodes,
         onStart: (short) => {
@@ -46,7 +46,9 @@ export default function IntroScreen() {
       });
       leave.current = film.leave;
       stop = film.stop;
-    }, finish);
+    } catch {
+      finish();
+    }
 
     // クリック、キー、スクロールのどれでも飛ばせる
     const go = () => leave.current();

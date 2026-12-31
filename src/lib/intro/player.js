@@ -4,7 +4,8 @@ import { createScene, ASSET, NOISE_K, TIMES, ORDER } from './scene.js';
 import { measure, panelBox, heroPart } from './layout.js';
 
 /** 準備を待つ長さ（ミリ秒）。過ぎたら短い版にする */
-const WAIT = 6000;
+// 準備を待つ上限（ミリ秒）。ページを開いてからの時間が長いほど短くする
+const wait = () => Math.max(2500, 8000 - performance.now());
 /** 描く細かさの段階（百万画素） */
 const LEVELS = [3.7, 2.8, 2.08, 1.55, 1.1, 0.8, 0.58, 0.42];
 /** 1コマにかけてよい時間（ミリ秒） */
@@ -152,9 +153,10 @@ export function play({ root, canvas, onStart, onHideSkip, onEnd }) {
     canvas.addEventListener('webglcontextlost', () => { if (alive && scene) leave(); }, { once: true });
     const made = createScene(L, ql);
     let late = false;
-    const limit = setTimeout(() => { late = true; }, WAIT);
+    const most = wait();
+    const limit = setTimeout(() => { late = true; }, most);
     timers.push(limit);
-    const timeout = new Promise((r) => { later(() => r(false), WAIT); });
+    const timeout = new Promise((r) => { later(() => r(false), most); });
     const ok = await Promise.race([ready(() => alive && !leaving && !late), timeout]);
     if (!alive || leaving) return;
     if (!ok) { short(); return; }
