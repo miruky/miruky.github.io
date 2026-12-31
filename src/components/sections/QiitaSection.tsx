@@ -88,7 +88,7 @@ export default function QiitaSection() {
                     <span>{article.likes_count}</span>
                   </div>
                   <span className="font-mono">
-                    {new Date(article.published_at ?? article.created_at).toLocaleDateString('ja-JP')}
+                    {new Date(article.published_at ?? article.created_at).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' })}
                   </span>
                 </div>
               </a>

@@ -247,7 +247,7 @@ export default function QiitaSidebar() {
                           </p>
                           <div className="flex items-center gap-2 mt-1.5">
                             <span className="text-[10px] text-slate-400">
-                              {new Date(book.published_at).toLocaleDateString('ja-JP')}
+                              {new Date(book.published_at).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' })}
                             </span>
                             <span className="text-[10px] text-[#3EA8FF] font-medium">
                               {book.liked_count} likes
@@ -273,7 +273,7 @@ export default function QiitaSidebar() {
                           </p>
                           <div className="flex items-center gap-2 mt-1.5">
                             <span className="text-[10px] text-slate-400">
-                              {new Date(article.published_at).toLocaleDateString('ja-JP')}
+                              {new Date(article.published_at).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' })}
                             </span>
                             <span className="text-[10px] text-[#3EA8FF] font-medium">
                               {article.liked_count} likes
@@ -346,7 +346,7 @@ export default function QiitaSidebar() {
                           </p>
                           <div className="flex items-center gap-2 mt-1.5">
                             <span className="text-[10px] text-slate-400">
-                              {new Date(article.published_at ?? article.created_at).toLocaleDateString('ja-JP')}
+                              {new Date(article.published_at ?? article.created_at).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' })}
                             </span>
                             <span className="text-[10px] text-[#55C500] font-medium">
                               {article.likes_count} likes

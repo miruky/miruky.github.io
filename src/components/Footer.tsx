@@ -8,7 +8,7 @@ import { SiQiita, SiZenn } from 'react-icons/si';
 import { navItems } from '@/data/config';
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const currentYear = new Date().toLocaleDateString('en', { timeZone: 'Asia/Tokyo', year: 'numeric' });
   const pathname = usePathname();
 
   // Hide on admin pages
@@ -114,7 +114,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="mt-10 pt-6 border-t border-slate-200 dark:border-dark-700 text-center">
-          <p className="text-sm text-slate-500 dark:text-slate-500">
+          <p suppressHydrationWarning className="text-sm text-slate-500 dark:text-slate-500">
             &copy; {currentYear} miruky. All rights reserved.
           </p>
         </div>

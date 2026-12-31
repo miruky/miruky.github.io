@@ -3,10 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { INTRO_KEY, introActive, introDone } from '@/lib/intro/gate';
 
-declare global {
-  interface Window { __intro?: boolean }
-}
-
 type Phase = 'wait' | 'film' | 'short' | 'done';
 
 /** トップページを開いたときに1回だけ流す、オープニングの映像 */
