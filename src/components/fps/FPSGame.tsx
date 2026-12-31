@@ -387,7 +387,7 @@ const MODEL_PATHS = {
   barricade: '/models/fps/barricade.glb',
   barricade2: '/models/fps/barricade2.glb',
 };
-Object.values(MODEL_PATHS).forEach((p) => useGLTF.preload(p));
+Object.values(MODEL_PATHS).forEach((p) => useGLTF.preload(p, false, false));
 
 /* ═══════════════════════════════════════════════════════════
    GLB model helpers
@@ -408,7 +408,8 @@ const MODEL_COLORS: Record<string, { color: THREE.Color; metalness: number; roug
 };
 
 function useClonedGLTF(path: string, targetSize: number, keepOriginalMats = false, castShadows = true) {
-  const gltf = useGLTF(path);
+  // DracoとMeshoptで圧縮したモデルは使っていないので、デコーダーは読み込まない
+  const gltf = useGLTF(path, false, false);
   return useMemo(() => {
     const clone = gltf.scene.clone(true);
     const preset = MODEL_COLORS[path] || { color: new THREE.Color(0.5, 0.5, 0.5), metalness: 0.1, roughness: 0.7 };

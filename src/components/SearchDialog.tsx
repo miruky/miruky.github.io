@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FaSearch, FaTimes } from 'react-icons/fa';
 import { useRouter } from 'next/navigation';
 
@@ -14,6 +14,8 @@ export default function SearchDialog() {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
+  /** Query that the current results belong to */
+  const [searched, setSearched] = useState('');
   const [pagefind, setPagefind] = useState<any>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
@@ -57,21 +59,28 @@ export default function SearchDialog() {
     }
   }, [isOpen]);
 
-  const search = useCallback(
-    async (q: string) => {
-      setQuery(q);
-      if (!pagefind || q.length < 2) {
-        setResults([]);
-        return;
-      }
-      const searchResult = await pagefind.search(q);
+  // Search whenever the query changes, or once Pagefind has finished loading.
+  // Results that arrive after a newer query are dropped.
+  useEffect(() => {
+    if (!pagefind || query.length < 2) {
+      setResults([]);
+      setSearched('');
+      return;
+    }
+    let stale = false;
+    (async () => {
+      const found = await pagefind.search(query);
       const items: SearchResult[] = await Promise.all(
-        searchResult.results.slice(0, 8).map((r: any) => r.data())
+        found.results.slice(0, 8).map((r: any) => r.data())
       );
+      if (stale) return;
       setResults(items);
-    },
-    [pagefind]
-  );
+      setSearched(query);
+    })();
+    return () => {
+      stale = true;
+    };
+  }, [pagefind, query]);
 
   const go = (url: string) => {
     setIsOpen(false);
@@ -109,7 +118,7 @@ export default function SearchDialog() {
                 type="text"
                 placeholder="Search..."
                 value={query}
-                onChange={(e) => search(e.target.value)}
+                onChange={(e) => setQuery(e.target.value)}
                 className="flex-1 px-3 py-4 bg-transparent text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none text-sm"
               />
               <button onClick={() => setIsOpen(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -141,7 +150,7 @@ export default function SearchDialog() {
               </ul>
             )}
 
-            {query.length >= 2 && results.length === 0 && pagefind && (
+            {query.length >= 2 && results.length === 0 && searched === query && (
               <div className="p-6 text-center text-sm text-slate-400">
                 No results found
               </div>
