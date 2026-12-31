@@ -12,9 +12,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const post = await getPostData(params.slug);
+  const { slug } = await params;
+  const post = await getPostData(slug);
   if (!post) {
     return { title: 'Not Found' };
   }
@@ -24,7 +25,7 @@ export async function generateMetadata({
     openGraph: {
       title: post.title,
       description: post.description || post.excerpt || '',
-      url: `https://miruky.github.io/blog/${params.slug}/`,
+      url: `https://miruky.github.io/blog/${slug}/`,
       type: 'article',
       publishedTime: post.date,
       tags: post.tags,
@@ -40,9 +41,10 @@ export async function generateMetadata({
 export default async function BlogPostPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const post = await getPostData(params.slug);
+  const { slug } = await params;
+  const post = await getPostData(slug);
   if (!post) {
     notFound();
     return null; // unreachable, but satisfies TypeScript

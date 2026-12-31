@@ -5,9 +5,10 @@ export function generateStaticParams() {
   return allLangIds.map((lang) => ({ lang }));
 }
 
-export function generateMetadata({ params }: { params: { lang: string } }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
   const labels: Record<string, string> = { python: 'Python', typescript: 'TypeScript', java: 'Java' };
-  const name = labels[params.lang] || params.lang;
+  const name = labels[lang] || lang;
   return {
     title: `${name} Writing`,
     description: `${name} programming writing exercises`,

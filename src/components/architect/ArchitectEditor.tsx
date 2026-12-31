@@ -294,7 +294,8 @@ function ArchitectEditorInner({ lesson }: Props) {
             onDrop={onDrop}
             nodeTypes={nodeTypes}
             fitView
-            className="bg-white"
+            forceColorMode="light"
+            style={{ background: 'transparent' }}
             defaultEdgeOptions={{
               animated: true,
               style: { stroke: '#8C4FFF', strokeWidth: 2 },

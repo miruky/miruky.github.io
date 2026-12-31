@@ -121,7 +121,7 @@ AWS認定14資格を持つエンジニア **miruky** のポートフォリオサ
 
 | カテゴリ | 技術 |
 |:--|:--|
-| フレームワーク | Next.js 14 (App Router / Static Export) |
+| フレームワーク | Next.js 16 (App Router / Static Export) |
 | 言語 | TypeScript |
 | スタイリング | Tailwind CSS |
 | アニメーション | Framer Motion |

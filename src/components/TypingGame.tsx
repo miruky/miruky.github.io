@@ -130,7 +130,7 @@ export default function TypingGame({ onBack }: { onBack?: () => void }) {
   const wordIdxRef = useRef(0);
   const phaseRef = useRef<Phase>('menu');
   const timeLimitRef = useRef<TimeLimit>(60);
-  const pressedKeyTimer = useRef<ReturnType<typeof setTimeout>>();
+  const pressedKeyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => { phaseRef.current = phase; }, [phase]);
   useEffect(() => { timeLimitRef.current = timeLimit; }, [timeLimit]);

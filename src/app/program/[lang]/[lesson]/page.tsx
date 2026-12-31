@@ -11,12 +11,13 @@ export function generateStaticParams() {
   return params;
 }
 
-export function generateMetadata({ params }: { params: { lang: string; lesson: string } }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; lesson: string }> }) {
+  const { lang, lesson } = await params;
   const labels: Record<string, string> = { python: 'Python', typescript: 'TypeScript', java: 'Java' };
-  const name = labels[params.lang] || params.lang;
+  const name = labels[lang] || lang;
   return {
-    title: `${name} Lesson ${params.lesson}`,
-    description: `${name} writing lesson ${params.lesson}`,
+    title: `${name} Lesson ${lesson}`,
+    description: `${name} writing lesson ${lesson}`,
   };
 }
 

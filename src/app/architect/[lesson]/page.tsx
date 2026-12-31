@@ -7,10 +7,11 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }: { params: { lesson: string } }) {
+export async function generateMetadata({ params }: { params: Promise<{ lesson: string }> }) {
+  const { lesson } = await params;
   return {
-    title: `Architect Lesson ${params.lesson}`,
-    description: `AWS Solutions Architect lesson ${params.lesson}`,
+    title: `Architect Lesson ${lesson}`,
+    description: `AWS Solutions Architect lesson ${lesson}`,
   };
 }
 
