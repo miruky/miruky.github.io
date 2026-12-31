@@ -280,7 +280,7 @@ export const readingPassages950: ReadingPassage[] = [
   {
     id: 39,
     title: 'Quantum-Resistant Cryptographic Protocol Specification',
-    passage: `This document specifies the technical requirements for implementing the Lattice-Based Key Encapsulation Mechanism (LB-KEM) within enterprise communication systems, in accordance with NIST Post-Quantum Cryptography Standard FIPS 205. The protocol supersedes legacy RSA and elliptic curve key exchange mechanisms, which are demonstrably vulnerable to cryptanalysis by sufficiently powerful quantum computers employing Shor's algorithm. LB-KEM derives its security from the computational intractability of the Learning With Errors (LWE) problem over structured lattices, for which no efficient quantum algorithm is presently known. Implementation shall conform to the following specifications: key generation must produce a public key not exceeding 1,568 bytes and a private key not exceeding 3,168 bytes, with encapsulation yielding a shared secret of 256 bits. The protocol mandates a minimum security level equivalent to 192 bits of classical security, corresponding to NIST Security Level 4. All implementations must incorporate constant-time execution to preclude timing-based side-channel attacks, and shall employ masking countermeasures against differential power analysis. Interoperability testing must demonstrate compatibility with TLS 1.3 handshake protocols through the designated hybrid key exchange extension, wherein a classical ECDH exchange operates concurrently with LB-KEM to provide defense-in-depth during the transitional period. Performance benchmarks shall not exceed a 15% latency overhead relative to incumbent ECDH-only implementations across representative network conditions. Compliance certification requires successful completion of both the Cryptographic Algorithm Validation Program and an independent penetration assessment.`,
+    passage: `This document specifies the technical requirements for implementing the Lattice-Based Key Encapsulation Mechanism (LB-KEM) within enterprise communication systems, in accordance with NIST Post-Quantum Cryptography Standard FIPS 203. The protocol supersedes legacy RSA and elliptic curve key exchange mechanisms, which are demonstrably vulnerable to cryptanalysis by sufficiently powerful quantum computers employing Shor's algorithm. LB-KEM derives its security from the computational intractability of the Learning With Errors (LWE) problem over structured lattices, for which no efficient quantum algorithm is presently known. Implementation shall conform to the following specifications: key generation must produce a public key not exceeding 1,568 bytes and a private key not exceeding 3,168 bytes, with encapsulation yielding a shared secret of 256 bits. The protocol mandates a minimum security level equivalent to 192 bits of classical security, corresponding to NIST Security Category 3. All implementations must incorporate constant-time execution to preclude timing-based side-channel attacks, and shall employ masking countermeasures against differential power analysis. Interoperability testing must demonstrate compatibility with TLS 1.3 handshake protocols through the designated hybrid key exchange extension, wherein a classical ECDH exchange operates concurrently with LB-KEM to provide defense-in-depth during the transitional period. Performance benchmarks shall not exceed a 15% latency overhead relative to incumbent ECDH-only implementations across representative network conditions. Compliance certification requires successful completion of both the Cryptographic Algorithm Validation Program and an independent penetration assessment.`,
     level: 950,
     category: 'technical specification',
     questions: [
@@ -418,7 +418,7 @@ export const readingPassages950: ReadingPassage[] = [
   {
     id: 41,
     title: 'Sovereign Debt Restructuring and Creditor Coordination',
-    passage: `The contemporary architecture of sovereign debt restructuring remains fundamentally inadequate for addressing the scale and complexity of fiscal crises confronting emerging market economies. The absence of a statutory international bankruptcy framework for sovereigns means that debt workouts are conducted through ad hoc negotiations among heterogeneous creditor groups with divergent interests and disparate legal claims. The proliferation of bond financing—which has supplanted syndicated bank lending as the predominant vehicle for sovereign borrowing—has exponentially increased the coordination challenges, as bondholder anonymity and dispersal render collective action prohibitively difficult. Collective action clauses (CACs), now standard in international bond issuances, represent a partial amelioration insofar as they enable qualified majority voting on restructuring terms, thereby constraining holdout creditors who might otherwise litigate for full repayment. However, CACs operate within individual bond series and do not address the aggregation problem across multiple instruments. The introduction of single-limb aggregated CACs, pioneered in Eurozone sovereign bonds, constitutes a significant procedural advancement by permitting a single vote across all affected series, yet their adoption in non-Eurozone issuances remains inconsistent. Meanwhile, the growing participation of non-traditional creditors—including Chinese state-owned financial institutions with opaque lending practices and bilateral political considerations—has introduced additional layers of complexity. The Common Framework for Debt Treatments established under the G20 was intended to bridge these gaps, but its implementation has been glacially slow, plagued by disagreements over comparability of treatment and the reluctance of certain creditors to accept losses commensurate with their exposure.`,
+    passage: `The contemporary architecture of sovereign debt restructuring remains fundamentally inadequate for addressing the scale and complexity of fiscal crises confronting emerging market economies. The absence of a statutory international bankruptcy framework for sovereigns means that debt workouts are conducted through ad hoc negotiations among heterogeneous creditor groups with divergent interests and disparate legal claims. The proliferation of bond financing—which has supplanted syndicated bank lending as the predominant vehicle for sovereign borrowing—has exponentially increased the coordination challenges, as bondholder anonymity and dispersal render collective action prohibitively difficult. Collective action clauses (CACs), now standard in international bond issuances, represent a partial amelioration insofar as they enable qualified majority voting on restructuring terms, thereby constraining holdout creditors who might otherwise litigate for full repayment. However, traditional CACs operate within individual bond series and do not address the aggregation problem across multiple instruments. The introduction of single-limb aggregated CACs, which spread through international sovereign bonds after the International Capital Market Association published model clauses in 2014, constitutes a significant procedural advancement by permitting a single vote across all affected series. Their adoption has nevertheless been uneven: Eurozone sovereigns long relied on a two-limb design that also requires a vote within each series. Meanwhile, the growing participation of non-traditional creditors—including Chinese state-owned financial institutions with opaque lending practices and bilateral political considerations—has introduced additional layers of complexity. The Common Framework for Debt Treatments established under the G20 was intended to bridge these gaps, but its implementation has been glacially slow, plagued by disagreements over comparability of treatment and the reluctance of certain creditors to accept losses commensurate with their exposure.`,
     level: 950,
     category: 'academic article',
     questions: [
@@ -463,16 +463,16 @@ export const readingPassages950: ReadingPassage[] = [
         question: 'What can be inferred about single-limb aggregated CACs?',
         choices: [
           'They have been universally adopted in all sovereign bond markets.',
-          'They represent progress but have not been consistently adopted outside the Eurozone.',
+          'They represent progress but have not been adopted consistently across markets.',
           'They have completely solved the holdout creditor problem.',
           'They were developed by Chinese financial institutions.'
         ],
         answer: 1,
-        explanation: '単一ブランチ集約CACは「significant procedural advancement」であるが、「non-Eurozone issuancesでの採用がinconsistent」であると述べられており、進歩はあるがユーロ圏外では一貫して採用されていないことが推測できます。'
+        explanation: '単一投票型（single-limb）の集約CACは「significant procedural advancement」である一方、「Their adoption has nevertheless been uneven」と述べられており、進歩ではあるものの、市場によって採用にばらつきがあることが推測できます。'
       },
       {
         id: 5,
-        question: 'Which of the following is NOT stated as a reason for the G20 Common Framework\'s slow implementation?',
+        question: 'Which of the following is NOT mentioned as a factor complicating sovereign debt restructuring?',
         choices: [
           'Disagreements over comparability of treatment.',
           'Reluctance of certain creditors to accept proportional losses.',
@@ -480,7 +480,7 @@ export const readingPassages950: ReadingPassage[] = [
           'The growing participation of non-traditional creditors.'
         ],
         answer: 2,
-        explanation: 'G20共通フレームワークの実施遅延の理由として、待遇の同等性に関する意見の相違と特定の債権者の損失受け入れへの消極性が挙げられていますが、G20加盟国からの資金不足については述べられていません。'
+        explanation: '債務再編を難しくする要因として、待遇の同等性に関する意見の相違、特定の債権者の損失受け入れへの消極性、非伝統的な債権者の参加拡大が挙げられていますが、G20加盟国からの資金不足については述べられていません。'
       }
     ]
   },
@@ -517,15 +517,15 @@ export const readingPassages950: ReadingPassage[] = [
       },
       {
         id: 3,
-        question: 'The phrase "proximate cause" as used in the passage most likely refers to:',
+        question: 'The phrase "proximately caused" as used in the passage is closest in meaning to:',
         choices: [
-          'any remote or indirect cause of an incident',
-          'a cause that is sufficiently direct and closely related to the resulting harm',
-          'a cause that occurs after the incident',
-          'only physical contact between vehicles'
+          'brought about only remotely or indirectly',
+          'brought about in a sufficiently direct and closely related way',
+          'discovered long after the incident',
+          'limited to physical contact between vehicles'
         ],
         answer: 1,
-        explanation: '「proximate cause（近因）」は法律用語で、結果として生じた損害に十分に直接的かつ密接に関連する原因を指します。'
+        explanation: '「proximately caused」は法律用語の「proximate cause（近因）」に基づく表現で、損害が十分に直接的かつ密接に関連する原因から生じたことを表します。'
       },
       {
         id: 4,
@@ -556,7 +556,7 @@ export const readingPassages950: ReadingPassage[] = [
   {
     id: 43,
     title: 'Meridian Pharmaceuticals Strategic Outlook',
-    passage: `Meridian Pharmaceuticals' fiscal year 2025 results reflect a pivotal transition as the company navigates patent expirations on its legacy cardiovascular portfolio while simultaneously scaling its oncology and immunology pipeline. Total revenue declined 3.2% to $22.4 billion, with losses from generic erosion of Cardiovex ($1.8 billion reduction) partially offset by the strong commercial launch of Oncolyx, our PD-L1 checkpoint inhibitor, which generated $3.7 billion in its first full year of availability. Research and development expenditure increased to $5.1 billion, representing 22.8% of revenue, as we advanced twelve compounds through late-stage clinical trials. The Phase III ILLUMINATE study for our bispecific antibody MRD-4720 in relapsed/refractory diffuse large B-cell lymphoma demonstrated a statistically significant improvement in overall survival (hazard ratio 0.68, p<0.001), positioning the compound for regulatory submission in Q3 2026. Geographically, our Asia-Pacific operations achieved 18.4% revenue growth, driven by expanded market access agreements in Japan, South Korea, and emerging Southeast Asian markets. Conversely, European revenue contracted 5.7% due to intensified pricing pressures under revised national health technology assessment frameworks. The Board has authorized a comprehensive portfolio optimization initiative, including the divestiture of our consumer health division, projected to generate approximately $4.2 billion in proceeds. These resources will be redeployed toward strategic bolt-on acquisitions in cell and gene therapy, consistent with our long-term vision of becoming the preeminent platform in precision medicine. Net income attributable to shareholders was $4.1 billion, representing earnings per diluted share of $7.83.`,
+    passage: `Meridian Pharmaceuticals' fiscal year 2025 results reflect a pivotal transition as the company navigates patent expirations on its legacy cardiovascular portfolio while simultaneously scaling its oncology and immunology pipeline. Total revenue declined 3.2% to $22.4 billion, with losses from generic erosion of Cardiovex ($1.8 billion reduction) partially offset by the strong commercial launch of Oncolyx, our PD-L1 checkpoint inhibitor, which generated $3.7 billion in its first full year of availability. Research and development expenditure increased to $5.1 billion, representing 22.8% of revenue, as we advanced twelve compounds through late-stage clinical trials. The Phase III ILLUMINATE study for our bispecific antibody MRD-4720 in relapsed/refractory diffuse large B-cell lymphoma demonstrated a statistically significant improvement in overall survival (hazard ratio 0.68, p<0.001), positioning the compound for regulatory submission in Q3 2026. Geographically, our Asia-Pacific operations achieved 18.4% revenue growth, driven by expanded market access agreements in Japan, South Korea, and emerging Southeast Asian markets. Conversely, European revenue contracted 5.7% due to intensified pricing pressures under revised national health technology assessment frameworks and unfavorable currency movements. The Board has authorized a comprehensive portfolio optimization initiative, including the divestiture of our consumer health division, projected to generate approximately $4.2 billion in proceeds. These resources will be redeployed toward strategic bolt-on acquisitions in cell and gene therapy, consistent with our long-term vision of becoming the preeminent platform in precision medicine. Net income attributable to shareholders was $4.1 billion, representing earnings per diluted share of $7.83.`,
     level: 950,
     category: 'annual report',
     questions: [
@@ -615,10 +615,10 @@ export const readingPassages950: ReadingPassage[] = [
           'Intensified pricing pressures.',
           'Revised national health technology assessment frameworks.',
           'Loss of key distribution partnerships.',
-          'Both A and B are cited as reasons.'
+          'Unfavorable currency movements.'
         ],
         answer: 2,
-        explanation: '欧州の収益減少の理由として価格圧力の強化と改訂された医療技術評価フレームワークが挙げられていますが、主要流通パートナーシップの喪失については言及されていません。'
+        explanation: '欧州の収益減少の理由として価格圧力の強化、改訂された医療技術評価フレームワーク、不利な為替変動が挙げられていますが、主要流通パートナーシップの喪失については言及されていません。'
       }
     ]
   },
@@ -832,7 +832,7 @@ export const readingPassages950: ReadingPassage[] = [
   {
     id: 47,
     title: 'The Geopolitics of Critical Mineral Supply Chains',
-    passage: `The accelerating global transition to renewable energy technologies has precipitated an acute reconfiguration of geopolitical power dynamics, centered on the control of critical mineral supply chains. Lithium, cobalt, rare earth elements, and other minerals essential for manufacturing electric vehicle batteries, wind turbines, and photovoltaic cells are characterized by extreme geographic concentration: the Democratic Republic of Congo supplies approximately 70% of the world's cobalt, China processes over 80% of the world's rare earth elements, and the "lithium triangle" of Chile, Argentina, and Bolivia contains more than half of known global lithium reserves. This concentration engenders vulnerabilities analogous to—and arguably exceeding—those historically associated with petroleum dependency. Unlike oil, for which substitutes and diversification strategies have been extensively developed over decades, many critical minerals have no viable substitutes in their key applications, and the capital-intensive, environmentally complex nature of mining operations imposes decade-long lead times on new supply development. China's strategic dominance extends beyond raw extraction to encompass the entirety of the midstream processing and refining value chain, conferring formidable leverage over downstream manufacturers regardless of where minerals are originally sourced. Western industrial democracies have belatedly recognized this strategic exposure, launching initiatives such as the EU Critical Raw Materials Act and the U.S. Inflation Reduction Act's domestic sourcing provisions. However, these measures confront the inescapable tension between the urgency of the energy transition and the protracted timelines required to establish resilient, geographically diversified supply chains. The risk of "green protectionism"—wherein critical mineral policies become instruments of trade confrontation rather than genuine supply security—further complicates an already fraught geopolitical landscape.`,
+    passage: `The accelerating global transition to renewable energy technologies has precipitated an acute reconfiguration of geopolitical power dynamics, centered on the control of critical mineral supply chains. Lithium, cobalt, rare earth elements, and other minerals essential for manufacturing electric vehicle batteries, wind turbines, and photovoltaic cells are characterized by extreme geographic concentration: the Democratic Republic of Congo supplies approximately 70% of the world's cobalt, China processes over 80% of the world's rare earth elements, and the "lithium triangle" of Chile, Argentina, and Bolivia holds the world's largest concentration of identified lithium resources. This concentration engenders vulnerabilities analogous to—and arguably exceeding—those historically associated with petroleum dependency. Unlike oil, for which substitutes and diversification strategies have been extensively developed over decades, many critical minerals have no viable substitutes in their key applications, and the capital-intensive, environmentally complex nature of mining operations imposes decade-long lead times on new supply development. China's strategic dominance extends beyond raw extraction to encompass the entirety of the midstream processing and refining value chain, conferring formidable leverage over downstream manufacturers regardless of where minerals are originally sourced. Western industrial democracies belatedly recognized this strategic exposure in the early 2020s, launching initiatives such as the U.S. Inflation Reduction Act of 2022 and the EU Critical Raw Materials Act of 2024. However, such measures confront the inescapable tension between the urgency of the energy transition and the protracted timelines required to establish resilient, geographically diversified supply chains. The risk of "green protectionism"—wherein critical mineral policies become instruments of trade confrontation rather than genuine supply security—further complicates an already fraught geopolitical landscape.`,
     level: 950,
     category: 'academic article',
     questions: [
@@ -858,7 +858,7 @@ export const readingPassages950: ReadingPassage[] = [
           'Critical minerals are only used in military applications.'
         ],
         answer: 1,
-        explanation: '本文では、石油と異なり多くの重要鉱物には実行可能な代替品がなく、新規供給開発に数十年のリードタイムがかかると説明しています。'
+        explanation: '本文では、石油と異なり多くの重要鉱物には実行可能な代替品がなく、新規供給の開発には10年単位のリードタイムがかかると説明しています。'
       },
       {
         id: 3,

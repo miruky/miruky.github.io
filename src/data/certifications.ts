@@ -91,6 +91,7 @@ export const certifications: Certification[] = [
     badge: 'ANS',
     level: 'specialty',
     image: '/images/certs/ANS.webp',
+    note: '2026年で試験終了',
   },
   {
     name: 'AWS Certified Machine Learning - Specialty',
@@ -98,6 +99,7 @@ export const certifications: Certification[] = [
     badge: 'MLS',
     level: 'specialty',
     image: '/images/certs/MLS.webp',
+    note: '2026年で試験終了',
   },
   {
     name: 'AWS Microcredentials 10種',

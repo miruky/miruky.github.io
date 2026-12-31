@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { FaCalendar, FaTag, FaArrowRight } from 'react-icons/fa';
 
 export const metadata = {
-  title: 'Blog | mirukyのIT備忘録',
+  title: 'Blog',
   description: 'mirukyによるIT技術ブログ',
 };
 
@@ -45,9 +45,9 @@ export default function BlogPage() {
                 <h2 className="text-lg font-bold dark:text-white text-slate-900 group-hover:text-cyan-700 dark:group-hover:text-accent-cyan transition-colors mb-2">
                   {post.title}
                 </h2>
-                {post.description && (
+                {(post.description || post.excerpt) && (
                   <p className="text-sm text-slate-600 dark:text-slate-400 mb-3 leading-relaxed">
-                    {post.description}
+                    {post.description || post.excerpt}
                   </p>
                 )}
                 <div className="flex items-center justify-between">

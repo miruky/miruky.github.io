@@ -178,10 +178,10 @@ export const toeicPart5Questions: ToeicPart5Question[] = [
   },
   {
     id: 22,
-    sentence: 'Please ______ the attached document and return it by the end of the day.',
+    sentence: 'Please ______ the attached document and confirm by the end of the day that no changes are needed.',
     choices: ['revise', 'review', 'revive', 'revolve'],
     answer: 1,
-    explanation: '書類を「確認する」は review が適切です。revise は「修正する」、revive は「復活させる」、revolve は「回転する」で文脈に合いません。',
+    explanation: '変更が不要かどうか書類を「確認する」のは review が適切です。revise は「修正する」、revive は「復活させる」、revolve は「回転する」で文脈に合いません。',
     category: '語彙問題',
   },
   {
@@ -351,7 +351,7 @@ export const toeicPart5Questions: ToeicPart5Question[] = [
   {
     id: 43,
     sentence: 'If the budget ______ approved, we would begin construction immediately.',
-    choices: ['is', 'was', 'were', 'has been'],
+    choices: ['is', 'will be', 'were', 'has been'],
     answer: 2,
     explanation: '仮定法過去の if 節では be 動詞は were を使います。主節に would があるため仮定法と判断できます。were が正解。',
     category: '動詞の形',
@@ -399,9 +399,9 @@ export const toeicPart5Questions: ToeicPart5Question[] = [
   {
     id: 49,
     sentence: 'The equipment needs ______ before it can be used in the production line.',
-    choices: ['to inspect', 'to be inspected', 'inspecting', 'inspect'],
+    choices: ['to inspect', 'to be inspected', 'be inspected', 'inspect'],
     answer: 1,
-    explanation: '設備は「検査される」側なので受動態が必要です。needs to be inspected が正解。to inspect は能動態、inspecting も可能ですが to be inspected がより標準的です。',
+    explanation: '設備は「検査される」側なので受動態が必要です。needs to be inspected が正解。to inspect は能動態で、be inspected は to が足りません。needs inspecting に言い換えることもできます。',
     category: '動詞の形',
   },
   {
@@ -439,7 +439,7 @@ export const toeicPart5Questions: ToeicPart5Question[] = [
   {
     id: 54,
     sentence: 'Ms. Park ______ as the director of operations for over ten years before retiring.',
-    choices: ['serves', 'served', 'has served', 'had served'],
+    choices: ['serves', 'serving', 'has served', 'had served'],
     answer: 3,
     explanation: 'before retiring（退職する前に）という過去の基準時点より前から継続していたことを表すため、過去完了形 had served が正解。',
     category: '動詞の形',
@@ -459,9 +459,9 @@ export const toeicPart5Questions: ToeicPart5Question[] = [
   {
     id: 56,
     sentence: 'The seminar will be held ______ the grand ballroom on the second floor.',
-    choices: ['at', 'in', 'on', 'to'],
+    choices: ['for', 'in', 'on', 'to'],
     answer: 1,
-    explanation: '部屋や閉じた空間の中では in を使います。in the grand ballroom が正解。at は地点、on は表面、to は方向を表します。',
+    explanation: '部屋や閉じた空間の中では in を使います。in the grand ballroom が正解。for は目的や期間、on は表面、to は方向を表します。',
     category: '前置詞',
   },
   {
@@ -475,9 +475,9 @@ export const toeicPart5Questions: ToeicPart5Question[] = [
   {
     id: 58,
     sentence: 'The increase in sales was largely ______ to the new advertising campaign.',
-    choices: ['because', 'due', 'owing', 'thanks'],
+    choices: ['because', 'due', 'since', 'along'],
     answer: 1,
-    explanation: 'be due to ~ で「〜に起因する」。due が正解。because は because of の形が必要、owing は owing to の形で使いますが be owing to は不自然、thanks は thanks to の形です。',
+    explanation: 'be due to ~ で「〜に起因する」。due が正解。because は because of の形が必要、since は「〜以来、〜なので」、along は along with の形で使います。',
     category: '前置詞',
   },
   {
@@ -582,10 +582,10 @@ export const toeicPart5Questions: ToeicPart5Question[] = [
   },
   {
     id: 71,
-    sentence: 'Mr. Kim will handle the project ______ Ms. Lee is on maternity leave.',
-    choices: ['while', 'although', 'unless', 'once'],
+    sentence: 'Mr. Kim will handle Ms. Lee\'s projects ______ she is on maternity leave.',
+    choices: ['while', 'although', 'unless', 'so that'],
     answer: 0,
-    explanation: 'リー氏が産休の「間」キム氏が担当は while（〜の間）が正解。although は逆接、unless は条件、once は「〜したらすぐ」です。',
+    explanation: 'リー氏が産休の「間」キム氏が担当は while（〜の間）が正解。although は逆接、unless は条件、so that は目的を表します。',
     category: '接続詞',
   },
   {
@@ -599,9 +599,9 @@ export const toeicPart5Questions: ToeicPart5Question[] = [
   {
     id: 73,
     sentence: '______ the merger is finalized, both companies will operate independently.',
-    choices: ['Until', 'Since', 'Although', 'Because'],
+    choices: ['Until', 'Since', 'Whether', 'Because'],
     answer: 0,
-    explanation: '合併が完了する「まで」独立して運営は Until（〜まで）が正解。Since は理由、Although は逆接、Because は理由です。',
+    explanation: '合併が完了する「まで」独立して運営は Until（〜まで）が正解。Since と Because は理由、Whether は「〜かどうか」です。',
     category: '接続詞',
   },
   {
@@ -642,10 +642,10 @@ export const toeicPart5Questions: ToeicPart5Question[] = [
   },
   {
     id: 78,
-    sentence: 'The responsibility for the project\'s success lies with ______ who leads the team.',
-    choices: ['whoever', 'whomever', 'whatever', 'whichever'],
+    sentence: 'The responsibility for the project\'s success lies with ______ leads the team.',
+    choices: ['whoever', 'whomever', 'whatever', 'whose'],
     answer: 0,
-    explanation: 'who leads the team の主語になるため主格の whoever が正解。whomever は目的格、whatever は「何でも」、whichever は「どちらでも」です。',
+    explanation: 'leads の主語になるため主格の whoever（〜する人は誰でも）が正解。whomever は目的格、whose は所有格で、whatever は人ではなく物事を指します。',
     category: '代名詞',
   },
   {
@@ -658,18 +658,18 @@ export const toeicPart5Questions: ToeicPart5Question[] = [
   },
   {
     id: 80,
-    sentence: 'The clients praised the team for ______ excellent work on the project.',
+    sentence: 'The clients praised the team members for ______ excellent work on the project.',
     choices: ['it', 'its', 'they', 'their'],
     answer: 3,
-    explanation: '名詞 work を修飾するには所有格が必要です。the team を受ける所有格として their が正解。its は単数ですが team は集合名詞で their も使えます。',
+    explanation: '名詞 work を修飾するには所有格が必要です。複数形の the team members を受けるので their が正解。its は単数の名詞を受ける所有格です。',
     category: '代名詞',
   },
   {
     id: 81,
     sentence: 'This printer is not working properly. Could you check ______ in the supply room?',
-    choices: ['one', 'other', 'the one', 'the other'],
+    choices: ['ones', 'other', 'the one', 'each other'],
     answer: 2,
-    explanation: '供給室にある特定のプリンターを指すため the one が正解。one は不特定、other は冠詞なし、the other は2つのうちのもう1つを指しますが文脈ではプリンターが2台とは限りません。',
+    explanation: '供給室にある特定のプリンターを指すため the one が正解。ones は複数、other は単独では使えず、each other は「お互い」です。',
     category: '代名詞',
   },
   {
@@ -743,9 +743,9 @@ export const toeicPart5Questions: ToeicPart5Question[] = [
   {
     id: 90,
     sentence: 'Of all the candidates interviewed, Ms. Yamada was considered ______ qualified for the position.',
-    choices: ['more', 'much', 'most', 'the most'],
+    choices: ['more', 'much', 'the more', 'the most'],
     answer: 3,
-    explanation: 'Of all ~ で3人以上の中から最も〜を表すため最上級が必要です。the most qualified が正解。',
+    explanation: 'Of all ~ で3人以上の中から最も〜を表すため最上級が必要です。the most qualified が正解。the more は2人を比べるときの形です。',
     category: '比較',
   },
 
@@ -789,7 +789,7 @@ export const toeicPart5Questions: ToeicPart5Question[] = [
     sentence: '______ the manager said at the meeting surprised everyone in the department.',
     choices: ['That', 'What', 'Which', 'How'],
     answer: 1,
-    explanation: '先行詞を含む関係代名詞 What（〜すること）が正解。What the manager said で「マネージャーが言ったこと」。That は主語になれません（名詞節を導く that は主語にはなりにくい）。',
+    explanation: '先行詞を含む関係代名詞 What（〜すること）が正解。What the manager said で「マネージャーが言ったこと」。That も主語になる名詞節を導けますが、後ろには完全な文が続きます。ここでは said の目的語が欠けているため使えません。',
     category: '関係詞',
   },
 

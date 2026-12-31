@@ -9,7 +9,7 @@ export const BADGE_MAP: Record<string, { slug: string; color: string }> = {
   'AWS Lambda': { slug: 'awslambda', color: 'FF9900' },
   'Amazon VPC': { slug: 'amazonwebservices', color: '232F3E' },
   'Amazon RDS': { slug: 'amazonrds', color: '527FFF' },
-  'Amazon CloudFront': { slug: 'amazoncloudwatch', color: 'FF4F8B' },
+  'Amazon CloudFront': { slug: 'amazonwebservices', color: 'FF4F8B' },
   'Amazon Connect': { slug: 'amazonwebservices', color: 'FF9900' },
   'Amazon Bedrock': { slug: 'amazonwebservices', color: '232F3E' },
   'Amazon Lex': { slug: 'amazonalexa', color: '00CAFF' },

@@ -4,7 +4,7 @@ export const readingPassages800: ReadingPassage[] = [
   {
     id: 18,
     title: 'Quarterly Revenue Analysis',
-    passage: `Meridian Technologies released its third-quarter earnings report on Friday, revealing a 14% year-over-year increase in consolidated revenue, which reached $3.2 billion. The growth was primarily driven by the company's cloud computing division, which saw a remarkable 38% surge in subscription-based services. However, the hardware segment experienced a modest decline of 4%, attributed to ongoing supply chain disruptions and intensified competition from emerging markets. Chief Financial Officer Laura Chen noted that operating margins improved by 2.3 percentage points, reflecting the company's strategic pivot toward higher-margin software solutions. "Our disciplined approach to cost management, combined with accelerating demand for enterprise cloud services, has positioned us favorably for sustained profitability," Chen stated during the earnings call. Looking ahead, Meridian revised its full-year guidance upward, projecting annual revenue between $12.5 billion and $12.8 billion, contingent upon the successful integration of its recently acquired cybersecurity subsidiary, ShieldNet. Analysts have responded positively, with several upgrading their price targets for Meridian's stock.`,
+    passage: `Meridian Technologies released its third-quarter earnings report on Friday, revealing a 14% year-over-year increase in consolidated revenue, which reached $3.2 billion. The growth was primarily driven by the company's cloud computing division, which saw a remarkable 38% surge in subscription-based services. However, the hardware segment experienced a modest decline of 4%, attributed to ongoing supply chain disruptions, longer product replacement cycles, and intensified competition from emerging markets. Chief Financial Officer Laura Chen noted that operating margins improved by 2.3 percentage points, reflecting the company's strategic pivot toward higher-margin software solutions. "Our disciplined approach to cost management, combined with accelerating demand for enterprise cloud services, has positioned us favorably for sustained profitability," Chen stated during the earnings call. Looking ahead, Meridian revised its full-year guidance upward, projecting annual revenue between $12.5 billion and $12.8 billion, contingent upon the successful integration of its recently acquired cybersecurity subsidiary, ShieldNet. Analysts have responded positively, with several upgrading their price targets for Meridian's stock.`,
     level: 800,
     category: 'business report',
     questions: [
@@ -63,10 +63,10 @@ export const readingPassages800: ReadingPassage[] = [
           'Supply chain disruptions',
           'Competition from emerging markets',
           'Decreased consumer spending',
-          'Both A and B are mentioned'
+          'Longer product replacement cycles'
         ],
         answer: 2,
-        explanation: 'サプライチェーンの混乱と新興市場からの競争は言及されていますが、消費者支出の減少は述べられていません。'
+        explanation: 'サプライチェーンの混乱、買い替えサイクルの長期化、新興市場からの競争は言及されていますが、消費者支出の減少は述べられていません。'
       }
     ]
   },
@@ -279,29 +279,29 @@ export const readingPassages800: ReadingPassage[] = [
   },
   {
     id: 22,
-    title: 'Global Semiconductor Shortage Update',
-    passage: `The prolonged global semiconductor shortage that has disrupted industries worldwide for nearly two years shows signs of gradual alleviation, according to a comprehensive report released by the International Semiconductor Trade Association (ISTA). However, the report cautions that full recovery to pre-shortage supply levels is unlikely before the second half of next year. The automotive sector, which has been disproportionately affected due to its reliance on legacy chip architectures, continues to face significant bottlenecks. Major automakers, including Stellantis and Hyundai, have reported production shortfalls of approximately 15-20% relative to pre-shortage output levels. Conversely, the consumer electronics segment has demonstrated a more robust recovery, with leading manufacturers reporting near-normal inventory levels. The ISTA attributes this disparity to the prioritization of high-margin, cutting-edge chips by foundries such as TSMC and Samsung, which align more closely with consumer electronics demand. To mitigate future vulnerabilities, several governments have announced substantial investments in domestic semiconductor manufacturing capabilities. The United States CHIPS Act has allocated $52 billion, while the European Union's Chips Act commits €43 billion to bolster regional production capacity. Industry analysts caution, however, that these facilities will require three to five years to become fully operational.`,
+    title: 'Report on the Global Semiconductor Shortage',
+    passage: `The global semiconductor shortage that disrupted industries worldwide in the early 2020s eased only gradually, according to a comprehensive retrospective report released by the International Semiconductor Trade Association (ISTA). The report notes that full recovery to pre-shortage supply levels took considerably longer than manufacturers had initially predicted. The automotive sector, which was disproportionately affected due to its reliance on legacy chip architectures, faced the most persistent bottlenecks. At the height of the shortage, several major automakers reported production shortfalls of approximately 15-20% relative to pre-shortage output levels. Conversely, the consumer electronics segment demonstrated a more robust recovery, with leading manufacturers returning to near-normal inventory levels well ahead of carmakers. The ISTA attributes this disparity to the prioritization of high-margin, cutting-edge chips by foundries such as TSMC and Samsung, which aligned more closely with consumer electronics demand. To mitigate future vulnerabilities, several governments responded with substantial investments in domestic semiconductor manufacturing capabilities. The United States CHIPS and Science Act of 2022 provided more than $52 billion, while the European Chips Act, which took effect in 2023, aimed to mobilize €43 billion in public and private investment. Industry analysts cautioned, however, that the new facilities would require three to five years to become fully operational.`,
     level: 800,
     category: 'news article',
     questions: [
       {
         id: 1,
-        question: 'What is the current state of the semiconductor shortage?',
+        question: 'According to the report, how did the semiconductor shortage end?',
         choices: [
-          'It has been completely resolved',
-          'It shows signs of gradual improvement',
-          'It is worsening significantly',
-          'It has had no impact on industries'
+          'It was resolved almost immediately',
+          'It eased little by little',
+          'It ended when automakers stopped using chips',
+          'It ended without affecting any industries'
         ],
         answer: 1,
-        explanation: '「shows signs of gradual alleviation」と述べられており、徐々に改善の兆しが見られるという状態です。'
+        explanation: '「eased only gradually」と述べられており、半導体不足は徐々に解消したことがわかります。'
       },
       {
         id: 2,
-        question: 'Why has the automotive sector been more severely affected?',
+        question: 'Why was the automotive sector more severely affected?',
         choices: [
           'Automakers failed to order chips in advance',
-          'The sector relies on older chip designs',
+          'The sector relied on older chip designs',
           'Cars require more semiconductors than other products',
           'Government regulations restricted chip allocation'
         ],
@@ -312,10 +312,10 @@ export const readingPassages800: ReadingPassage[] = [
         id: 3,
         question: 'What can be inferred about the government investments mentioned?',
         choices: [
-          'They will immediately solve the shortage',
-          'They are focused only on consumer electronics',
-          'They represent a long-term strategic response',
-          'They have been criticized as insufficient'
+          'They immediately solved the shortage',
+          'They focused only on consumer electronics',
+          'They represented a long-term strategic response',
+          'They were criticized as insufficient'
         ],
         answer: 2,
         explanation: '施設が完全稼働するまで3〜5年かかるとあり、これらの投資が短期的な解決策ではなく長期的な戦略的対応であることが推測できます。'
@@ -336,13 +336,13 @@ export const readingPassages800: ReadingPassage[] = [
         id: 5,
         question: 'Which of the following is NOT stated in the report?',
         choices: [
-          'TSMC prioritizes high-margin chips',
-          'The US CHIPS Act allocated $52 billion',
-          'Full recovery is expected before next year',
-          'Hyundai reported production shortfalls'
+          'Foundries such as TSMC prioritized high-margin chips',
+          'The US law provided more than $52 billion',
+          'Full recovery came sooner than manufacturers had predicted',
+          'Some automakers reported production shortfalls'
         ],
         answer: 2,
-        explanation: '「full recovery to pre-shortage supply levels is unlikely before the second half of next year」とあり、来年前半までの完全回復は見込めないとされています。来年前に回復するとは述べられていません。'
+        explanation: '「full recovery to pre-shortage supply levels took considerably longer than manufacturers had initially predicted」とあり、完全な回復にはメーカーの当初の予測より長い時間がかかりました。予測より早く回復したとは述べられていません。'
       }
     ]
   },
@@ -840,7 +840,7 @@ Vice President, Human Resources`,
     title: 'Data Privacy Compliance Letter',
     passage: `Dear Valued Clients,
 
-We are writing to inform you of significant updates to our data handling practices in response to the recently enacted Global Data Protection Regulation (GDPR-II), which takes effect on July 1. As your trusted financial services provider, Meridian Capital Management is committed to maintaining the highest standards of data privacy and security for all client information. Effective immediately, we have implemented enhanced data encryption protocols utilizing AES-256 encryption for all stored client data and end-to-end TLS 1.3 encryption for data in transit. Additionally, we have appointed a dedicated Chief Data Protection Officer, Ms. Ingrid Steffensen, who will oversee compliance across all jurisdictions in which we operate. Under the new regulation, you have expanded rights concerning your personal data, including the right to request a comprehensive data audit detailing precisely what information we hold, the purposes for which it is processed, and all third parties with whom it has been shared. You may also exercise your right to data portability, enabling seamless transfer of your financial records to another institution. To facilitate these requests, we have established a secure online portal accessible at privacy.meridiancap.com. We encourage all clients to review the updated Privacy Policy and Terms of Service, available on our website, at their earliest convenience.
+We are writing to inform you of significant updates to our data handling practices in response to the recently enacted Financial Data Protection Act (FDPA), which takes effect on July 1. As your trusted financial services provider, Meridian Capital Management is committed to maintaining the highest standards of data privacy and security for all client information. Effective immediately, we have implemented enhanced data encryption protocols utilizing AES-256 encryption for all stored client data and TLS 1.3 encryption for data in transit. Additionally, we have appointed a dedicated Chief Data Protection Officer, Ms. Ingrid Steffensen, who will oversee compliance across all jurisdictions in which we operate. Under the new law, you have expanded rights concerning your personal data, including the right to request a comprehensive data audit detailing precisely what information we hold, the purposes for which it is processed, and all third parties with whom it has been shared. You may also exercise your right to data portability, enabling seamless transfer of your financial records to another institution. To facilitate these requests, we have established a secure online portal accessible at privacy.meridiancap.com. We encourage all clients to review the updated Privacy Policy and Terms of Service, available on our website, at their earliest convenience.
 
 Sincerely,
 David Morales
@@ -854,11 +854,11 @@ Chief Compliance Officer`,
         choices: [
           'A data breach at the company',
           'Client complaints about privacy',
-          'New data protection legislation (GDPR-II)',
+          'New data protection legislation (FDPA)',
           'An internal audit recommendation'
         ],
         answer: 2,
-        explanation: '「in response to the recently enacted Global Data Protection Regulation (GDPR-II)」と記載されており、新しいデータ保護法が変更のきっかけです。'
+        explanation: '「in response to the recently enacted Financial Data Protection Act (FDPA)」と記載されており、新しいデータ保護法が変更のきっかけです。'
       },
       {
         id: 2,
@@ -898,7 +898,7 @@ Chief Compliance Officer`,
       },
       {
         id: 5,
-        question: 'What is NOT mentioned as a client right under the new regulation?',
+        question: 'What is NOT mentioned as a client right under the new law?',
         choices: [
           'Requesting a comprehensive data audit',
           'Transferring records to another institution',
@@ -913,7 +913,7 @@ Chief Compliance Officer`,
   {
     id: 31,
     title: 'Technology Product Review: Aether Pro Laptop',
-    passage: `The Aether Pro 16, the flagship laptop from newcomer Aether Computing, represents an audacious attempt to challenge established players in the premium notebook market. Priced at $2,499 for the base configuration, the device features a custom ARM-based processor that Aether claims delivers performance comparable to leading x86 chips while consuming 40% less power. In our benchmark testing, these claims proved largely substantiated: the Aether Pro 16 consistently outperformed the latest MacBook Pro in multi-threaded workloads and matched it in single-core performance, while achieving an impressive 18 hours of battery life under mixed-use conditions. The 16-inch mini-LED display is nothing short of stunning, with a peak brightness of 1,600 nits and exceptional color accuracy that will satisfy professional content creators. Build quality is exemplary, with a machined aluminum chassis that weighs a mere 1.68 kilograms. Where the Aether Pro 16 falters, however, is in its software ecosystem. The proprietary AetherOS, while visually polished and responsive, suffers from a limited application library. Key professional applications, including Adobe Creative Suite and Microsoft Office, are available only through emulation, which introduces noticeable latency and occasional compatibility issues. Until this software gap is addressed, the Aether Pro 16 remains a tantalizing proposition rather than a wholehearted recommendation for productivity-focused professionals.`,
+    passage: `The Aether Pro 16, the flagship laptop from newcomer Aether Computing, represents an audacious attempt to challenge established players in the premium notebook market. Priced at $2,499 for the base configuration, the device features a custom ARM-based processor that Aether claims delivers performance comparable to leading x86 chips while consuming 40% less power. In our benchmark testing, these claims proved largely substantiated: the Aether Pro 16 consistently outperformed the latest MacBook Pro in multi-threaded workloads and matched it in single-core performance, while achieving an impressive 18 hours of battery life under mixed-use conditions. The 16-inch mini-LED display is nothing short of stunning, with a peak brightness of 1,600 nits and exceptional color accuracy that will satisfy professional content creators. Build quality is exemplary, with a machined aluminum chassis that weighs a mere 1.68 kilograms. Where the Aether Pro 16 falters, however, is in its software ecosystem. The proprietary AetherOS, while visually polished and responsive, suffers from a limited application library. Key professional applications, including Adobe Creative Cloud and Microsoft Office, are available only through emulation, which introduces noticeable latency and occasional compatibility issues. Until this software gap is addressed, the Aether Pro 16 remains a tantalizing proposition rather than a wholehearted recommendation for productivity-focused professionals.`,
     level: 800,
     category: 'review',
     questions: [
@@ -955,7 +955,7 @@ Chief Compliance Officer`,
       },
       {
         id: 4,
-        question: 'What issue affects Adobe Creative Suite on the Aether Pro 16?',
+        question: 'What issue affects Adobe Creative Cloud on the Aether Pro 16?',
         choices: [
           'It is not compatible at all',
           'It runs through emulation with latency issues',

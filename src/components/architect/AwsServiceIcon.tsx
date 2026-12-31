@@ -85,6 +85,7 @@ function getIconPath(serviceId: AwsServiceId): string {
     'secrets-manager':   'M12 2a5 5 0 0 1 5 5v3H7V7a5 5 0 0 1 5-5zM6 10h12v10H6zM12 14m-1.5 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0M12 15.5V18',
     'acm':               'M12 2L4 6v5c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V6l-8-4zM8 12h8M12 8v8',
     'guardduty':         'M12 2l8 4v6c0 5.52-3.58 10-8 12-4.42-2-8-6.48-8-12V6l8-4zM12 8v4M12 14h.01',
+    'security-hub':      'M12 2L4 6v5c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V6l-8-4zM12 12m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M12 6v4M10.3 13l-3 2M13.7 13l3 2',
 
     // Integration
     'sqs':               'M2 6h8v12H2zM14 6h8v12h-8zM10 10h4M10 14h4',
@@ -92,6 +93,8 @@ function getIconPath(serviceId: AwsServiceId): string {
     'eventbridge':       'M4 4h16v16H4zM12 4v16M4 12h16M8 8l8 8M16 8l-8 8',
     'step-functions':    'M12 3v3M12 18v3M6 9h12v6H6zM9 9V6M15 9V6M9 15v3M15 15v3',
     'appsync':           'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM12 6l4 3v6l-4 3-4-3V9l4-3z',
+    'ses':               'M3 5h18v14H3zM3 6l9 7 9-7',
+    'iot-core':          'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4',
 
     // Management
     'cloudwatch':        'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM12 6v6l4 2',
@@ -99,6 +102,9 @@ function getIconPath(serviceId: AwsServiceId): string {
     'cloudtrail':        'M4 18l4-6 3 2 5-8 4 6M4 18h16',
     'systems-manager':   'M4 4h16v16H4zM9 4v16M4 9h16M4 15h16M15 4v16',
     'config':            'M12 2l8 4v6c0 5.52-3.58 10-8 12-4.42-2-8-6.48-8-12V6l8-4zM12 8l2 2-4 4 2 2',
+    'xray':              'M3 4h18v16H3zM5 12h3l2-4 3 8 2-4h4',
+    'budgets':           'M4 21h16M6 21v-6h3v6M11 21v-9h3v9M16 21V9h3v12M3 5h18',
+    'control-tower':     'M5 4h14l-3 6H8L5 4zM10 10v11M14 10v11M7 21h10',
 
     // Analytics
     'athena':            'M12 2l8 6v8l-8 6-8-6V8l8-6zM12 8v8M8 10l4 2 4-2',

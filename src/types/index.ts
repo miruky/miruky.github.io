@@ -85,6 +85,8 @@ export interface Certification {
   issuer: string;
   date?: string;
   badge?: string;
+  /** レベルの横に添える補足 */
+  note?: string;
   level?: string;
   image?: string;
 }

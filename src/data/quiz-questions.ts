@@ -234,13 +234,13 @@ const NIGHTMARE_QUESTIONS: QuizQuestion[] = [
   {
     question: 'AWS Organizationsにおいて、SCP（Service Control Policy）の特徴として正しいものはどれか。',
     choices: [
-      'SCPはルートアカウントには適用されない',
+      'SCPは管理アカウントのIAMユーザーやロールの権限も制限する',
       'SCPは許可を付与するポリシーである',
       'SCPはOUまたはアカウントにアタッチできる',
       'SCPはIAMポリシーより優先度が低い',
     ],
     answer: 2,
-    explanation: 'SCPはOU（組織単位）またはアカウントにアタッチでき、IAMの権限と交差的に評価されます。SCPは許可ではなく、許可の上限（ガードレール）を設定します。',
+    explanation: 'SCPはOU（組織単位）やアカウントにアタッチでき、IAMの権限と交差的に評価されます。SCPは許可ではなく、許可の上限（ガードレール）を設定します。メンバーアカウントにはルートユーザーも含めて適用されますが、管理アカウントには適用されません。',
   },
   {
     question: 'BGP（Border Gateway Protocol）において、AS間のルーティング情報の伝播を制御するために使用される属性はどれか。',

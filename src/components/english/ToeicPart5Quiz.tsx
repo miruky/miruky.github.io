@@ -4,6 +4,7 @@ import { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toeicPart5Questions } from '@/data/english/toeic-part5';
 import { useEnglishProgress } from '@/hooks/useEnglishProgress';
+import { shuffleChoices } from '@/lib/shuffle-choices';
 import type { ToeicPart5Question } from '@/data/english/types';
 
 type Mode = 'menu' | 'quiz' | 'result';
@@ -28,7 +29,7 @@ export default function ToeicPart5Quiz({ onBack }: { onBack: () => void }) {
   const { recordToeic } = useEnglishProgress();
 
   const startQuiz = useCallback((size: number) => {
-    const shuffled = shuffleArray(toeicPart5Questions).slice(0, size);
+    const shuffled = shuffleArray(toeicPart5Questions).slice(0, size).map(q => shuffleChoices(q));
     setQuestions(shuffled);
     setCurrent(0);
     setSelected(null);

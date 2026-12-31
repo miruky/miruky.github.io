@@ -1,4 +1,4 @@
-import { LangCourse } from './types';
+import type { LangCourse } from './types';
 
 const course: LangCourse = {
   id: 'java',
@@ -14,10 +14,10 @@ const course: LangCourse = {
       title: 'Hello World',
       difficulty: 'beginner',
       description:
-        'Java プログラムはクラスの中に main メソッドを書くことで実行できます。public static void main(String[] args) がエントリーポイントとなり、JVM はここから実行を開始します。System.out.println() は標準出力に文字列を出力し、自動的に改行を追加します。C や C++ と異なり、Java ではすべてのコードが何らかのクラスに属している必要があります。ファイル名はパブリッククラス名と一致させる規約があり、Main.java に public class Main を書くのが基本です。',
+        'Java プログラムはクラスの中に main メソッドを書くことで実行できます。どのバージョンでも動く書き方は public static void main(String[] args) で、JVM はここから実行を開始します。Java 25 からは、クラスの宣言を省き void main() だけを書いたファイルも実行できますが、このコースでは既存のコードで広く使われている従来の書き方で学びます。System.out.println() は標準出力に文字列を出力し、自動的に改行を追加します。C や C++ と異なり、Java のコードは必ず何らかのクラスに属します（クラスの宣言を省いた場合は、コンパイラが暗黙のクラスを用意します）。ファイル名はパブリッククラス名と一致させる規約があり、Main.java に public class Main を書くのが基本です。',
       task: '"Hello, Java!" と出力するプログラムを完成させてください。',
       initialCode:
-        '// Java のすべてのプログラムはクラスの中に書く\npublic class Main {\n  // main メソッドがプログラムのエントリーポイント\n  public static void main(String[] args) {\n    // ここに出力処理を書いてください\n    \n  }\n}',
+        '// クラスの中に main メソッドを書く\npublic class Main {\n  // main メソッドがプログラムのエントリーポイント\n  public static void main(String[] args) {\n    // ここに出力処理を書いてください\n    \n  }\n}',
       solutionCode:
         'public class Main {\n  // main メソッドがプログラムのエントリーポイント\n  public static void main(String[] args) {\n    // System.out.println で標準出力に文字列を表示\n    System.out.println("Hello, Java!");\n  }\n}',
       expectedOutput: 'Hello, Java!',
@@ -28,7 +28,7 @@ const course: LangCourse = {
         'セミコロン ; を文末に忘れないようにしましょう',
       ],
       explanation:
-        'Java のすべてのアプリケーションは最低1つのクラスと main メソッドを持ちます。public はどこからでもアクセス可能、static はインスタンスを作らず呼べる、void は戻り値がないことを意味します。System.out は標準出力ストリームのオブジェクトで、println メソッドは引数を出力したあと改行します。print メソッドを使うと改行なしで出力できます。Java のコンパイルは javac Main.java で行い、java Main で実行します。この2段階のプロセスがバイトコードへの変換と JVM での実行に対応しています。',
+        'Java のアプリケーションは main メソッドから始まります。public はどこからでもアクセス可能、static はインスタンスを作らず呼べる、void は戻り値がないことを意味します。System.out は標準出力ストリームのオブジェクトで、println メソッドは引数を出力したあと改行します。print メソッドを使うと改行なしで出力できます。Java のコンパイルは javac Main.java で行い、java Main で実行します。この2段階のプロセスがバイトコードへの変換と JVM での実行に対応しています。Java 25 以降なら、void main() { IO.println("Hello, Java!"); } と書いただけのファイルでも同じ結果になります。',
     },
     {
       id: 2,
@@ -77,7 +77,7 @@ const course: LangCourse = {
       title: 'if-else 条件分岐',
       difficulty: 'beginner',
       description:
-        '条件分岐は if-else 文で記述します。条件式は boolean 型の値を返す必要があり、C/C++ のように整数を条件にすることはできません。else if で複数の条件を連鎖でき、三項演算子 (条件 ? 値1 : 値2) で簡潔に書くこともできます。Java 14 以降は switch 式が強化され、パターンマッチングも利用可能になりました。条件式の短絡評価により、&& の左辺が false なら右辺は評価されません。',
+        '条件分岐は if-else 文で記述します。条件式は boolean 型の値を返す必要があり、C/C++ のように整数を条件にすることはできません。else if で複数の条件を連鎖でき、三項演算子 (条件 ? 値1 : 値2) で簡潔に書くこともできます。Java 14 で switch 式が、Java 21 で switch のパターンマッチングが正式に使えるようになりました。条件式の短絡評価により、&& の左辺が false なら右辺は評価されません。',
       task: '変数 score の値に応じて "A"（90以上）、"B"（70以上）、"C"（それ以外）を出力してください。',
       initialCode:
         'public class Main {\n  public static void main(String[] args) {\n    int score = 85;\n    // if-else で成績を判定\n    // 90以上 → "A"\n    // 70以上 → "B"\n    // それ以外 → "C"\n    \n  }\n}',
@@ -154,7 +154,7 @@ const course: LangCourse = {
         'Math.max(a, b) という標準ライブラリのメソッドも利用可能です',
       ],
       explanation:
-        'Java のメソッドはクラスの中に定義する必要があります。main メソッドが static なので、呼び出す max メソッドも static でなければなりません（インスタンスが存在しないため）。メソッドオーバーロードにより max(int, int), max(double, double), max(int, int, int) のように同名メソッドを複数定義できます。Java ではプリミティブ型は値渡し、オブジェクトは参照の値渡しです。戻り値を持たないメソッドは void を指定し、return; で早期リターンが可能です。標準ライブラリの Math.max() は内部的に同様のロジックを持っています。メソッドの命名は動詞で始める camelCase（getMax, calculateTotal など）が慣例です。',
+        'Java のメソッドはクラスに属します。このコードでは main メソッドが static なので、呼び出す max メソッドも static でなければなりません（インスタンスが存在しないため）。メソッドオーバーロードにより max(int, int), max(double, double), max(int, int, int) のように同名メソッドを複数定義できます。Java ではプリミティブ型は値渡し、オブジェクトは参照の値渡しです。戻り値を持たないメソッドは void を指定し、return; で早期リターンが可能です。標準ライブラリの Math.max() は内部的に同様のロジックを持っています。メソッドの命名は動詞で始める camelCase（getMax, calculateTotal など）が慣例です。',
     },
     {
       id: 8,
@@ -217,7 +217,7 @@ const course: LangCourse = {
         'try (Scanner sc = new Scanner(System.in)) で自動クローズできます',
       ],
       explanation:
-        'Scanner は java.util パッケージに属し、正規表現ベースのテキスト解析機能を持つパーサーです。デリミタ（デフォルトは空白）でトークンを区切り、hasNext() で次のトークンの有無を確認できます。nextInt() の後に nextLine() を呼ぶと、残った改行文字を読み取ってしまうため、間に nextLine() を挟んで空読みする必要があります。大量のデータ読み込みには BufferedReader の方が高速です。実行環境で標準入力が使えない場合は固定値で代替するのが一般的なテスト手法です。Java 11 以降は readLine() 的な操作に System.console() も使えますが、IDE 上では null を返すことがあります。',
+        'Scanner は java.util パッケージに属し、正規表現ベースのテキスト解析機能を持つパーサーです。デリミタ（デフォルトは空白）でトークンを区切り、hasNext() で次のトークンの有無を確認できます。nextInt() の後に nextLine() を呼ぶと、残った改行文字を読み取ってしまうため、間に nextLine() を挟んで空読みする必要があります。大量のデータ読み込みには BufferedReader の方が高速です。実行環境で標準入力が使えない場合は固定値で代替するのが一般的なテスト手法です。Java 6 以降は System.console().readLine() でも1行分の入力を受け取れますが、IDE 上では System.console() が null を返すことがあります。',
     },
     // ── Intermediate (11-20) ──
     {
@@ -281,7 +281,7 @@ const course: LangCourse = {
         '継承したフィールド name はそのまま使えます',
       ],
       explanation:
-        '継承は「is-a」関係を表現するための仕組みです（Dog は Animal である）。子クラスのコンストラクタでは最初に super() を呼ぶ必要があり、明示しない場合は引数なしの super() が暗黙的に呼ばれます。@Override アノテーションを付けることで、スーパークラスに対応するメソッドが存在しない場合にコンパイルエラーになり、タイプミスを防げます。Java の単一継承制約はダイヤモンド問題を回避するためですが、インターフェースの多重実装で柔軟性を補完します。final クラスは継承不可、final メソッドはオーバーライド不可にできます。過度な継承はクラス階層を複雑にするため、「継承より委譲（コンポジション）を優先する」が現代のベストプラクティスです。',
+        '継承は「is-a」関係を表現するための仕組みです（Dog は Animal である）。子クラスのコンストラクタは super() で親クラスのコンストラクタを呼び、明示しない場合は引数なしの super() が暗黙的に呼ばれます。Java 24 までは super() を先頭に書く必要がありましたが、Java 25 からは、引数のチェックなど作成中のインスタンスを参照しない文を super() の前に書けます。@Override アノテーションを付けることで、スーパークラスに対応するメソッドが存在しない場合にコンパイルエラーになり、タイプミスを防げます。Java の単一継承制約はダイヤモンド問題を回避するためですが、インターフェースの多重実装で柔軟性を補完します。final クラスは継承不可、final メソッドはオーバーライド不可にできます。過度な継承はクラス階層を複雑にするため、「継承より委譲（コンポジション）を優先する」が現代のベストプラクティスです。',
     },
     {
       id: 14,
@@ -352,12 +352,12 @@ const course: LangCourse = {
       difficulty: 'intermediate',
       description:
         'HashMap<K, V> はキーと値の対（エントリ）を格納するマップ実装で、ハッシュテーブルに基づいて平均 O(1) の検索・挿入を実現します。キーは一意であり、同じキーに新しい値を put すると上書きされます。null キーと null 値の両方を許容します。put(), get(), containsKey(), remove(), size(), keySet(), values(), entrySet() が主要なメソッドです。Java 8 以降は getOrDefault(), computeIfAbsent(), merge() など便利なメソッドが追加されました。',
-      task: 'HashMap で果物の在庫管理を行い、全エントリを出力してください。',
+      task: 'HashMap で果物の在庫管理を行い、全エントリを出力してください（HashMap は出力の順序を保証しないため、順番は問いません）。',
       initialCode:
         'import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n  public static void main(String[] args) {\n    HashMap<String, Integer> stock = new HashMap<>();\n    // "Apple" -> 10, "Banana" -> 5, "Cherry" -> 8 を追加\n    \n    // "Banana" の在庫を3増やす\n    \n    // 全エントリを出力（キー: 値 の形式）\n    \n  }\n}',
       solutionCode:
-        'import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n  public static void main(String[] args) {\n    HashMap<String, Integer> stock = new HashMap<>();\n    // エントリの追加\n    stock.put("Apple", 10);\n    stock.put("Banana", 5);\n    stock.put("Cherry", 8);\n    // merge で在庫を加算\n    stock.merge("Banana", 3, Integer::sum);\n    // entrySet で全エントリを出力\n    for (Map.Entry<String, Integer> e : stock.entrySet()) {\n      System.out.println(e.getKey() + ": " + e.getValue());\n    }\n  }\n}',
-      expectedOutput: 'Apple: 10\nBanana: 8\nCherry: 8',
+        'import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n  public static void main(String[] args) {\n    HashMap<String, Integer> stock = new HashMap<>();\n    // エントリの追加\n    stock.put("Apple", 10);\n    stock.put("Banana", 5);\n    stock.put("Cherry", 8);\n    // merge で在庫を加算\n    stock.merge("Banana", 3, Integer::sum);\n    // entrySet で全エントリを出力（順序は保証されない）\n    for (Map.Entry<String, Integer> e : stock.entrySet()) {\n      System.out.println(e.getKey() + ": " + e.getValue());\n    }\n  }\n}',
+      expectedOutput: 'Apple: 10\nCherry: 8\nBanana: 8',
       hints: [
         '.put("Apple", 10) でエントリを追加します',
         '.merge("Banana", 3, Integer::sum) で既存値に加算します',
@@ -365,7 +365,7 @@ const course: LangCourse = {
         '.getOrDefault("Grape", 0) で存在しないキーのデフォルト値を指定できます',
       ],
       explanation:
-        'HashMap はハッシュコードに基づいてバケットにエントリを配置し、平均 O(1) で操作を行います。キーの equals() と hashCode() が正しく実装されていることが前提です。Java 8 以降、衝突が多いバケットはリンクリストから赤黒木に変換され、最悪計算量が O(n) から O(log n) に改善されました。merge() は値が存在する場合にリマッピング関数を適用し、存在しない場合は値をそのまま設定する便利なメソッドです。順序が必要な場合は LinkedHashMap（挿入順）、ソート順が必要な場合は TreeMap（キーの自然順序）を使います。ConcurrentHashMap はスレッドセーフなマップ実装です。HashMap の初期容量と負荷係数を適切に設定することでリハッシュの頻度を制御できます。',
+        'HashMap はハッシュコードに基づいてバケットにエントリを配置し、平均 O(1) で操作を行います。キーの equals() と hashCode() が正しく実装されていることが前提です。Java 8 以降、衝突が多いバケットはリンクリストから赤黒木に変換され、最悪計算量が O(n) から O(log n) に改善されました。merge() は値が存在する場合にリマッピング関数を適用し、存在しない場合は値をそのまま設定する便利なメソッドです。HashMap は順序を保証しないため、この例でも追加した順とは違う順で出力されます。順序が必要な場合は LinkedHashMap（挿入順）、ソート順が必要な場合は TreeMap（キーの自然順序）を使います。ConcurrentHashMap はスレッドセーフなマップ実装です。HashMap の初期容量と負荷係数を適切に設定することでリハッシュの頻度を制御できます。',
     },
     {
       id: 18,
@@ -386,7 +386,7 @@ const course: LangCourse = {
         'toString() をオーバーライドしてオブジェクトの文字列表現を定義します',
       ],
       explanation:
-        'ジェネリクスは compile-time の型安全性を提供しますが、Type Erasure により実行時には Pair<String, Integer> は Pair に変換されます。これは Java 5 で既存コードとの互換性を維持するための設計判断です。型パラメータの命名規約は T（Type）, E（Element）, K（Key）, V（Value）, N（Number）です。bounded type parameter <T extends Number> で型の上限を、<T super Integer> で下限を設定できます。ジェネリックメソッドは static <T> T method(T arg) のように定義します。PECS（Producer Extends, Consumer Super）はワイルドカードを使うときの指針で、読み取り専用なら extends、書き込みなら super を使います。final フィールドにすることでイミュータブルな Pair を実現しています。',
+        'ジェネリクスは compile-time の型安全性を提供しますが、Type Erasure により実行時には Pair<String, Integer> は Pair に変換されます。これは Java 5 で既存コードとの互換性を維持するための設計判断です。型パラメータの命名規約は T（Type）, E（Element）, K（Key）, V（Value）, N（Number）です。bounded type parameter <T extends Number> で型の上限を設定できます。下限を設定できるのはワイルドカードだけで、<? super Integer> と書きます。ジェネリックメソッドは static <T> T method(T arg) のように定義します。PECS（Producer Extends, Consumer Super）はワイルドカードを使うときの指針で、読み取り専用なら extends、書き込みなら super を使います。final フィールドにすることでイミュータブルな Pair を実現しています。',
     },
     {
       id: 19,
@@ -628,18 +628,18 @@ const course: LangCourse = {
         'リフレクションは実行時にクラスの構造（フィールド、メソッド、コンストラクタ、アノテーション）を調べたり動的に操作する機能です。Spring, JPA, JUnit, Jackson など主要フレームワークの根幹技術であり、DI（依存性注入）、ORM、テスト実行、シリアライズの多くがリフレクションに依存しています。Class.forName(), getDeclaredMethods(), getDeclaredFields(), setAccessible(true) などのAPIで実行時にクラスの内部構造にアクセスできます。パフォーマンスコストがあるため、通常のアプリケーションコードで多用すべきではありません。',
       task: 'クラス名からメソッド一覧を取得し、メソッド名と数を出力してください。',
       initialCode:
-        'import java.lang.reflect.Method;\n\nclass Sample {\n  void hello() {}\n  void world() {}\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    // Sample クラスのメソッド一覧を取得して出力\n    // getDeclaredMethods() で自クラス定義のメソッドを取得\n    // メソッド名と数を出力\n    \n  }\n}',
+        'import java.lang.reflect.Method;\nimport java.util.Arrays;\nimport java.util.Comparator;\n\nclass Sample {\n  void hello() {}\n  void world() {}\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    // Sample クラスのメソッド一覧を取得して出力\n    // getDeclaredMethods() で自クラス定義のメソッドを取得\n    // 返る順序は決まっていないため、名前順に並べる\n    // メソッド名と数を出力\n    \n  }\n}',
       solutionCode:
-        'import java.lang.reflect.Method;\n\nclass Sample {\n  void hello() {}\n  void world() {}\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    // Sample.class でクラスオブジェクトを取得\n    Method[] methods = Sample.class.getDeclaredMethods();\n    // 各メソッド名を出力\n    for (Method m : methods) {\n      System.out.println(m.getName());\n    }\n    // メソッド数を出力\n    System.out.println(methods.length);\n  }\n}',
+        'import java.lang.reflect.Method;\nimport java.util.Arrays;\nimport java.util.Comparator;\n\nclass Sample {\n  void hello() {}\n  void world() {}\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    // Sample.class でクラスオブジェクトを取得\n    Method[] methods = Sample.class.getDeclaredMethods();\n    // 返る順序は決まっていないため、名前順に並べる\n    Arrays.sort(methods, Comparator.comparing(Method::getName));\n    // 各メソッド名を出力\n    for (Method m : methods) {\n      System.out.println(m.getName());\n    }\n    // メソッド数を出力\n    System.out.println(methods.length);\n  }\n}',
       expectedOutput: 'hello\nworld\n2',
       hints: [
         'Sample.class でクラスのリフレクション情報を取得します',
         '.getDeclaredMethods() は自クラスで宣言されたメソッドを返します（継承分は含まない）',
-        '.getName() でメソッド名を文字列として取得します',
+        '.getName() でメソッド名を取得し、Arrays.sort() と Comparator.comparing(Method::getName) で名前順に並べます',
         '.getMethods() は public メソッド（継承含む）を返す別のメソッドです',
       ],
       explanation:
-        'リフレクションは Java の強力な機能であり、フレームワーク開発には不可欠です。getDeclaredMethods() と getMethods() の違いは重要で、前者は自クラスの全アクセスレベルのメソッド、後者は自クラスと継承した public メソッドを返します。Spring の @Autowired は内部的にリフレクションでフィールドやコンストラクタのアノテーションを走査し、依存関係を注入します。JUnit の @Test も同様にリフレクションでテストメソッドを発見・実行します。setAccessible(true) で private メンバーにもアクセスできますが、セキュリティマネージャーやモジュールシステム（Java 9+）で制限される場合があります。パフォーマンスは通常のメソッド呼び出しの数倍〜数十倍遅くなるため、結果のキャッシュやMethodHandleの使用が推奨されます。Java 9のモジュールシステムではリフレクションのアクセスに opens 宣言が必要になりました。',
+        'リフレクションは Java の強力な機能であり、フレームワーク開発には不可欠です。getDeclaredMethods() と getMethods() の違いは重要で、前者は自クラスの全アクセスレベルのメソッド、後者は自クラスと継承した public メソッドを返します。どちらも返す順序は決まっていないため、順序が必要なら自分で並べ替えます。Spring の @Autowired は内部的にリフレクションでフィールドやコンストラクタのアノテーションを走査し、依存関係を注入します。JUnit の @Test も同様にリフレクションでテストメソッドを発見・実行します。setAccessible(true) で private メンバーにもアクセスできますが、モジュールシステム（Java 9+）で制限される場合があります。パフォーマンスは通常のメソッド呼び出しの数倍〜数十倍遅くなるため、結果のキャッシュやMethodHandleの使用が推奨されます。Java 9のモジュールシステムではリフレクションのアクセスに opens 宣言が必要になりました。',
     },
   ],
 };

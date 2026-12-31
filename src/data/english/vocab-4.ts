@@ -323,8 +323,8 @@ export const vocabQuestions4: VocabQuestion[] = [
   {
     id: 330,
     word: 'forthcoming',
-    meaning: '近刊の',
-    choices: ["取消された", "過去の", "近刊の", "終了した"],
+    meaning: '今後の',
+    choices: ["取消された", "過去の", "今後の", "終了した"],
     answer: 2,
     example: 'Details about the forthcoming event will follow.',
     exampleJa: '今後のイベントの詳細は後日お知らせします。',

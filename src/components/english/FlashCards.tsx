@@ -105,11 +105,11 @@ export default function FlashCards({ onBack }: { onBack: () => void }) {
             <p className="text-sm text-slate-400 mb-3">レベル選択</p>
             <div className="grid grid-cols-2 gap-3">
               {([
-                { value: 'all' as const, label: '全レベル', desc: '1000語' },
+                { value: 'all' as const, label: '全レベル', desc: '609語・1000問' },
                 { value: 650 as const, label: '650点', desc: '基礎' },
                 { value: 800 as const, label: '800点', desc: '中級' },
                 { value: 950 as const, label: '950点', desc: '上級' },
-                ...(loaded && progress.vocab.weak.length > 0 ? [{ value: 'weak' as const, label: '要復習', desc: `${progress.vocab.weak.length}語` }] : []),
+                ...(loaded && progress.vocab.weak.length > 0 ? [{ value: 'weak' as const, label: '要復習', desc: `${progress.vocab.weak.length}問` }] : []),
               ] as const).map(opt => (
                 <button key={String(opt.value)} onClick={() => start(opt.value)}
                   className="glass-card p-4 text-center hover-card border border-pink-500/20 transition-all">

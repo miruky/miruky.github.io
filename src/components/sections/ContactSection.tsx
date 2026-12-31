@@ -2,7 +2,7 @@
 
 import ScrollReveal from '@/components/ScrollReveal';
 import SectionHeading from '@/components/SectionHeading';
-import { FaDev, FaEnvelope, FaGithub, FaXTwitter } from 'react-icons/fa6';
+import { FaDev, FaGithub, FaXTwitter } from 'react-icons/fa6';
 import { SiQiita, SiZenn } from 'react-icons/si';
 
 export default function ContactSection() {
@@ -121,22 +121,6 @@ export default function ContactSection() {
                   </div>
                 </div>
               </a>
-
-              <div
-                className="flex items-center gap-4 p-4 rounded-lg bg-slate-50 dark:bg-dark-800 opacity-50 cursor-not-allowed"
-              >
-                <div className="w-12 h-12 rounded-lg bg-slate-200 dark:bg-dark-600 flex items-center justify-center">
-                  <FaEnvelope className="w-6 h-6 text-slate-600 dark:text-slate-400" />
-                </div>
-                <div>
-                  <div className="text-sm font-semibold dark:text-white text-slate-900">
-                    Email
-                  </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">
-                    Coming Soon
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </ScrollReveal>

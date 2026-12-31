@@ -1,5 +1,5 @@
 /* ============================================
-   AWSサービスカタログ（70サービス）
+   AWSサービスカタログ（73サービス）
    ============================================ */
 
 import type { AwsService, CategoryMeta, ServiceCategory } from './types';
@@ -41,12 +41,12 @@ export const awsServices: AwsService[] = [
   { id: 's3',                name: 'Amazon S3',               nameJa: 'S3',                 category: 'storage',     description: 'オブジェクトストレージ。99.999999999%の耐久性。' },
   { id: 'ebs',               name: 'Amazon EBS',              nameJa: 'EBS',                category: 'storage',     description: 'ブロックストレージ。EC2インスタンスのディスク。' },
   { id: 'efs',               name: 'Amazon EFS',              nameJa: 'EFS',                category: 'storage',     description: '共有ファイルシステム。複数EC2から同時アクセス。' },
-  { id: 's3-glacier',        name: 'S3 Glacier',              nameJa: 'S3 Glacier',         category: 'storage',     description: '低コストのアーカイブストレージ。長期保存向け。' },
+  { id: 's3-glacier',        name: 'Amazon S3 Glacier',       nameJa: 'S3 Glacier',         category: 'storage',     description: '長期保存向けのS3ストレージクラス。Instant Retrieval/Flexible Retrieval/Deep Archiveの3種。' },
 
   // ──── Database ────
   { id: 'rds',               name: 'Amazon RDS',              nameJa: 'RDS',                category: 'database',    description: 'マネージドRDB。MySQL, PostgreSQL, Oracle等。' },
   { id: 'dynamodb',          name: 'Amazon DynamoDB',         nameJa: 'DynamoDB',           category: 'database',    description: 'フルマネージドNoSQLデータベース。ミリ秒レイテンシ。' },
-  { id: 'elasticache',       name: 'Amazon ElastiCache',      nameJa: 'ElastiCache',        category: 'database',    description: 'インメモリキャッシュ。Redis/Memcached。' },
+  { id: 'elasticache',       name: 'Amazon ElastiCache',      nameJa: 'ElastiCache',        category: 'database',    description: 'インメモリキャッシュ。Valkey/Memcached/Redis OSS。' },
   { id: 'aurora',            name: 'Amazon Aurora',           nameJa: 'Aurora',             category: 'database',    description: 'クラウドネイティブRDB。MySQL/PostgreSQL互換。' },
   { id: 'redshift',          name: 'Amazon Redshift',         nameJa: 'Redshift',           category: 'database',    description: 'データウェアハウス。ペタバイト規模の分析。' },
   { id: 'neptune',           name: 'Amazon Neptune',          nameJa: 'Neptune',            category: 'database',    description: 'グラフデータベース。関係データの高速クエリ。' },
@@ -73,13 +73,16 @@ export const awsServices: AwsService[] = [
   { id: 'secrets-manager',   name: 'Secrets Manager',         nameJa: 'Secrets Manager',    category: 'security',    description: 'シークレット管理。DB認証情報等の安全な保管。' },
   { id: 'acm',               name: 'AWS ACM',                 nameJa: 'ACM',                category: 'security',    description: 'SSL/TLS証明書のプロビジョニング・管理。' },
   { id: 'guardduty',         name: 'Amazon GuardDuty',        nameJa: 'GuardDuty',          category: 'security',    description: '脅威検出。機械学習で不正アクティビティを検知。' },
+  { id: 'security-hub',      name: 'AWS Security Hub',        nameJa: 'Security Hub',       category: 'security',    description: 'セキュリティ検出結果の集約。複数アカウントを一元管理。' },
 
   // ──── Integration ────
   { id: 'sqs',               name: 'Amazon SQS',              nameJa: 'SQS',                category: 'integration', description: 'メッセージキュー。非同期メッセージング。' },
   { id: 'sns',               name: 'Amazon SNS',              nameJa: 'SNS',                category: 'integration', description: '通知サービス。Pub/Subメッセージング。' },
-  { id: 'eventbridge',       name: 'Amazon EventBridge',      nameJa: 'EventBridge',        category: 'integration', description: 'サーバーレスイベントバス。イベント駆動アーキテクチャ。' },
+  { id: 'eventbridge',       name: 'Amazon EventBridge',      nameJa: 'EventBridge',        category: 'integration', description: 'サーバーレスイベントバス。イベント駆動とSchedulerによる定期実行。' },
   { id: 'step-functions',    name: 'AWS Step Functions',      nameJa: 'Step Functions',     category: 'integration', description: 'ワークフローオーケストレーション。ステートマシン。' },
   { id: 'appsync',           name: 'AWS AppSync',             nameJa: 'AppSync',            category: 'integration', description: 'マネージドGraphQL。リアルタイムデータ同期。' },
+  { id: 'ses',               name: 'Amazon SES',              nameJa: 'SES',                category: 'integration', description: 'メール送受信サービス。宛先を指定して送信。' },
+  { id: 'iot-core',          name: 'AWS IoT Core',            nameJa: 'IoT Core',           category: 'integration', description: 'IoTデバイスの接続。MQTT通信とルールによる転送。' },
 
   // ──── Management ────
   { id: 'cloudwatch',        name: 'Amazon CloudWatch',       nameJa: 'CloudWatch',         category: 'management',  description: '監視・可観測性。メトリクス・ログ・アラーム。' },
@@ -87,17 +90,20 @@ export const awsServices: AwsService[] = [
   { id: 'cloudtrail',        name: 'AWS CloudTrail',          nameJa: 'CloudTrail',         category: 'management',  description: 'APIアクティビティログ。監査・コンプライアンス。' },
   { id: 'systems-manager',   name: 'Systems Manager',         nameJa: 'Systems Manager',    category: 'management',  description: '運用管理。パッチ適用・インベントリ・パラメータ。' },
   { id: 'config',            name: 'AWS Config',              nameJa: 'Config',             category: 'management',  description: 'リソース設定記録。コンプライアンス評価。' },
+  { id: 'xray',              name: 'AWS X-Ray',               nameJa: 'X-Ray',              category: 'management',  description: '分散トレーシング。サービス間のリクエストを追跡。' },
+  { id: 'budgets',           name: 'AWS Budgets',             nameJa: 'Budgets',            category: 'management',  description: '予算管理。コストの実績と予測でアラート。' },
+  { id: 'control-tower',     name: 'AWS Control Tower',       nameJa: 'Control Tower',      category: 'management',  description: 'マルチアカウント環境の構築と統制。ランディングゾーン。' },
 
   // ──── Analytics ────
   { id: 'athena',            name: 'Amazon Athena',           nameJa: 'Athena',             category: 'analytics',   description: 'S3上のデータにSQLクエリ。サーバーレス分析。' },
   { id: 'kinesis',           name: 'Amazon Kinesis',          nameJa: 'Kinesis',            category: 'analytics',   description: 'リアルタイムストリーミングデータ処理。' },
   { id: 'glue',              name: 'AWS Glue',                nameJa: 'Glue',               category: 'analytics',   description: 'ETLサービス。データカタログ・変換。' },
-  { id: 'quicksight',        name: 'Amazon QuickSight',       nameJa: 'QuickSight',         category: 'analytics',   description: 'BIダッシュボード。データ可視化。' },
+  { id: 'quicksight',        name: 'AWS Quick Sight',         nameJa: 'Quick Sight',        category: 'analytics',   description: 'AWS QuickのBI機能。ダッシュボードでデータ可視化。' },
   { id: 'emr',               name: 'Amazon EMR',              nameJa: 'EMR',                category: 'analytics',   description: 'ビッグデータ処理。Spark/Hadoop。' },
-  { id: 'opensearch',        name: 'Amazon OpenSearch',       nameJa: 'OpenSearch',         category: 'analytics',   description: '全文検索・ログ分析。Elasticsearch互換。' },
+  { id: 'opensearch',        name: 'Amazon OpenSearch Service', nameJa: 'OpenSearch',       category: 'analytics',   description: '全文検索・ログ分析。OpenSearchと7.10までの旧Elasticsearch OSSに対応。' },
 
   // ──── AI/ML ────
-  { id: 'sagemaker',         name: 'Amazon SageMaker',        nameJa: 'SageMaker',          category: 'ai-ml',       description: 'ML開発プラットフォーム。構築・訓練・デプロイ。' },
+  { id: 'sagemaker',         name: 'Amazon SageMaker AI',     nameJa: 'SageMaker AI',       category: 'ai-ml',       description: 'ML開発プラットフォーム。構築・訓練・デプロイ。' },
   { id: 'bedrock',           name: 'Amazon Bedrock',          nameJa: 'Bedrock',            category: 'ai-ml',       description: '生成AI基盤。各社FMをAPI経由で利用。' },
   { id: 'rekognition',       name: 'Amazon Rekognition',      nameJa: 'Rekognition',        category: 'ai-ml',       description: '画像・動画分析。顔認識・物体検出。' },
   { id: 'comprehend',        name: 'Amazon Comprehend',       nameJa: 'Comprehend',         category: 'ai-ml',       description: '自然言語処理。感情分析・エンティティ認識。' },

@@ -21,7 +21,7 @@ const course: ReadingCourse = {
 DAYS_IN_WEEK = 7
 
 def calculate_daily_average(total_amount: float, num_weeks: int) -> float:
-    """週次合計から日次平均を算出する"""
+    """複数週の合計から日次平均を算出する"""
     total_days = num_weeks * DAYS_IN_WEEK
     return total_amount / total_days
 
@@ -36,8 +36,8 @@ def is_eligible_for_discount(age: int, is_member: bool) -> bool:
     return age >= SENIOR_AGE_THRESHOLD or is_member
 
 # ─── 使用例 ───
-weekly_sales = 140000.0
-avg = calculate_daily_average(weekly_sales, num_weeks=4)
+four_week_sales = 140000.0
+avg = calculate_daily_average(four_week_sales, num_weeks=4)
 print(f"日次平均売上: ¥{avg:,.0f}")
 
 greeting = format_user_greeting("太郎", "田中")
@@ -64,7 +64,6 @@ print(greeting)`,
       description: '1つの関数は1つのことだけを行う。関数を小さく保つことで、テスト・再利用・理解が容易になります。',
       bookReference: 'Clean Code 第3章',
       code: `from dataclasses import dataclass
-from typing import Optional
 
 @dataclass
 class Product:
@@ -113,11 +112,11 @@ items = [
 ]
 print_receipt(items)`,
       highlights: [
-        { startLine: 4, endLine: 8, color: '#f59e0b', label: 'データモデル', explanation: 'dataclass で商品データを構造化' },
-        { startLine: 10, endLine: 12, color: '#22c55e', label: '単一責任', explanation: '小計計算だけを行う関数。テストも容易' },
-        { startLine: 14, endLine: 16, color: '#22c55e', label: '単一責任', explanation: '税計算のみ。税率変更にも対応しやすい' },
-        { startLine: 22, endLine: 25, color: '#3b82f6', label: 'フォーマット専用', explanation: '表示ロジックだけを担当する関数' },
-        { startLine: 27, endLine: 41, color: '#ec4899', label: 'オーケストレーション', explanation: '小さな関数を組み合わせて全体処理を構成' },
+        { startLine: 3, endLine: 7, color: '#f59e0b', label: 'データモデル', explanation: 'dataclass で商品データを構造化' },
+        { startLine: 9, endLine: 11, color: '#22c55e', label: '単一責任', explanation: '小計計算だけを行う関数。テストも容易' },
+        { startLine: 13, endLine: 15, color: '#22c55e', label: '単一責任', explanation: '税計算のみ。税率変更にも対応しやすい' },
+        { startLine: 21, endLine: 24, color: '#3b82f6', label: 'フォーマット専用', explanation: '表示ロジックだけを担当する関数' },
+        { startLine: 26, endLine: 40, color: '#ec4899', label: 'オーケストレーション', explanation: '小さな関数を組み合わせて全体処理を構成' },
       ],
       keyPoints: [
         '1関数1責任：計算・整形・出力を分離する',
@@ -374,13 +373,13 @@ def load_config(filepath: str) -> dict:
 
     try:
         text = path.read_text(encoding="utf-8")
-    except PermissionError:
-        raise ConfigError("ファイルの読み取り権限がありません", filepath)
+    except PermissionError as e:
+        raise ConfigError("ファイルの読み取り権限がありません", filepath) from e
 
     try:
         config = json.loads(text)
     except json.JSONDecodeError as e:
-        raise ConfigError(f"JSONパースエラー: {e.msg} (行{e.lineno})", filepath)
+        raise ConfigError(f"JSONパースエラー: {e.msg} (行{e.lineno})", filepath) from e
 
     if not isinstance(config, dict):
         raise ConfigError("設定はJSON Objectである必要があります", filepath)
@@ -409,7 +408,7 @@ except ValidationError as e:
         { startLine: 7, endLine: 11, color: '#a855f7', label: 'カスタム例外', explanation: 'コンテキスト（filepath）を持つドメイン固有例外' },
         { startLine: 13, endLine: 17, color: '#a855f7', label: 'カスタム例外', explanation: 'フィールド名付きバリデーションエラー' },
         { startLine: 23, endLine: 24, color: '#ef4444', label: '事前チェック', explanation: 'ファイル存在確認を例外発生前に行う' },
-        { startLine: 31, endLine: 34, color: '#ef4444', label: '具体的な捕捉', explanation: 'JSONDecodeError を捕捉し行番号付きで再送出' },
+        { startLine: 31, endLine: 34, color: '#ef4444', label: '具体的な捕捉', explanation: 'JSONDecodeError を捕捉し行番号付きで再送出。from e で元の例外も残す' },
         { startLine: 51, endLine: 58, color: '#ec4899', label: '呼び出し側', explanation: '例外の種類ごとに適切にハンドリング' },
       ],
       keyPoints: [
@@ -502,11 +501,10 @@ with timer("データ処理"):
       titleJa: 'データクラス活用',
       difficulty: 'beginner',
       category: 'Clean Code',
-      description: 'dataclassを使った構造化データの定義。ボイラープレートを排除し、比較・ソート・不変性を簡単に実現します。',
-      bookReference: 'Effective Python 第6章',
+      description: 'dataclassを使った構造化データの定義。ボイラープレートを排除し、比較・不変性を簡単に実現します。',
+      bookReference: 'Effective Python 第3版 第7章',
       code: `from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 
 @dataclass
 class Address:
@@ -557,9 +555,9 @@ print(user.display())
 print(f"住所: {addr.full_address()}")
 print(f"合計: {user.balance.add(Money(3000))}")`,
       highlights: [
-        { startLine: 5, endLine: 12, color: '#f59e0b', label: '基本的なデータクラス', explanation: '__init__, __repr__, __eq__ が自動生成される' },
-        { startLine: 14, endLine: 27, color: '#22c55e', label: 'frozen=True', explanation: '不変オブジェクト（Value Object）。ハッシュ可能になる' },
-        { startLine: 29, endLine: 39, color: '#3b82f6', label: 'field()活用', explanation: 'default_factory でミュータブルなデフォルト値を安全に定義' },
+        { startLine: 4, endLine: 11, color: '#f59e0b', label: '基本的なデータクラス', explanation: '__init__, __repr__, __eq__ が自動生成される' },
+        { startLine: 13, endLine: 26, color: '#22c55e', label: 'frozen=True', explanation: '不変オブジェクト（Value Object）。ハッシュ可能になる' },
+        { startLine: 28, endLine: 38, color: '#3b82f6', label: 'field()活用', explanation: 'default_factory でミュータブルなデフォルト値を安全に定義' },
       ],
       keyPoints: [
         'dataclass でボイラープレートコードを排除',
@@ -575,23 +573,23 @@ print(f"合計: {user.balance.add(Money(3000))}")`,
       difficulty: 'beginner',
       category: 'Clean Code',
       description: '型ヒントで自己文書化コードを書く。IDEの補完とmypyの静的検査で品質を向上させます。',
-      code: `from typing import Optional, Union, TypeAlias, Callable
+      code: `from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from collections.abc import Sequence
 
 # ─── 型エイリアス ───
-UserId: TypeAlias = int
-Email: TypeAlias = str
-JsonDict: TypeAlias = dict[str, object]
+# type文はPython 3.12以降で使える
+type UserId = int
+type Email = str
+type JsonDict = dict[str, object]
 
 @dataclass
 class User:
     id: UserId
     name: str
     email: Email
-    age: Optional[int] = None
+    age: int | None = None
 
-def find_user(users: Sequence[User], user_id: UserId) -> Optional[User]:
+def find_user(users: Sequence[User], user_id: UserId) -> User | None:
     """IDでユーザーを検索する"""
     for user in users:
         if user.id == user_id:
@@ -610,7 +608,7 @@ def format_user_info(user: User) -> str:
     age_str = f", {user.age}歳" if user.age else ""
     return f"{user.name} <{user.email}>{age_str}"
 
-def get_stats(users: list[User]) -> dict[str, Union[int, float]]:
+def get_stats(users: list[User]) -> dict[str, int | float]:
     """ユーザー統計を返す"""
     ages = [u.age for u in users if u.age is not None]
     return {
@@ -629,15 +627,15 @@ found = find_user(users, 2)
 adults = filter_users(users, lambda u: (u.age or 0) >= 30)
 print(get_stats(users))`,
       highlights: [
-        { startLine: 6, endLine: 8, color: '#f59e0b', label: '型エイリアス', explanation: 'TypeAlias で意味のある型名を定義し可読性向上' },
-        { startLine: 17, endLine: 22, color: '#22c55e', label: 'Optional戻り値', explanation: 'None を返す可能性を型で明示' },
+        { startLine: 6, endLine: 8, color: '#f59e0b', label: '型エイリアス', explanation: 'type文（Python 3.12+）で意味のある型名を定義し可読性向上' },
+        { startLine: 17, endLine: 22, color: '#22c55e', label: 'Noneを含む戻り値', explanation: 'User | None と書き、None を返す可能性を型で明示' },
         { startLine: 24, endLine: 29, color: '#3b82f6', label: 'Callable型', explanation: '関数を引数に取る高階関数の型定義' },
         { startLine: 36, endLine: 43, color: '#a855f7', label: 'Union型', explanation: '複合型の戻り値を正確に表現' },
       ],
       keyPoints: [
         '全ての関数に引数型と戻り値型を付与する',
-        'TypeAlias でドメイン固有の型名を作る',
-        'Optional は None を返しうる場合に必ず使う',
+        'type文でドメイン固有の型名を作る',
+        'None を返しうる場合は戻り値を X | None と書く',
         'Callable で関数型の引数を明示する',
       ],
     },
@@ -648,7 +646,7 @@ print(get_stats(users))`,
       difficulty: 'beginner',
       category: 'Clean Code',
       description: '文字列リテラルの代わりにEnumを使い、状態管理の安全性と補完の効きやすさを確保します。',
-      bookReference: 'Effective Python 第34項',
+      bookReference: 'Python公式ドキュメント Enum HOWTO',
       code: `from enum import Enum, auto
 from dataclasses import dataclass
 
@@ -784,7 +782,8 @@ for label, value in [("売上", 1500000), ("経費", 430000)]:
       code: `import functools
 import time
 import logging
-from typing import Callable, TypeVar, ParamSpec
+from collections.abc import Callable
+from typing import TypeVar, ParamSpec
 
 P = ParamSpec("P")
 T = TypeVar("T")
@@ -843,10 +842,10 @@ def calculate_fibonacci(n: int) -> int:
 result = calculate_fibonacci(30)
 print(f"fib(30) = {result}")`,
       highlights: [
-        { startLine: 11, endLine: 19, color: '#22c55e', label: '基本デコレータ', explanation: 'functools.wraps で元関数のメタ情報を保持' },
-        { startLine: 21, endLine: 30, color: '#3b82f6', label: '計測デコレータ', explanation: '実行時間を透過的に計測。本体コードに影響なし' },
-        { startLine: 32, endLine: 48, color: '#a855f7', label: '引数付きデコレータ', explanation: '三重ネスト構造。外側関数で設定を受け取る' },
-        { startLine: 51, endLine: 52, color: '#ec4899', label: 'スタック適用', explanation: '複数デコレータを重ねて適用。下から順に実行される' },
+        { startLine: 12, endLine: 20, color: '#22c55e', label: '基本デコレータ', explanation: 'functools.wraps で元関数のメタ情報を保持' },
+        { startLine: 22, endLine: 31, color: '#3b82f6', label: '計測デコレータ', explanation: '実行時間を透過的に計測。本体コードに影響なし' },
+        { startLine: 33, endLine: 49, color: '#a855f7', label: '引数付きデコレータ', explanation: '三重ネスト構造。外側関数で設定を受け取る' },
+        { startLine: 52, endLine: 53, color: '#ec4899', label: 'スタック適用', explanation: '複数デコレータを重ねて適用。下から順に適用され、呼び出すと上の measure_time から先に動く' },
       ],
       keyPoints: [
         'functools.wraps で元関数の __name__ 等を引き継ぐ',
@@ -1160,14 +1159,14 @@ send_alert("sms", "090-1234-5678", "緊急: DB接続断")`,
       category: 'Design Patterns',
       description: '複雑なオブジェクトをステップバイステップで構築する。メソッドチェーンで直感的なAPIを提供します。',
       code: `from dataclasses import dataclass, field
-from typing import Optional, Self
+from typing import Self
 
 @dataclass(frozen=True)
 class HttpRequest:
     method: str
     url: str
     headers: dict[str, str]
-    body: Optional[str]
+    body: str | None
     timeout: int
     retries: int
 
@@ -1186,7 +1185,7 @@ class HttpRequestBuilder:
         self._method = method
         self._url = url
         self._headers: dict[str, str] = {}
-        self._body: Optional[str] = None
+        self._body: str | None = None
         self._timeout = 5000
         self._retries = 0
 
@@ -1268,13 +1267,12 @@ print(f"\\n{simple}")`,
       bookReference: 'PofEAA',
       code: `from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Optional
 from datetime import datetime
 
 # ─── Entity ───
 @dataclass
 class User:
-    id: Optional[int] = None
+    id: int | None = None
     name: str = ""
     email: str = ""
     created_at: datetime = field(default_factory=datetime.now)
@@ -1282,10 +1280,10 @@ class User:
 # ─── Repository Interface ───
 class UserRepository(ABC):
     @abstractmethod
-    def find_by_id(self, user_id: int) -> Optional[User]: ...
+    def find_by_id(self, user_id: int) -> User | None: ...
 
     @abstractmethod
-    def find_by_email(self, email: str) -> Optional[User]: ...
+    def find_by_email(self, email: str) -> User | None: ...
 
     @abstractmethod
     def find_all(self) -> list[User]: ...
@@ -1302,10 +1300,10 @@ class InMemoryUserRepository(UserRepository):
         self._store: dict[int, User] = {}
         self._next_id = 1
 
-    def find_by_id(self, user_id: int) -> Optional[User]:
+    def find_by_id(self, user_id: int) -> User | None:
         return self._store.get(user_id)
 
-    def find_by_email(self, email: str) -> Optional[User]:
+    def find_by_email(self, email: str) -> User | None:
         return next((u for u in self._store.values() if u.email == email), None)
 
     def find_all(self) -> list[User]:
@@ -1354,10 +1352,10 @@ print(f"登録: {u2.name} (ID: {u2.id})")
 all_users = service.list_users()
 print(f"全ユーザー数: {len(all_users)}")`,
       highlights: [
-        { startLine: 7, endLine: 12, color: '#f59e0b', label: 'Entity', explanation: 'ドメインエンティティ。IDで識別される' },
-        { startLine: 15, endLine: 29, color: '#a855f7', label: 'Repository ABC', explanation: 'データアクセスの抽象インターフェース' },
-        { startLine: 32, endLine: 54, color: '#22c55e', label: 'InMemory実装', explanation: 'テスト用のインメモリ実装。本番ではDB実装に差し替え可能' },
-        { startLine: 57, endLine: 75, color: '#3b82f6', label: 'Service層', explanation: 'リポジトリを注入され、ストレージ手段を知らない' },
+        { startLine: 6, endLine: 11, color: '#f59e0b', label: 'Entity', explanation: 'ドメインエンティティ。IDで識別される' },
+        { startLine: 14, endLine: 28, color: '#a855f7', label: 'Repository ABC', explanation: 'データアクセスの抽象インターフェース' },
+        { startLine: 31, endLine: 53, color: '#22c55e', label: 'InMemory実装', explanation: 'テスト用のインメモリ実装。本番ではDB実装に差し替え可能' },
+        { startLine: 56, endLine: 74, color: '#3b82f6', label: 'Service層', explanation: 'リポジトリを注入され、ストレージ手段を知らない' },
       ],
       keyPoints: [
         'Repository でデータアクセスを抽象化する',
@@ -1533,7 +1531,7 @@ class ConsoleLogger(Logger):
 class StripeGateway(PaymentGateway):
     def charge(self, amount: float, card_token: str) -> str:
         print(f"  💳 Stripe: ¥{amount:,.0f} チャージ (token: {card_token[:8]}...)")
-        return f"ch_{card_token[:8]}"
+        return f"pi_{card_token[:8]}"
 
 class EmailService(NotificationService):
     def notify(self, to: str, message: str) -> None:
@@ -1727,8 +1725,7 @@ for fmt, gen in [("Text", TextReport()), ("CSV", CsvReport()), ("MD", MarkdownRe
       category: 'Design Patterns',
       description: 'カスタムイテレータで複雑なデータ構造のトラバーサルを隠蔽する。Pythonの__iter__/__next__を活用。',
       code: `from dataclasses import dataclass, field
-from typing import Iterator, Optional
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 
 @dataclass
 class TreeNode:
@@ -1802,10 +1799,10 @@ print("\\n=== 幅優先 ===")
 for name, depth in Tree(root, "bfs"):
     print(f"{'  ' * depth}├─ {name}")`,
       highlights: [
-        { startLine: 5, endLine: 13, color: '#f59e0b', label: 'TreeNode', explanation: '再帰的なツリー構造。子ノードのリストを持つ' },
-        { startLine: 15, endLine: 29, color: '#22c55e', label: 'DFSイテレータ', explanation: 'スタックで深さ優先走査を実装' },
-        { startLine: 31, endLine: 47, color: '#3b82f6', label: 'BFSイテレータ', explanation: 'キューで幅優先走査を実装' },
-        { startLine: 48, endLine: 57, color: '#a855f7', label: 'Iterable Tree', explanation: 'モードに応じてイテレータを切り替え' },
+        { startLine: 4, endLine: 12, color: '#f59e0b', label: 'TreeNode', explanation: '再帰的なツリー構造。子ノードのリストを持つ' },
+        { startLine: 14, endLine: 28, color: '#22c55e', label: 'DFSイテレータ', explanation: 'スタックで深さ優先走査を実装' },
+        { startLine: 30, endLine: 46, color: '#3b82f6', label: 'BFSイテレータ', explanation: 'キューで幅優先走査を実装' },
+        { startLine: 47, endLine: 56, color: '#a855f7', label: 'Iterable Tree', explanation: 'モードに応じてイテレータを切り替え' },
       ],
       keyPoints: [
         '__iter__ と __next__ でイテレータプロトコルを実装',
@@ -1849,7 +1846,7 @@ class Middleware(ABC):
 
     def handle(self, request: HttpRequest) -> HttpResponse | None:
         if self._next:
-            return self._next.handle(request)
+            return self._next.process(request)
         return None
 
     @abstractmethod
@@ -1913,7 +1910,7 @@ resp2 = pipeline.process(req2)
 print(f"  → {resp2}")`,
       highlights: [
         { startLine: 19, endLine: 33, color: '#a855f7', label: 'Handler ABC', explanation: '次のハンドラへの参照と委譲メソッドを持つ基底クラス' },
-        { startLine: 36, endLine: 65, color: '#22c55e', label: '具象ハンドラ群', explanation: 'ログ・認証・レートリミット。処理できなければ次へ委譲' },
+        { startLine: 36, endLine: 65, color: '#22c55e', label: '具象ハンドラ群', explanation: 'ログ・認証・レートリミット。自分で応答を返さないときは次へ委譲' },
         { startLine: 68, endLine: 79, color: '#3b82f6', label: 'チェーン構築', explanation: 'set_next()でハンドラを連鎖。メソッドチェーンで記述' },
       ],
       keyPoints: [
@@ -1929,11 +1926,10 @@ print(f"  → {resp2}")`,
       titleJa: 'pytestテスト設計',
       difficulty: 'intermediate',
       category: 'Testing',
-      description: 'クリーンなテストの書き方。Arrange-Act-Assert、フィクスチャ、パラメトライズを活用した品質のあるテスト。',
+      description: 'クリーンなテストの書き方。Arrange-Act-Assertに加え、pytestのフィクスチャとパラメトライズにあたる処理を標準のPythonだけで書きます。',
       bookReference: '達人プログラマー 第41節',
-      code: `"""pytest テスト設計のベストプラクティス"""
+      code: `"""テスト設計の基本（pytestの機能にあたる処理を標準のPythonで書く）"""
 from dataclasses import dataclass
-from typing import Optional
 
 # ─── プロダクションコード ───
 @dataclass
@@ -2044,15 +2040,15 @@ for t in tests:
     except AssertionError as e:
         print(f"  ❌ {t.__name__}: {e}")`,
       highlights: [
-        { startLine: 6, endLine: 20, color: '#f59e0b', label: 'プロダクションコード', explanation: 'テスト対象のMoney値オブジェクト' },
-        { startLine: 46, endLine: 50, color: '#3b82f6', label: 'ファクトリー関数', explanation: 'テスト用セットアップを共通化（Fixture相当）' },
-        { startLine: 52, endLine: 60, color: '#22c55e', label: 'AAA パターン', explanation: 'Arrange-Act-Assert の明確な3フェーズ構造' },
-        { startLine: 72, endLine: 81, color: '#a855f7', label: 'パラメトライズ', explanation: '複数ケースをデータ駆動でテスト' },
+        { startLine: 5, endLine: 19, color: '#f59e0b', label: 'プロダクションコード', explanation: 'テスト対象のMoney値オブジェクト' },
+        { startLine: 45, endLine: 49, color: '#3b82f6', label: 'ファクトリー関数', explanation: 'テスト用セットアップを共通化（Fixture相当）' },
+        { startLine: 51, endLine: 59, color: '#22c55e', label: 'AAA パターン', explanation: 'Arrange-Act-Assert の明確な3フェーズ構造' },
+        { startLine: 71, endLine: 80, color: '#a855f7', label: 'パラメトライズ', explanation: '複数ケースをデータ駆動でテスト' },
       ],
       keyPoints: [
         'Arrange-Act-Assert の3フェーズ構造で書く',
-        'ファクトリー関数でテストセットアップを共通化',
-        'パラメトライズで複数ケースを効率的にテスト',
+        'ファクトリー関数でテストセットアップを共通化（pytestでは @pytest.fixture）',
+        'パラメトライズで複数ケースを効率的にテスト（pytestでは @pytest.mark.parametrize）',
         '例外テストでエラーメッセージも検証する',
       ],
     },
@@ -2065,7 +2061,6 @@ for t in tests:
       description: 'asyncio を使った非同期プログラミングの基本パターン。並行実行とエラーハンドリング。',
       code: `import asyncio
 from dataclasses import dataclass
-from typing import Optional
 
 @dataclass
 class ApiResponse:
@@ -2090,11 +2085,11 @@ async def fetch_all_concurrent(urls: list[str]) -> list[ApiResponse]:
     return await asyncio.gather(*tasks)
 
 # ─── タイムアウト付き ───
-async def fetch_with_timeout(url: str, timeout: float = 1.0) -> Optional[ApiResponse]:
+async def fetch_with_timeout(url: str, timeout: float = 1.0) -> ApiResponse | None:
     """タイムアウト付きフェッチ"""
     try:
         return await asyncio.wait_for(fetch_api(url, delay=0.5), timeout=timeout)
-    except asyncio.TimeoutError:
+    except TimeoutError:
         print(f"  ⏱ タイムアウト: {url}")
         return None
 
@@ -2107,7 +2102,7 @@ async def fetch_with_retry(url: str, max_retries: int = 3) -> ApiResponse:
         except Exception as e:
             print(f"  ⚠ 試行{attempt}/{max_retries}: {e}")
             if attempt < max_retries:
-                await asyncio.sleep(0.5 * attempt)
+                await asyncio.sleep(0.5 * 2 ** (attempt - 1))  # 0.5秒、1秒と倍に延ばす
     raise RuntimeError(f"全リトライ失敗: {url}")
 
 # ─── セマフォで並行数制限 ───
@@ -2139,10 +2134,10 @@ async def main():
 
 asyncio.run(main())`,
       highlights: [
-        { startLine: 13, endLine: 19, color: '#f59e0b', label: '非同期関数', explanation: 'async def で非同期関数を定義。await で制御を返す' },
-        { startLine: 22, endLine: 25, color: '#22c55e', label: 'gather並行実行', explanation: 'asyncio.gather で複数タスクを同時実行' },
-        { startLine: 28, endLine: 34, color: '#ef4444', label: 'タイムアウト', explanation: 'wait_for でタイムアウト制御' },
-        { startLine: 49, endLine: 57, color: '#a855f7', label: 'セマフォ', explanation: 'Semaphore で並行実行数を制限' },
+        { startLine: 12, endLine: 18, color: '#f59e0b', label: '非同期関数', explanation: 'async def で非同期関数を定義。await で制御を返す' },
+        { startLine: 21, endLine: 24, color: '#22c55e', label: 'gather並行実行', explanation: 'asyncio.gather で複数タスクを同時実行' },
+        { startLine: 27, endLine: 33, color: '#ef4444', label: 'タイムアウト', explanation: 'wait_for でタイムアウト制御' },
+        { startLine: 48, endLine: 56, color: '#a855f7', label: 'セマフォ', explanation: 'Semaphore で並行実行数を制限' },
       ],
       keyPoints: [
         'asyncio.gather で複数の非同期処理を並行実行',
@@ -2165,7 +2160,6 @@ asyncio.run(main())`,
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 import re
 
 # ═══════════════════════════════════════
@@ -2189,7 +2183,7 @@ class UserId:
 @dataclass
 class User:
     """Entity — ユーザー"""
-    id: Optional[UserId]
+    id: UserId | None
     name: str
     email: Email
     created_at: datetime = field(default_factory=datetime.now)
@@ -2200,7 +2194,7 @@ class User:
 class UserRepository(ABC):
     """Port — ユーザーリポジトリ"""
     @abstractmethod
-    def find_by_email(self, email: Email) -> Optional[User]: ...
+    def find_by_email(self, email: Email) -> User | None: ...
     @abstractmethod
     def save(self, user: User) -> User: ...
     @abstractmethod
@@ -2268,7 +2262,7 @@ class InMemoryUserRepository(UserRepository):
         self._store: dict[int, User] = {}
         self._seq = 0
 
-    def find_by_email(self, email: Email) -> Optional[User]:
+    def find_by_email(self, email: Email) -> User | None:
         return next(
             (u for u in self._store.values() if u.email.value == email.value),
             None,
@@ -2313,10 +2307,10 @@ def main():
 
 main()`,
       highlights: [
-        { startLine: 12, endLine: 49, color: '#22c55e', label: 'Domain Layer', explanation: 'Value Object, Entity, Repository/Event の Port（抽象）。外部依存ゼロ' },
-        { startLine: 55, endLine: 97, color: '#a855f7', label: 'Application Layer', explanation: 'ユースケース。Input/Output DTOで境界を明確化' },
-        { startLine: 103, endLine: 125, color: '#3b82f6', label: 'Infrastructure', explanation: 'リポジトリ・イベント発行の具体実装' },
-        { startLine: 131, endLine: 151, color: '#ec4899', label: 'Presentation', explanation: 'エントリポイント。依存を組み立てて実行' },
+        { startLine: 11, endLine: 48, color: '#22c55e', label: 'Domain Layer', explanation: 'Value Object, Entity, Repository/Event の Port（抽象）。外部依存ゼロ' },
+        { startLine: 54, endLine: 96, color: '#a855f7', label: 'Application Layer', explanation: 'ユースケース。Input/Output DTOで境界を明確化' },
+        { startLine: 102, endLine: 124, color: '#3b82f6', label: 'Infrastructure', explanation: 'リポジトリ・イベント発行の具体実装' },
+        { startLine: 130, endLine: 150, color: '#ec4899', label: 'Presentation', explanation: 'エントリポイント。依存を組み立てて実行' },
       ],
       keyPoints: [
         'Domain層は外部フレームワークに一切依存しない',
@@ -2338,7 +2332,6 @@ main()`,
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 from enum import Enum, auto
 import uuid
 
@@ -2504,10 +2497,10 @@ print(f"在庫: {laptop.name}={laptop.stock}, {mouse.name}={mouse.stock}")
 for event in order.collect_events():
     print(f"📢 {event}")`,
       highlights: [
-        { startLine: 13, endLine: 48, color: '#f59e0b', label: 'Value Objects', explanation: '不変・等価性で比較。Money, ProductId, Quantity等' },
-        { startLine: 54, endLine: 67, color: '#3b82f6', label: 'Entity', explanation: 'IDで識別可能な可変オブジェクト。ビジネスルールを持つ' },
-        { startLine: 73, endLine: 139, color: '#22c55e', label: 'Aggregate Root', explanation: 'Order が集約のルート。整合性の境界を守る' },
-        { startLine: 145, endLine: 152, color: '#a855f7', label: 'Domain Service', explanation: '複数集約をまたぐビジネスロジック' },
+        { startLine: 12, endLine: 47, color: '#f59e0b', label: 'Value Objects', explanation: '不変・等価性で比較。Money, ProductId, Quantity等' },
+        { startLine: 53, endLine: 66, color: '#3b82f6', label: 'Entity', explanation: 'IDで識別可能な可変オブジェクト。ビジネスルールを持つ' },
+        { startLine: 72, endLine: 138, color: '#22c55e', label: 'Aggregate Root', explanation: 'Order が集約のルート。整合性の境界を守る' },
+        { startLine: 144, endLine: 151, color: '#a855f7', label: 'Domain Service', explanation: '複数集約をまたぐビジネスロジック' },
       ],
       keyPoints: [
         'Value Object は不変で等価性で比較する',
@@ -2528,7 +2521,6 @@ for event in order.collect_events():
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 from enum import Enum
 
 # ═══════════════════════════════════════
@@ -2685,9 +2677,9 @@ for e in store.load("ACC-001"):
     else:
         print(f"  v{e.version} {name}")`,
       highlights: [
-        { startLine: 12, endLine: 35, color: '#f59e0b', label: 'Domain Events', explanation: '不変のイベントデータ。全ての状態変化を記録' },
-        { startLine: 41, endLine: 116, color: '#22c55e', label: 'Event-Sourced Aggregate', explanation: 'コマンド→イベント生成→状態更新。from_eventsで復元' },
-        { startLine: 122, endLine: 134, color: '#3b82f6', label: 'Event Store', explanation: 'イベントの永続化層。時系列で保存' },
+        { startLine: 11, endLine: 34, color: '#f59e0b', label: 'Domain Events', explanation: '不変のイベントデータ。全ての状態変化を記録' },
+        { startLine: 40, endLine: 115, color: '#22c55e', label: 'Event-Sourced Aggregate', explanation: 'コマンド→イベント生成→状態更新。from_eventsで復元' },
+        { startLine: 121, endLine: 133, color: '#3b82f6', label: 'Event Store', explanation: 'イベントの永続化層。時系列で保存' },
       ],
       keyPoints: [
         '状態ではなくイベントの列を永続化する',
@@ -2708,7 +2700,6 @@ for e in store.load("ACC-001"):
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 
 # ═══════════════════════════════════════
 # Commands（書き込み側）
@@ -2746,7 +2737,7 @@ class ProductWriteRepository(ABC):
     @abstractmethod
     def save(self, product: ProductWriteModel) -> ProductWriteModel: ...
     @abstractmethod
-    def find_by_id(self, product_id: int) -> Optional[ProductWriteModel]: ...
+    def find_by_id(self, product_id: int) -> ProductWriteModel | None: ...
     @abstractmethod
     def next_id(self) -> int: ...
 
@@ -2804,7 +2795,7 @@ class ProductQueryService(ABC):
     @abstractmethod
     def list_by_category(self, category: str) -> list[ProductListItem]: ...
     @abstractmethod
-    def get_detail(self, product_id: int) -> Optional[ProductDetail]: ...
+    def get_detail(self, product_id: int) -> ProductDetail | None: ...
 
 # ═══════════════════════════════════════
 # Infrastructure
@@ -2817,7 +2808,7 @@ class InMemoryWriteRepo(ProductWriteRepository):
     def save(self, p: ProductWriteModel) -> ProductWriteModel:
         self._store[p.id] = p
         return p
-    def find_by_id(self, pid: int) -> Optional[ProductWriteModel]:
+    def find_by_id(self, pid: int) -> ProductWriteModel | None:
         return self._store.get(pid)
     def next_id(self) -> int:
         self._seq += 1
@@ -2847,7 +2838,7 @@ class InMemoryQueryService(ProductQueryService):
         self._projector = projector
     def list_by_category(self, category: str) -> list[ProductListItem]:
         return [p for p in self._projector._list_items.values() if p.category == category]
-    def get_detail(self, pid: int) -> Optional[ProductDetail]:
+    def get_detail(self, pid: int) -> ProductDetail | None:
         return self._projector._details.get(pid)
 
 # ─── 使用例 ───
@@ -2873,10 +2864,10 @@ detail = query_svc.get_detail(id1)
 if detail:
     print(f"  {detail.name}: {detail.price_display} (在庫{detail.stock}) 更新:{detail.last_updated}")`,
       highlights: [
-        { startLine: 11, endLine: 26, color: '#f59e0b', label: 'Commands', explanation: '書き込み意図を表す不変のコマンドオブジェクト' },
-        { startLine: 48, endLine: 73, color: '#22c55e', label: 'Command Handler', explanation: 'コマンドを受け取り、Write Modelを更新し、Read Modelに投影' },
-        { startLine: 79, endLine: 101, color: '#a855f7', label: 'Read Model', explanation: '読み取り専用の最適化されたデータ構造' },
-        { startLine: 120, endLine: 145, color: '#3b82f6', label: 'Projector', explanation: 'Write→Read への変換・投影を担当' },
+        { startLine: 10, endLine: 25, color: '#f59e0b', label: 'Commands', explanation: '書き込み意図を表す不変のコマンドオブジェクト' },
+        { startLine: 47, endLine: 72, color: '#22c55e', label: 'Command Handler', explanation: 'コマンドを受け取り、Write Modelを更新し、Read Modelに投影' },
+        { startLine: 78, endLine: 100, color: '#a855f7', label: 'Read Model', explanation: '読み取り専用の最適化されたデータ構造' },
+        { startLine: 119, endLine: 144, color: '#3b82f6', label: 'Projector', explanation: 'Write→Read への変換・投影を担当' },
       ],
       keyPoints: [
         'Command（書き込み）とQuery（読み取り）を完全分離',
@@ -2892,11 +2883,12 @@ if detail:
       difficulty: 'advanced',
       category: 'Architecture',
       description: '拡張可能なプラグインシステムの設計。本体を変更せずに機能を追加できるアーキテクチャ。',
-      bookReference: '達人プログラマー 第17節',
+      bookReference: '達人プログラマー 第28節',
       code: `"""Plugin Architecture — テキスト処理フレームワーク"""
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 # ═══════════════════════════════════════
 # Plugin Interface
@@ -3028,10 +3020,10 @@ result = manager.process_pipeline(
 )
 print(f"\\n─── 加工結果 ───\\n{result}")`,
       highlights: [
-        { startLine: 10, endLine: 30, color: '#a855f7', label: 'Plugin Interface', explanation: 'info/process/on_load/on_unloadの統一インターフェース' },
-        { startLine: 36, endLine: 65, color: '#22c55e', label: 'Plugin Manager', explanation: '登録・解除・パイプライン実行を管理するコアエンジン' },
-        { startLine: 71, endLine: 108, color: '#3b82f6', label: '具体プラグイン群', explanation: '各プラグインは独立して開発・テスト可能' },
-        { startLine: 114, endLine: 134, color: '#ec4899', label: 'パイプライン実行', explanation: '複数プラグインを順序付きで適用' },
+        { startLine: 11, endLine: 31, color: '#a855f7', label: 'Plugin Interface', explanation: 'info/process/on_load/on_unloadの統一インターフェース' },
+        { startLine: 37, endLine: 66, color: '#22c55e', label: 'Plugin Manager', explanation: '登録・解除・パイプライン実行を管理するコアエンジン' },
+        { startLine: 72, endLine: 109, color: '#3b82f6', label: '具体プラグイン群', explanation: '各プラグインは独立して開発・テスト可能' },
+        { startLine: 115, endLine: 135, color: '#ec4899', label: 'パイプライン実行', explanation: '複数プラグインを順序付きで適用' },
       ],
       keyPoints: [
         '統一インターフェースで拡張ポイントを定義する',
@@ -3254,7 +3246,8 @@ print(f"\\nメタデータ: {result.metadata}")`,
 from enum import Enum, auto
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
-from typing import Callable, TypeVar, Any
+from collections.abc import Callable
+from typing import TypeVar, Any
 import random
 
 T = TypeVar("T")
@@ -3331,7 +3324,6 @@ class CircuitBreaker:
         self._stats.consecutive_failures = 0
         if self._state == CircuitState.HALF_OPEN:
             self._transition_to(CircuitState.CLOSED)
-            self._half_open_calls = 0
 
     def _on_failure(self) -> None:
         self._stats.total_calls += 1
@@ -3347,6 +3339,7 @@ class CircuitBreaker:
         if self._state != new_state:
             print(f"  ⚡ [{self.name}] {self._state.name} → {new_state.name}")
             self._state = new_state
+            self._half_open_calls = 0  # 状態が変わるたびに試行回数を数え直す
 
     def get_stats(self) -> dict[str, Any]:
         return {
@@ -3378,14 +3371,14 @@ for i in range(10):
 
 print(f"\\n📊 統計: {breaker.get_stats()}")`,
       highlights: [
-        { startLine: 10, endLine: 13, color: '#f59e0b', label: '3状態', explanation: 'CLOSED=正常, OPEN=遮断, HALF_OPEN=試行の3状態' },
-        { startLine: 26, endLine: 40, color: '#22c55e', label: 'ブレーカー設定', explanation: '閾値・回復タイムアウト・試行上限を設定' },
-        { startLine: 54, endLine: 74, color: '#a855f7', label: 'call メソッド', explanation: '状態に応じてリクエストを通す/遮断する中核ロジック' },
-        { startLine: 76, endLine: 97, color: '#3b82f6', label: '状態遷移', explanation: '成功で回復、連続失敗で遮断、タイムアウト後に試行開始' },
+        { startLine: 11, endLine: 14, color: '#f59e0b', label: '3状態', explanation: 'CLOSED=正常, OPEN=遮断, HALF_OPEN=試行の3状態' },
+        { startLine: 27, endLine: 41, color: '#22c55e', label: 'ブレーカー設定', explanation: '閾値・回復タイムアウト・試行上限を設定' },
+        { startLine: 55, endLine: 75, color: '#a855f7', label: 'call メソッド', explanation: '状態に応じてリクエストを通す/遮断する中核ロジック' },
+        { startLine: 77, endLine: 98, color: '#3b82f6', label: '状態遷移', explanation: '成功で回復、連続失敗で遮断、タイムアウト後に試行開始' },
       ],
       keyPoints: [
         'CLOSED→OPEN→HALF_OPEN→CLOSED の状態遷移',
-        '連続失敗が閾値を超えると回路を遮断（OPEN）',
+        '連続失敗が閾値に達すると回路を遮断（OPEN）',
         '回復タイムアウト後に限定的に試行（HALF_OPEN）',
         '成功すれば回復（CLOSED）、失敗すれば再遮断',
         'カスケード障害を防ぐ耐障害性パターン',
@@ -3563,7 +3556,6 @@ page.render()`,
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 
 # ═══════════════════════════════════════
 # Mediator Interface
@@ -3571,7 +3563,7 @@ from typing import Optional
 
 class ChatMediator(ABC):
     @abstractmethod
-    def send_message(self, message: str, sender: 'ChatUser', target: Optional[str] = None) -> None: ...
+    def send_message(self, message: str, sender: 'ChatUser', target: str | None = None) -> None: ...
     @abstractmethod
     def add_user(self, user: 'ChatUser') -> None: ...
     @abstractmethod
@@ -3588,7 +3580,7 @@ class ChatUser:
         self._messages: list[str] = []
         mediator.add_user(self)
 
-    def send(self, message: str, target: Optional[str] = None) -> None:
+    def send(self, message: str, target: str | None = None) -> None:
         self._mediator.send_message(message, self, target)
 
     def receive(self, message: str, sender_name: str) -> None:
@@ -3621,7 +3613,7 @@ class ChatRoom(ChatMediator):
         self._users.pop(user.name, None)
         self._broadcast_system(f"🔴 {user.name} が退出しました")
 
-    def send_message(self, message: str, sender: ChatUser, target: Optional[str] = None) -> None:
+    def send_message(self, message: str, sender: ChatUser, target: str | None = None) -> None:
         self._log.append({
             "time": datetime.now().strftime("%H:%M:%S"),
             "from": sender.name,
@@ -3675,9 +3667,9 @@ print(f"\\n参加者数: {room.user_count}")
 alice.show_history()
 room.show_log()`,
       highlights: [
-        { startLine: 11, endLine: 17, color: '#a855f7', label: 'Mediator ABC', explanation: 'メッセージ送信・ユーザー管理のインターフェース' },
-        { startLine: 23, endLine: 43, color: '#f59e0b', label: 'Colleague', explanation: 'Mediator経由で通信するユーザー。他ユーザーを直接参照しない' },
-        { startLine: 49, endLine: 96, color: '#22c55e', label: 'Concrete Mediator', explanation: 'ChatRoomがユーザー管理・メッセージルーティング・ログを集約' },
+        { startLine: 10, endLine: 16, color: '#a855f7', label: 'Mediator ABC', explanation: 'メッセージ送信・ユーザー管理のインターフェース' },
+        { startLine: 22, endLine: 42, color: '#f59e0b', label: 'Colleague', explanation: 'Mediator経由で通信するユーザー。他ユーザーを直接参照しない' },
+        { startLine: 48, endLine: 95, color: '#22c55e', label: 'Concrete Mediator', explanation: 'ChatRoomがユーザー管理・メッセージルーティング・ログを集約' },
       ],
       keyPoints: [
         'Colleague同士の直接通信を排除し疎結合にする',
@@ -3698,7 +3690,6 @@ room.show_log()`,
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Optional
 from enum import Enum, auto
 
 # ═══════════════════════════════════════
@@ -3712,7 +3703,7 @@ class TaskStatus(Enum):
 
 @dataclass
 class Task:
-    id: Optional[int]
+    id: int | None
     title: str
     description: str
     status: TaskStatus = TaskStatus.TODO
@@ -3737,16 +3728,16 @@ class TaskUseCase(ABC):
     @abstractmethod
     def complete_task(self, task_id: int) -> Task: ...
     @abstractmethod
-    def list_tasks(self, status: Optional[TaskStatus] = None) -> list[Task]: ...
+    def list_tasks(self, status: TaskStatus | None = None) -> list[Task]: ...
 
 # ─── Secondary Port（外部依存）───
 class TaskRepository(ABC):
     @abstractmethod
     def save(self, task: Task) -> Task: ...
     @abstractmethod
-    def find_by_id(self, task_id: int) -> Optional[Task]: ...
+    def find_by_id(self, task_id: int) -> Task | None: ...
     @abstractmethod
-    def find_all(self, status: Optional[TaskStatus] = None) -> list[Task]: ...
+    def find_all(self, status: TaskStatus | None = None) -> list[Task]: ...
 
 class TaskNotifier(ABC):
     @abstractmethod
@@ -3781,7 +3772,7 @@ class TaskService(TaskUseCase):
         self._notifier.notify_completed(saved)
         return saved
 
-    def list_tasks(self, status: Optional[TaskStatus] = None) -> list[Task]:
+    def list_tasks(self, status: TaskStatus | None = None) -> list[Task]:
         return self._repo.find_all(status)
 
     def _get_task(self, task_id: int) -> Task:
@@ -3807,10 +3798,10 @@ class InMemoryTaskRepository(TaskRepository):
         self._store[task.id] = task
         return task
 
-    def find_by_id(self, task_id: int) -> Optional[Task]:
+    def find_by_id(self, task_id: int) -> Task | None:
         return self._store.get(task_id)
 
-    def find_all(self, status: Optional[TaskStatus] = None) -> list[Task]:
+    def find_all(self, status: TaskStatus | None = None) -> list[Task]:
         tasks = list(self._store.values())
         if status:
             tasks = [t for t in tasks if t.status == status]
@@ -3859,11 +3850,11 @@ service = TaskService(repo, notifier)
 cli = TaskCLI(service)
 cli.run_demo()`,
       highlights: [
-        { startLine: 12, endLine: 33, color: '#f59e0b', label: 'Domain Model', explanation: 'ビジネスルールを持つ Entity。外部依存なし' },
-        { startLine: 36, endLine: 59, color: '#a855f7', label: 'Ports（ポート）', explanation: 'Primary Port=ユースケース入口, Secondary Port=外部依存の抽象' },
-        { startLine: 63, endLine: 95, color: '#22c55e', label: 'Application Service', explanation: 'ユースケースを実装。ポート経由で外部と通信' },
-        { startLine: 98, endLine: 129, color: '#3b82f6', label: 'Secondary Adapters', explanation: 'Repository/Notifier の具体的な実装（差し替え可能）' },
-        { startLine: 131, endLine: 164, color: '#ec4899', label: 'Primary Adapter + 組立', explanation: 'CLIアダプター。Composition Root で全体を組み立て' },
+        { startLine: 11, endLine: 32, color: '#f59e0b', label: 'Domain Model', explanation: 'ビジネスルールを持つ Entity。外部依存なし' },
+        { startLine: 35, endLine: 58, color: '#a855f7', label: 'Ports（ポート）', explanation: 'Primary Port=ユースケース入口, Secondary Port=外部依存の抽象' },
+        { startLine: 62, endLine: 94, color: '#22c55e', label: 'Application Service', explanation: 'ユースケースを実装。ポート経由で外部と通信' },
+        { startLine: 97, endLine: 128, color: '#3b82f6', label: 'Secondary Adapters', explanation: 'Repository/Notifier の具体的な実装（差し替え可能）' },
+        { startLine: 130, endLine: 163, color: '#ec4899', label: 'Primary Adapter + 組立', explanation: 'CLIアダプター。Composition Root で全体を組み立て' },
       ],
       keyPoints: [
         'ドメインコアは外部依存を一切持たない',

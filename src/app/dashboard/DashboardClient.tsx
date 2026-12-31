@@ -307,7 +307,7 @@ export default function DashboardClient() {
     englishProgress.reading.correct +
     englishProgress.toeicPart5.correct + englishProgress.toeicPart6.correct + englishProgress.toeicPart7.correct
   ) : 0;
-  const ENGLISH_TOTAL_QUESTIONS = 1495; // 1000+300+~145+50(sets)
+  const ENGLISH_TOTAL_QUESTIONS = 1849; // 単語1000 + 文法300 + 長文249 + Part 5/6/7 各100
 
   const C = {
     primary: '#0284c7',
@@ -687,7 +687,7 @@ export default function DashboardClient() {
             {englishProgress && englishTotal > 0 ? (
               <div className="space-y-4">
                 <BarRow
-                  label={`単語 (${englishProgress.vocab.mastered?.length || 0}語マスター)`}
+                  label={`単語 (${englishProgress.vocab.mastered?.length || 0}問マスター)`}
                   value={englishProgress.vocab.correct}
                   max={englishProgress.vocab.total || 1}
                   color={C.english}

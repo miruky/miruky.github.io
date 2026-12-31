@@ -22,7 +22,7 @@ Qiita では体系的な技術記事を中心に投稿していますが、こ�
 
 このサイトは以下の技術で構成されています。
 
-- **Next.js 14** (Static Export)
+- **Next.js** (Static Export)
 - **TypeScript**
 - **Tailwind CSS**
 - **Framer Motion**

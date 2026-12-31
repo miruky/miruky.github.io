@@ -253,8 +253,8 @@ public class OrderSummary {
       keyPoints: [
         'マジックナンバーや文字列定数の代わりにEnumを使う',
         'Enumにメソッドやフィールドを持たせて振る舞いを集約',
-        'switch式（Java 14+）でパターンマッチ',
-        '不正な遷移はコンパイル時またはランタイムで検出',
+        'switch式（Java 14+）で次の状態を値として返す',
+        '不正な遷移は実行時に例外で検出',
       ],
     },
     {
@@ -1211,7 +1211,7 @@ public class CommandHistory {
         { startLine: 66, endLine: 96, color: '#22c55e', label: '履歴管理', explanation: 'undo/redo スタックでコマンド履歴を管理。' },
       ],
       keyPoints: [
-        '操作をオブジェクトに变え、undo/redo を実現',
+        '操作をオブジェクトに変え、undo/redo を実現',
         'execute() と undo() で可逆的な操作',
         'Deque で undo/redo スタックを管理',
         'コマンドをキュー・ログ・リプレイにも応用可能',
@@ -1573,7 +1573,7 @@ public class FilteredLogger extends LoggerDecorator {
       titleJa: 'ファクトリーメソッド',
       difficulty: 'intermediate',
       category: 'Design Patterns',
-      description: 'オブジェクト生成をサブクラスに委譲し、生成ロジックの変更に柔軟に対応します。',
+      description: 'オブジェクト生成を専用のメソッドに集約し、生成ロジックの変更に柔軟に対応します。',
       bookReference: 'GoFデザインパターン',
       code: `// 抽象プロダクト
 public sealed interface Notification
@@ -1634,8 +1634,6 @@ public class NotificationFactory {
 
 // 利用側: ファクトリに依存（具象クラスに依存しない）
 public class NotificationService {
-    private final NotificationFactory factory;
-
     public void notifyUser(User user, String message) {
         for (NotificationConfig config : user.getNotificationConfigs()) {
             Notification notification =
@@ -1645,14 +1643,14 @@ public class NotificationService {
     }
 }`,
       highlights: [
-        { startLine: 2, endLine: 7, color: '#a855f7', label: 'sealed Notification', explanation: 'sealed で型を限定。ファクトリが全パターンを網羅していることを保証。' },
+        { startLine: 2, endLine: 7, color: '#a855f7', label: 'sealed Notification', explanation: 'sealed で実装を3つの record に限定。それ以外は実装不可。' },
         { startLine: 10, endLine: 38, color: '#f59e0b', label: '具象プロダクト', explanation: 'record で不変データとして定義。send() で送信。' },
-        { startLine: 41, endLine: 56, color: '#22c55e', label: 'ファクトリ', explanation: 'switch 式で適切な Notification を生成。sealed なので網羅性が保証される。' },
-        { startLine: 59, endLine: 69, color: '#ec4899', label: '利用側', explanation: '具象 Notification を知らない。ファクトリが隠蔽。' },
+        { startLine: 41, endLine: 56, color: '#22c55e', label: 'ファクトリ', explanation: 'switch 式で種別（enum）に合う Notification を生成。default がないので、種別の書き漏れはコンパイルエラーになる。' },
+        { startLine: 59, endLine: 67, color: '#ec4899', label: '利用側', explanation: '具象 Notification を知らない。ファクトリが隠蔽。' },
       ],
       keyPoints: [
         '生成ロジックをファクトリに集約',
-        'sealed + switch 式でコンパイル時に網羅性チェック',
+        'enum + switch 式でコンパイル時に網羅性チェック',
         'record で不変の具象プロダクトを定義',
         '利用側は具象クラスに依存しない',
       ],
@@ -1884,7 +1882,7 @@ public class PricingService {
     }
 }
 
-// テストコード（JUnit 5 + AssertJ スタイル）
+// テストコード（JUnit 6 + AssertJ スタイル）
 class PricingServiceTest {
 
     // フェイク実装（テストダブル）
@@ -2482,7 +2480,7 @@ public class AccountService {
       highlights: [
         { startLine: 3, endLine: 18, color: '#f59e0b', label: 'Event定義', explanation: 'sealed interface + record で型安全なイベント。不変データ。' },
         { startLine: 22, endLine: 38, color: '#22c55e', label: 'イベントリプレイ', explanation: 'fromHistory で過去のイベントを順に適用し、現在の状態を復元。' },
-        { startLine: 70, endLine: 83, color: '#a855f7', label: 'apply（状態変更）', explanation: 'switch式で各イベントを処理。状態変更はここだけ。' },
+        { startLine: 70, endLine: 83, color: '#a855f7', label: 'apply（状態変更）', explanation: 'switch文の型パターン（Java 21+）で各イベントを処理。状態変更はここだけ。' },
         { startLine: 103, endLine: 123, color: '#3b82f6', label: 'Event Store', explanation: '楽観的ロック付きのイベント保存。並行書き込みを検出。' },
         { startLine: 125, endLine: 153, color: '#ec4899', label: 'Application Service', explanation: 'イベントをロード→リプレイ→コマンド実行→イベント保存。' },
       ],
@@ -2674,7 +2672,7 @@ public class OrderProjection {
       difficulty: 'advanced',
       category: 'Architecture',
       description: 'ServiceLoader と SPI を使った拡張可能なプラグインシステムの設計です。',
-      bookReference: '達人プログラマー 第17節',
+      bookReference: '達人プログラマー 第28節',
       code: `// ===== Plugin SPI (Service Provider Interface) =====
 
 // プラグインインターフェース
@@ -2750,8 +2748,8 @@ public class StripePlugin extends AbstractPaymentPlugin {
 
     @Override
     public PaymentResult process(PaymentRequest request) {
-        var charge = client.createCharge(request.amount(), request.currency());
-        return new PaymentResult(charge.id(), charge.status());
+        var intent = client.createPaymentIntent(request.amount(), request.currency());
+        return new PaymentResult(intent.id(), intent.status());
     }
 
     @Override
@@ -3063,15 +3061,12 @@ public class CircuitBreaker {
         CircuitState current = state.get();
         if (current == CircuitState.CLOSED) return true;
         if (current == CircuitState.OPEN) {
-            if (isOpenDurationElapsed()) {
-                if (state.compareAndSet(CircuitState.OPEN, CircuitState.HALF_OPEN)) {
-                    halfOpenAttempts.set(0);
-                }
-                return true;
+            if (!isOpenDurationElapsed()) {
+                return false;
             }
-            return false;
+            state.compareAndSet(CircuitState.OPEN, CircuitState.HALF_OPEN);
         }
-        // HALF_OPEN
+        // HALF_OPEN: 切り替えた直後の呼び出しも1回目の試行として数える
         return halfOpenAttempts.incrementAndGet() <= config.halfOpenMaxAttempts();
     }
 
@@ -3091,9 +3086,9 @@ public class CircuitBreaker {
         lastFailureTime = Instant.now();
         int failures = failureCount.incrementAndGet();
 
-        if (state.get() == CircuitState.HALF_OPEN) {
-            state.set(CircuitState.OPEN);
-        } else if (failures >= config.failureThreshold()) {
+        if (state.get() == CircuitState.HALF_OPEN
+                || failures >= config.failureThreshold()) {
+            halfOpenAttempts.set(0); // 次の HALF_OPEN に備えて試行回数を戻す
             state.set(CircuitState.OPEN);
         }
     }
@@ -3144,14 +3139,14 @@ public class CircuitOpenException extends RuntimeException {
       highlights: [
         { startLine: 8, endLine: 12, color: '#f59e0b', label: '3つの状態', explanation: 'CLOSED（正常）→ OPEN（遮断）→ HALF_OPEN（試行）の状態遷移。' },
         { startLine: 46, endLine: 62, color: '#22c55e', label: 'execute', explanation: '実行可否を判定し、成功/失敗に応じて状態遷移。' },
-        { startLine: 64, endLine: 78, color: '#3b82f6', label: '実行可否判定', explanation: 'CAS操作で安全に OPEN → HALF_OPEN に遷移。' },
-        { startLine: 91, endLine: 101, color: '#ef4444', label: '失敗処理', explanation: '閾値超えで OPEN に。HALF_OPEN 中の失敗で即 OPEN に戻る。' },
-        { startLine: 125, endLine: 136, color: '#a855f7', label: 'CircuitOpenException', explanation: 'retryAfter 情報付きの例外。呼び出し側がフォールバック可能。' },
+        { startLine: 64, endLine: 75, color: '#3b82f6', label: '実行可否判定', explanation: 'CAS操作で OPEN → HALF_OPEN に遷移。上限を超えた試行は拒否。' },
+        { startLine: 88, endLine: 98, color: '#ef4444', label: '失敗処理', explanation: '閾値に達すると OPEN に。HALF_OPEN 中の失敗で即 OPEN に戻る。' },
+        { startLine: 122, endLine: 133, color: '#a855f7', label: 'CircuitOpenException', explanation: 'retryAfter 情報付きの例外。呼び出し側がフォールバック可能。' },
       ],
       keyPoints: [
         'CLOSED → OPEN → HALF_OPEN の3状態で障害を管理',
         'AtomicReference + CAS でスレッドセーフな状態遷移',
-        '連続失敗が閾値を超えると自動的に遮断',
+        '連続失敗が閾値に達すると自動的に遮断',
         'HALF_OPEN で限定的に試行し、回復を検出',
         'メトリクスで監視・アラートに活用',
       ],
@@ -3213,6 +3208,7 @@ public class Subscription {
 
     // getters
     public SubscriptionId getId() { return id; }
+    public CustomerId getCustomerId() { return customerId; }
     public Plan getPlan() { return plan; }
     public SubscriptionStatus getStatus() { return status; }
 }
@@ -3289,9 +3285,9 @@ public class SubscriptionService implements SubscriptionManagement {
             .orElseThrow(() -> new EntityNotFoundException("プラン", newPlanId));
 
         Money diff = newPlan.price().subtract(sub.getPlan().price());
-        payment.charge(sub.getId().customerId(), diff);
-
         sub.upgrade(newPlan);
+
+        payment.charge(sub.getCustomerId(), diff);
         store.save(sub);
 
         return toDto(sub);
@@ -3303,7 +3299,7 @@ public class SubscriptionService implements SubscriptionManagement {
             .orElseThrow(() -> new EntityNotFoundException("契約", subscriptionId));
         sub.cancel();
         store.save(sub);
-        notification.notify(sub.getId().customerId(),
+        notification.notify(sub.getCustomerId(),
             "契約キャンセル", "ご利用ありがとうございました");
     }
 
@@ -3367,8 +3363,8 @@ public class StripePaymentAdapter implements PaymentGateway {
 
     @Override
     public PaymentResult charge(CustomerId customerId, Money amount) {
-        var charge = stripe.createCharge(customerId.value(), amount.amount());
-        return new PaymentResult(charge.getId(), "SUCCESS");
+        var intent = stripe.createPaymentIntent(customerId.value(), amount.amount());
+        return new PaymentResult(intent.getId(), intent.getStatus());
     }
 
     @Override
@@ -3377,11 +3373,11 @@ public class StripePaymentAdapter implements PaymentGateway {
     }
 }`,
       highlights: [
-        { startLine: 3, endLine: 52, color: '#f59e0b', label: 'Domain Core', explanation: 'ビジネスルールの中心。一切の外部依存なし。' },
-        { startLine: 54, endLine: 82, color: '#a855f7', label: 'Ports (入出力)', explanation: 'Inbound = 外部→ドメイン、Outbound = ドメイン→外部のインターフェース。' },
-        { startLine: 84, endLine: 155, color: '#22c55e', label: 'Application Service', explanation: 'Inbound Port を実装。ドメインとPort を組み合わせてユースケースを実現。' },
-        { startLine: 159, endLine: 171, color: '#ec4899', label: 'Inbound Adapter', explanation: 'REST Controller。HTTPをドメイン操作に変換。' },
-        { startLine: 173, endLine: 212, color: '#3b82f6', label: 'Outbound Adapter', explanation: 'DB・決済API等の外部技術をドメインのPortに適合。' },
+        { startLine: 3, endLine: 53, color: '#f59e0b', label: 'Domain Core', explanation: 'ビジネスルールの中心。一切の外部依存なし。' },
+        { startLine: 55, endLine: 83, color: '#a855f7', label: 'Ports (入出力)', explanation: 'Inbound = 外部→ドメイン、Outbound = ドメイン→外部のインターフェース。' },
+        { startLine: 85, endLine: 156, color: '#22c55e', label: 'Application Service', explanation: 'Inbound Port を実装。ドメインとPort を組み合わせてユースケースを実現。' },
+        { startLine: 160, endLine: 172, color: '#ec4899', label: 'Inbound Adapter', explanation: 'REST Controller。HTTPをドメイン操作に変換。' },
+        { startLine: 174, endLine: 213, color: '#3b82f6', label: 'Outbound Adapter', explanation: 'DB・決済API等の外部技術をドメインのPortに適合。' },
       ],
       keyPoints: [
         'ドメインが Port（IF）を定義し、Adapter が実装',
@@ -3431,7 +3427,7 @@ public class SagaOrchestrator<T> {
                 return SagaResult.failed(step.getName(), e.getMessage());
             }
         }
-        return SagaResult.success();
+        return SagaResult.ok();
     }
 
     private void compensate(T context, Exception cause) {
@@ -3453,7 +3449,7 @@ public class SagaOrchestrator<T> {
 }
 
 public record SagaResult(boolean success, String failedStep, String error) {
-    public static SagaResult success() { return new SagaResult(true, null, null); }
+    public static SagaResult ok() { return new SagaResult(true, null, null); }
     public static SagaResult failed(String step, String error) {
         return new SagaResult(false, step, error);
     }
@@ -3564,7 +3560,8 @@ public class ConfirmOrderStep implements SagaStep<OrderSagaContext> {
 
 // ===== 組み立てと実行 =====
 
-public class OrderSagaRunner {
+public record OrderSagaRunner(InventoryService inventoryService, PaymentService paymentService,
+                              ShipmentService shipmentService, OrderService orderService) {
     public SagaResult createOrder(OrderSagaContext context) {
         var saga = new SagaOrchestrator<>(List.of(
             new ReserveInventoryStep(inventoryService),
@@ -3580,7 +3577,7 @@ public class OrderSagaRunner {
         { startLine: 13, endLine: 53, color: '#22c55e', label: 'Orchestrator', explanation: 'ステップを順に実行。失敗時は完了済みを逆順に補償。' },
         { startLine: 73, endLine: 96, color: '#3b82f6', label: '在庫確保Step', explanation: 'execute: 在庫確保、compensate: 在庫解放。' },
         { startLine: 98, endLine: 119, color: '#3b82f6', label: '決済Step', explanation: 'execute: 課金、compensate: 返金。' },
-        { startLine: 165, endLine: 177, color: '#ec4899', label: 'Saga 実行', explanation: '4ステップを連鎖。どこで失敗しても自動補償。' },
+        { startLine: 165, endLine: 178, color: '#ec4899', label: 'Saga 実行', explanation: '4ステップを連鎖。どこで失敗しても自動補償。' },
       ],
       keyPoints: [
         '各ステップに execute（正常処理）と compensate（補償処理）を定義',
@@ -3596,7 +3593,7 @@ public class OrderSagaRunner {
       titleJa: 'ステートマシン',
       difficulty: 'advanced',
       category: 'Architecture',
-      description: '型安全な有限状態機械。permitsで遷移を制御し、不正な状態変更をコンパイル時に防止します。',
+      description: '型安全な有限状態機械。permitで許可する遷移を登録し、それ以外の状態変更は実行時に例外で止めます。',
       code: `import java.util.*;
 import java.util.function.Consumer;
 
@@ -3710,7 +3707,7 @@ public enum OrderEvent {
 
 public class OrderStateMachine {
     public static StateMachine<OrderState, OrderEvent> create() {
-        return new StateMachine<>(OrderState.DRAFT)
+        return new StateMachine<OrderState, OrderEvent>(OrderState.DRAFT)
             // 正常フロー
             .permit(OrderState.DRAFT, OrderEvent.SUBMIT, OrderState.PENDING_PAYMENT)
             .permit(OrderState.PENDING_PAYMENT, OrderEvent.PAY, OrderState.PAID)

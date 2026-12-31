@@ -52,7 +52,7 @@ const course: LangCourse = {
       title: 'LIKE でパターン検索',
       difficulty: 'beginner',
       description:
-        'LIKE 句はワイルドカード文字を使ったパターンマッチング検索を行います。% は任意の0文字以上の文字列、_ は任意の1文字にマッチします。大文字小文字の区別はDBMSにより異なります（PostgreSQLでは ILIKE で大文字小文字を無視）。LIKE は文字列型カラムでのみ使用し、大量データでの先頭ワイルドカード(LIKE "%text")はインデックスが効かないため注意が必要です。',
+        'LIKE 句はワイルドカード文字を使ったパターンマッチング検索を行います。% は任意の0文字以上の文字列、_ は任意の1文字にマッチします。大文字小文字の区別はDBMSにより異なります（PostgreSQLでは ILIKE で大文字小文字を無視）。LIKE は文字列型カラムでのみ使用し、大量データでの先頭ワイルドカード(LIKE \'%text\')はインデックスが効かないため注意が必要です。',
       task: 'users テーブルから name が "A" で始まるレコードを取得してください。ワイルドカード % を使います。',
       initialCode: '-- 名前が A で始まるユーザーを検索\n-- LIKE パターン でマッチングします\n-- % は任意の文字列にマッチ\n',
       solutionCode: "SELECT * FROM users WHERE name LIKE 'A%';",
@@ -117,11 +117,11 @@ const course: LangCourse = {
       hints: [
         'UPDATE テーブル SET カラム = 値 WHERE 条件 の構文です',
         'WHERE を必ず付けることが最も重要！',
-        '複数カラム: SET age = 30, name = "New" と書きます',
+        "複数カラム: SET age = 30, name = 'New' と書きます",
         '先に SELECT で対象を確認してから UPDATE するのが安全です',
       ],
       explanation:
-        'WHERE なしの UPDATE は全レコードを更新する大事故の原因です。本番では先に SELECT * FROM users WHERE id = 1; で対象を確認 → BEGIN; で開始 → UPDATE → 結果確認 → COMMIT; の手順が安全です。複数カラムの同時更新: SET age = 30, name = "New"。UPDATE ... FROM ... で他テーブルの値を使った更新も可能です。',
+        'WHERE なしの UPDATE は全レコードを更新する大事故の原因です。本番では先に SELECT * FROM users WHERE id = 1; で対象を確認 → BEGIN; で開始 → UPDATE → 結果確認 → COMMIT; の手順が安全です。複数カラムの同時更新: SET age = 30, name = \'New\'。UPDATE ... FROM ... で他テーブルの値を使った更新も可能です。',
     },
     {
       id: 7,
@@ -159,7 +159,7 @@ const course: LangCourse = {
         'NULL値は COUNT(*) 以外の集約関数で無視されます',
       ],
       explanation:
-        'COUNT(*) は全行数、COUNT(column) はNULL以外の行数を返します。DISTINCT と組み合わせ: COUNT(DISTINCT city) でユニーク都市数を取得。NULL は集約関数で無視されるため、AVG は NULL 行を除外して計算します。SUM(CASE WHEN status = "active" THEN 1 ELSE 0 END) のように条件付き集計も可能です。',
+        'COUNT(*) は全行数、COUNT(column) はNULL以外の行数を返します。DISTINCT と組み合わせ: COUNT(DISTINCT city) でユニーク都市数を取得。NULL は集約関数で無視されるため、AVG は NULL 行を除外して計算します。SUM(CASE WHEN status = \'active\' THEN 1 ELSE 0 END) のように条件付き集計も可能です。',
     },
     {
       id: 9,
@@ -178,7 +178,7 @@ const course: LangCourse = {
         'ORDER BY order_count DESC で注文数の多い順に並べます',
       ],
       explanation:
-        'WHERE は GROUP BY 前のフィルタ（個別行を絞る）、HAVING は GROUP BY 後のフィルタ（グループの集約結果を絞る）です。SQL実行順序: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT。GROUP BY に含まないカラムをSELECTすると、PostgreSQLやSQL Serverではエラーになります（MySQLでは暗黙許可だが非推奨）。GROUP BY ROLLUP/CUBE で小計・総計も生成できます。',
+        'WHERE は GROUP BY 前のフィルタ（個別行を絞る）、HAVING は GROUP BY 後のフィルタ（グループの集約結果を絞る）です。SQL実行順序: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT。GROUP BY に含まないカラムを集約関数なしでSELECTすると、PostgreSQLやSQL Serverではエラーになります（MySQLも既定の ONLY_FULL_GROUP_BY でエラーになる）。GROUP BY ROLLUP/CUBE で小計・総計も生成できます。',
     },
     {
       id: 10,
@@ -194,10 +194,10 @@ const course: LangCourse = {
         'SELECT DISTINCT カラム で重複を排除します',
         'NULL の比較は IS NULL / IS NOT NULL を使います',
         'WHERE email = NULL は常にUNKNOWN（意図通り動きません）',
-        'COALESCE(email, "なし") で NULL にデフォルト値を設定できます',
+        "COALESCE(email, 'なし') で NULL にデフォルト値を設定できます",
       ],
       explanation:
-        'NULL = NULL は TRUE ではなく UNKNOWN になります。これはSQLの三値論理（TRUE, FALSE, UNKNOWN）によるものです。COALESCE(email, "なし") で NULL にデフォルト値を設定でき、NULLIF(a, b) は a=b なら NULL を返します。DISTINCT は NULL を1つのグループとして扱い、GROUP BY でも同様です。IFNULL(MySQL) / NVL(Oracle) も COALESCE と同様の機能です。',
+        'NULL = NULL は TRUE ではなく UNKNOWN になります。これはSQLの三値論理（TRUE, FALSE, UNKNOWN）によるものです。COALESCE(email, \'なし\') で NULL にデフォルト値を設定でき、NULLIF(a, b) は a=b なら NULL を返します。DISTINCT は NULL を1つのグループとして扱い、GROUP BY でも同様です。IFNULL(MySQL) / NVL(Oracle) も COALESCE と同様の機能です。',
     },
     // ==================== 中級 (11-20) ====================
     {
@@ -243,7 +243,7 @@ const course: LangCourse = {
       title: 'サブクエリ',
       difficulty: 'intermediate',
       description:
-        'サブクエリ（副問合せ）はクエリの中にネストしたクエリです。WHERE句（条件として）、FROM句（派生テーブルとして）、SELECT句（スカラーサブクエリとして）のいずれでも使えます。外側のクエリのカラムを参照する「相関サブクエリ」は行ごとに実行されるためパフォーマンスに注意が必要です。多くの場合、サブクエリはJOINやCTEで書き換え可能で、そちらの方が可読性・性能に優れることが多いです。',
+        'サブクエリ（副問合せ）はクエリの中にネストしたクエリです。WHERE句（条件として）、FROM句（派生テーブルとして）、SELECT句（スカラーサブクエリとして）のいずれでも使えます。外側のクエリのカラムを参照する「相関サブクエリ」は行ごとに実行されるためパフォーマンスに注意が必要です。多くの場合、サブクエリはJOINやCTEで書き換え可能です。どちらが速いかはDBMSとデータによるため、EXPLAIN で確認します。',
       task: '平均年齢以上のユーザーをサブクエリで取得してください。WHERE句にSELECTをネストします。',
       initialCode: '-- 平均年齢以上のユーザーをサブクエリで取得\n-- WHERE age >= (SELECT ...)\n-- サブクエリは () で囲みます\n',
       solutionCode: 'SELECT name, age\nFROM users\nWHERE age >= (SELECT AVG(age) FROM users);',
@@ -255,7 +255,7 @@ const course: LangCourse = {
         'FROM句のサブクエリは「派生テーブル」として使えます',
       ],
       explanation:
-        'サブクエリの種類: スカラー（1値を返す, = で比較）、行（1行を返す）、テーブル（複数行を返す, IN/EXISTS で使用）、相関サブクエリ（外側のクエリのカラムを参照, 行ごとに実行）。EXISTS は行の存在チェック、IN は値リストのマッチング。パフォーマンスではJOINやCTEの方が良い場合が多く、EXPLAIN で実行計画を確認して判断しましょう。',
+        'サブクエリの種類: スカラー（1値を返す, = で比較）、行（1行を返す）、テーブル（複数行を返す, IN/EXISTS で使用）、相関サブクエリ（外側のクエリのカラムを参照, 行ごとに実行）。EXISTS は行の存在チェック、IN は値リストのマッチング。JOINやCTEに書き換えて速くなるとは限らないため、EXPLAIN で実行計画を確認して判断しましょう。',
     },
     {
       id: 14,
@@ -282,10 +282,10 @@ const course: LangCourse = {
       difficulty: 'intermediate',
       description:
         'CASE 式はSQLにおける条件分岐で、プログラミング言語のif-elseに相当します。SELECT, WHERE, ORDER BY, GROUP BY, UPDATE SET のどこでも使用可能です。検索CASE（WHEN条件 THEN値）と単純CASE（CASE column WHEN value THEN値）の2形式があります。集約関数内でも使用できるため、SUM(CASE WHEN ... THEN 1 ELSE 0 END) のような条件付き集計で非常に便利です。',
-      task: 'users の age を元に "未成年"(20未満), "成人"(20-64), "シニア"(65以上) に分類するクエリを書いてください。',
+      task: 'users の age を元に "未成年"(18未満), "成人"(18-64), "シニア"(65以上) に分類するクエリを書いてください。',
       initialCode: '-- 年齢でカテゴリ分け\n-- CASE WHEN 条件 THEN 値 ... ELSE 値 END\n-- AS でカテゴリカラムに名前を付ける\n',
-      solutionCode: "SELECT name, age,\n    CASE\n        WHEN age < 20 THEN '未成年'\n        WHEN age < 65 THEN '成人'\n        ELSE 'シニア'\n    END AS category\nFROM users;",
-      expectedOutput: "SELECT name, age,\n    CASE\n        WHEN age < 20 THEN '未成年'\n        WHEN age < 65 THEN '成人'\n        ELSE 'シニア'\n    END AS category\nFROM users;",
+      solutionCode: "SELECT name, age,\n    CASE\n        WHEN age < 18 THEN '未成年'\n        WHEN age < 65 THEN '成人'\n        ELSE 'シニア'\n    END AS category\nFROM users;",
+      expectedOutput: "SELECT name, age,\n    CASE\n        WHEN age < 18 THEN '未成年'\n        WHEN age < 65 THEN '成人'\n        ELSE 'シニア'\n    END AS category\nFROM users;",
       hints: [
         'CASE WHEN 条件 THEN 値 ... END の構文です',
         'ELSE はどの条件にもマッチしない時のデフォルト値です',
@@ -293,14 +293,14 @@ const course: LangCourse = {
         '集約関数内でも使用可: SUM(CASE WHEN ... THEN 1 ELSE 0 END)',
       ],
       explanation:
-        'CASE は SELECT, WHERE, ORDER BY, GROUP BY, UPDATE SET のどこでも使えます。単純CASE: CASE column WHEN value1 THEN result1 WHEN value2 THEN result2 END。集約関数内: SUM(CASE WHEN status = "active" THEN 1 ELSE 0 END) でアクティブ数を集計。ORDER BY CASE WHEN priority = "high" THEN 1 WHEN priority = "medium" THEN 2 ELSE 3 END でカスタムソートも可能です。',
+        'CASE は SELECT, WHERE, ORDER BY, GROUP BY, UPDATE SET のどこでも使えます。単純CASE: CASE column WHEN value1 THEN result1 WHEN value2 THEN result2 END。集約関数内: SUM(CASE WHEN status = \'active\' THEN 1 ELSE 0 END) でアクティブ数を集計。ORDER BY CASE WHEN priority = \'high\' THEN 1 WHEN priority = \'medium\' THEN 2 ELSE 3 END でカスタムソートも可能です。',
     },
     {
       id: 16,
       title: 'UNION と集合演算',
       difficulty: 'intermediate',
       description:
-        'UNION で複数のSELECTクエリの結果を縦に結合します。UNION は重複行を排除し、UNION ALL は重複を含みます。UNION は内部的にソート+重複排除が行われるためコストが高く、重複が問題にならない場合は UNION ALL を使うのが高速です。INTERSECT（共通部分）と EXCEPT（差集合、Oracleでは MINUS）もあります。結合するクエリはカラム数と型を一致させる必要があります。',
+        'UNION で複数のSELECTクエリの結果を縦に結合します。UNION は重複行を排除し、UNION ALL は重複を含みます。UNION は内部的にソート+重複排除が行われるためコストが高く、重複が問題にならない場合は UNION ALL を使うのが高速です。INTERSECT（共通部分）と EXCEPT（差集合）もあります。結合するクエリはカラム数と型を一致させる必要があります。',
       task: 'employees テーブルと contractors テーブルを UNION ALL で結合し、種別を付けて名前順に表示してください。',
       initialCode: '-- 社員と契約社員を統合\n-- UNION ALL で重複を含めて結合\n-- 定数カラムで種別を区別\n-- ORDER BY で名前順\n',
       solutionCode: "SELECT name, email, 'employee' AS type FROM employees\nUNION ALL\nSELECT name, email, 'contractor' AS type FROM contractors\nORDER BY name;",
@@ -312,7 +312,7 @@ const course: LangCourse = {
         'INTERSECT（共通部分）、EXCEPT（差集合）もあります',
       ],
       explanation:
-        'UNION はソート + 重複排除でコストが高く、UNION ALL の方が高速です。重複排除が不要な場合は必ず UNION ALL を使いましょう。INTERSECT（共通部分）は2つのクエリ結果の両方に含まれる行を返し、EXCEPT/MINUS（差集合）は最初のクエリにあって2番目にない行を返します。ORDER BY は最終結果に対して1つだけ指定でき、個々のSELECT文には付けられません。',
+        'UNION はソート + 重複排除でコストが高く、UNION ALL の方が高速です。重複排除が不要な場合は必ず UNION ALL を使いましょう。INTERSECT（共通部分）は2つのクエリ結果の両方に含まれる行を返し、EXCEPT（差集合）は最初のクエリにあって2番目にない行を返します。Oracleは差集合を MINUS と書き、21c からは EXCEPT も使えます。ORDER BY は最終結果に対して1つだけ指定でき、個々のSELECT文には付けられません。',
     },
     {
       id: 17,
@@ -321,17 +321,17 @@ const course: LangCourse = {
       description:
         'CREATE TABLE でテーブルの構造（スキーマ）を定義します。制約(Constraint)によりデータの整合性を保証します: PRIMARY KEY（主キー、一意+NOT NULL）、FOREIGN KEY（外部キー、参照整合性）、NOT NULL（NULL禁止）、UNIQUE（重複禁止）、CHECK（値の範囲チェック）、DEFAULT（初期値）。適切な制約設計はアプリケーション層のバグからもデータを守る最後の砦です。',
       task: 'id(主キー/自動採番), name(NOT NULL), email(UNIQUE/NOT NULL), age(0以上), created_at(デフォルト現在時刻) を持つ users テーブルを作成してください。',
-      initialCode: '-- users テーブルを作成\n-- 主キー、NOT NULL、UNIQUE、CHECK、DEFAULT 制約を設定\n-- PostgreSQL: SERIAL で自動採番\n',
-      solutionCode: 'CREATE TABLE users (\n    id SERIAL PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    email VARCHAR(255) UNIQUE NOT NULL,\n    age INT CHECK (age >= 0),\n    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);',
-      expectedOutput: 'CREATE TABLE users (\n    id SERIAL PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    email VARCHAR(255) UNIQUE NOT NULL,\n    age INT CHECK (age >= 0),\n    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);',
+      initialCode: '-- users テーブルを作成\n-- 主キー、NOT NULL、UNIQUE、CHECK、DEFAULT 制約を設定\n-- PostgreSQL: GENERATED ALWAYS AS IDENTITY で自動採番\n',
+      solutionCode: 'CREATE TABLE users (\n    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    email VARCHAR(255) UNIQUE NOT NULL,\n    age INT CHECK (age >= 0),\n    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP\n);',
+      expectedOutput: 'CREATE TABLE users (\n    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    email VARCHAR(255) UNIQUE NOT NULL,\n    age INT CHECK (age >= 0),\n    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP\n);',
       hints: [
-        'SERIAL は PostgreSQL の自動採番型です（MySQL: AUTO_INCREMENT）',
+        'GENERATED ALWAYS AS IDENTITY は標準SQLの自動採番です（MySQL: AUTO_INCREMENT）',
         'PRIMARY KEY は一意 + NOT NULL の複合制約です',
         'CHECK (age >= 0) で値の範囲を制限します',
         'DEFAULT CURRENT_TIMESTAMP で作成日時を自動記録します',
       ],
       explanation:
-        'MySQL: AUTO_INCREMENT で自動採番、PostgreSQL: SERIAL/GENERATED ALWAYS AS IDENTITY。主要データ型: VARCHAR(n)(可変長文字列), TEXT(制限なし), INT(整数), BIGINT(大整数), DECIMAL(10,2)(精度付き小数), BOOLEAN, DATE, TIMESTAMP, JSON/JSONB。制約はデータ整合性の最後の砦であり、アプリケーション層のバグ時でも不正データの挿入を防ぎます。ALTER TABLE でテーブル定義の後からの変更も可能です。',
+        '自動採番は、MySQLが AUTO_INCREMENT、PostgreSQLが GENERATED ALWAYS AS IDENTITY です（SERIAL はバージョン10より前からの書き方）。主要データ型: VARCHAR(n)(可変長文字列), TEXT(制限なし), INT(整数), BIGINT(大整数), DECIMAL(10,2)(精度付き小数), BOOLEAN, DATE, TIMESTAMPTZ(タイムゾーン付き日時), JSON/JSONB。TIMESTAMP はタイムゾーンを持たないため、PostgreSQLで日時を記録するなら TIMESTAMPTZ を選びます。制約はデータ整合性の最後の砦であり、アプリケーション層のバグ時でも不正データの挿入を防ぎます。ALTER TABLE でテーブル定義の後からの変更も可能です。',
     },
     {
       id: 18,
@@ -341,8 +341,8 @@ const course: LangCourse = {
         'FOREIGN KEY制約で他テーブルへの参照整合性を保証します。存在しないユーザーIDで注文を作成しようとするとエラーになり、データの一貫性が守られます。1対多（ユーザー:注文）、多対多（ユーザー:タグ → 中間テーブル）のリレーションを設計します。ON DELETE / ON UPDATE で親レコード変更時の子レコードの振る舞いを制御します。',
       task: 'orders テーブルを作成し、users テーブルへの外部キー制約と CASCADE DELETE を設定してください。',
       initialCode: '-- orders テーブル（外部キー付き）\n-- FOREIGN KEY でusersテーブルを参照\n-- ON DELETE CASCADE で親削除時に子も削除\n',
-      solutionCode: 'CREATE TABLE orders (\n    id SERIAL PRIMARY KEY,\n    user_id INT NOT NULL,\n    product_name VARCHAR(200) NOT NULL,\n    total DECIMAL(10, 2) NOT NULL,\n    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE\n);',
-      expectedOutput: 'CREATE TABLE orders (\n    id SERIAL PRIMARY KEY,\n    user_id INT NOT NULL,\n    product_name VARCHAR(200) NOT NULL,\n    total DECIMAL(10, 2) NOT NULL,\n    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE\n);',
+      solutionCode: 'CREATE TABLE orders (\n    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    user_id INT NOT NULL,\n    product_name VARCHAR(200) NOT NULL,\n    total DECIMAL(10, 2) NOT NULL,\n    order_date TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,\n    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE\n);',
+      expectedOutput: 'CREATE TABLE orders (\n    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    user_id INT NOT NULL,\n    product_name VARCHAR(200) NOT NULL,\n    total DECIMAL(10, 2) NOT NULL,\n    order_date TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,\n    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE\n);',
       hints: [
         'FOREIGN KEY (col) REFERENCES table(col) で外部キーを設定します',
         'ON DELETE CASCADE で親レコード削除時に子も連鎖削除されます',
@@ -357,19 +357,19 @@ const course: LangCourse = {
       title: 'INDEX — インデックス',
       difficulty: 'intermediate',
       description:
-        'インデックスは検索を高速化するデータ構造です。多くのDBMSではB-Tree（バランス木）が使われ、O(log n) の検索性能を実現します。WHERE, JOIN, ORDER BY のカラムにインデックスを設定すると効果的です。ただし INSERT/UPDATE/DELETE 時にインデックスの更新コストが発生するため、読み取りが多いカラムに設定するのが基本戦略です。複合インデックスは左端のカラムから順に使われます。',
-      task: 'users テーブルの email カラムと、orders テーブルの (user_id, order_date) に複合インデックスを作成してください。',
+        'インデックスは検索を高速化するデータ構造です。多くのDBMSではB-Tree（バランス木）が使われ、O(log n) の検索性能を実現します。WHERE, JOIN, ORDER BY のカラムにインデックスを設定すると効果的です。ただし INSERT/UPDATE/DELETE 時にインデックスの更新コストが発生するため、読み取りが多いカラムに設定するのが基本戦略です。複合インデックスは、左端のカラムに条件がある検索で効率よく使われます。',
+      task: 'users テーブルの name カラムにインデックスを、orders テーブルの (user_id, order_date) に複合インデックスを作成してください。',
       initialCode: '-- インデックスの作成\n-- CREATE INDEX 名前 ON テーブル (カラム);\n-- 複合インデックスは複数カラムを指定\n',
-      solutionCode: 'CREATE INDEX idx_users_email ON users (email);\n\nCREATE INDEX idx_orders_user_date ON orders (user_id, order_date DESC);',
-      expectedOutput: 'CREATE INDEX idx_users_email ON users (email);\n\nCREATE INDEX idx_orders_user_date ON orders (user_id, order_date DESC);',
+      solutionCode: 'CREATE INDEX idx_users_name ON users (name);\n\nCREATE INDEX idx_orders_user_date ON orders (user_id, order_date DESC);',
+      expectedOutput: 'CREATE INDEX idx_users_name ON users (name);\n\nCREATE INDEX idx_orders_user_date ON orders (user_id, order_date DESC);',
       hints: [
         'CREATE INDEX 名前 ON テーブル (カラム) の構文です',
-        '複合インデックスは左端のカラムから順に使われます',
+        '複合インデックスは左端のカラムに条件があると効率よく使われます',
         'DESC を指定すると降順ソートに最適化されます',
         'WHERE句付きの部分インデックスも作成可能です（PostgreSQL）',
       ],
       explanation:
-        'B-Treeインデックスは O(log n) の検索を実現します。注意: INSERT/UPDATE/DELETE が遅くなるトレードオフがあります。複合インデックス (A, B, C) は A 単独、A+B、A+B+C の検索に効きますが、B単独やC単独では効きません（左端一致原則）。PostgreSQL: 部分インデックス(CREATE INDEX ... WHERE status = "active")やGINインデックス（JSONBや全文検索）も活用できます。EXPLAIN でクエリプランを確認する習慣がパフォーマンスチューニングの基本です。',
+        'B-Treeインデックスは O(log n) の検索を実現します。注意: INSERT/UPDATE/DELETE が遅くなるトレードオフがあります。複合インデックス (A, B, C) は A 単独、A+B、A+B+C の検索では効率よく使われますが、B単独やC単独ではほとんど使われません（左端一致原則）。例外として、PostgreSQL 18以降は、Aの値の種類が少なければB単独の検索でもスキップスキャンで使われることがあります。PRIMARY KEY や UNIQUE を付けたカラム（users の email など）には自動でインデックスが作られるため、重ねて作る必要はありません。PostgreSQL: 部分インデックス(CREATE INDEX ... WHERE status = \'active\')やGINインデックス（JSONBや全文検索）も活用できます。EXPLAIN でクエリプランを確認する習慣がパフォーマンスチューニングの基本です。',
     },
     {
       id: 20,
@@ -465,7 +465,7 @@ const course: LangCourse = {
         '|| で文字列連結してパスを構築します（PostgreSQL）',
       ],
       explanation:
-        '再帰CTEの構造: ベースケース(非再帰, 起点) UNION ALL 再帰ケース(自己参照, CTE自身をJOIN)。無限ループ防止: WHERE depth < 100 やPostgreSQL 14+の CYCLE句。活用例: 連番生成(1から100)、日付シーケンス(月初の一覧)、組織図、カテゴリツリー、最短経路探索。MySQL 8.0+, PostgreSQL, SQL Server, Oracle 全てで WITH RECURSIVE がサポートされています。',
+        '再帰CTEの構造: ベースケース(非再帰, 起点) UNION ALL 再帰ケース(自己参照, CTE自身をJOIN)。無限ループ防止: WHERE depth < 100 やPostgreSQL 14+の CYCLE句。活用例: 連番生成(1から100)、日付シーケンス(月初の一覧)、組織図、カテゴリツリー、最短経路探索。再帰CTEは MySQL 8.0+, PostgreSQL, SQL Server, Oracle の全てで使えますが、SQL Server と Oracle では RECURSIVE を付けず WITH だけで書きます。',
     },
     {
       id: 25,
@@ -494,7 +494,7 @@ const course: LangCourse = {
         '正規化はデータの冗長性を排除し、更新時異常（挿入異常、更新異常、削除異常）を防ぐためのテーブル設計手法です。第一正規形(1NF): 各セルに1値（繰り返しグループなし）。第二正規形(2NF): 非キー属性は主キー全体に完全関数従属。第三正規形(3NF): 非キー属性間の推移的関数従属なし。ただし過度な正規化はJOIN増加による性能低下を招くため、適度な非正規化とのバランスが重要です。',
       task: '非正規化されたordersテーブル(id, customer_name, customer_email, product_name, product_price, quantity)を第三正規形(3NF)に分解してください。',
       initialCode: '-- 非正規形:\n-- orders(id, customer_name, customer_email, product_name, product_price, quantity)\n-- これを 3NF に分解する\n-- 各テーブルに適切な制約を設定\n',
-      solutionCode: '-- 顧客テーブル (3NF)\nCREATE TABLE customers (\n    id SERIAL PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    email VARCHAR(255) UNIQUE NOT NULL\n);\n\n-- 商品テーブル (3NF)\nCREATE TABLE products (\n    id SERIAL PRIMARY KEY,\n    name VARCHAR(200) NOT NULL,\n    price DECIMAL(10, 2) NOT NULL\n);\n\n-- 注文テーブル (3NF)\nCREATE TABLE orders (\n    id SERIAL PRIMARY KEY,\n    customer_id INT REFERENCES customers(id),\n    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\n-- 注文明細テーブル (3NF)\nCREATE TABLE order_items (\n    id SERIAL PRIMARY KEY,\n    order_id INT REFERENCES orders(id),\n    product_id INT REFERENCES products(id),\n    quantity INT NOT NULL CHECK (quantity > 0)\n);',
+      solutionCode: '-- 顧客テーブル (3NF)\nCREATE TABLE customers (\n    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    email VARCHAR(255) UNIQUE NOT NULL\n);\n\n-- 商品テーブル (3NF)\nCREATE TABLE products (\n    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    name VARCHAR(200) NOT NULL,\n    price DECIMAL(10, 2) NOT NULL\n);\n\n-- 注文テーブル (3NF)\nCREATE TABLE orders (\n    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    customer_id INT REFERENCES customers(id),\n    order_date TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP\n);\n\n-- 注文明細テーブル (3NF)\nCREATE TABLE order_items (\n    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    order_id INT REFERENCES orders(id),\n    product_id INT REFERENCES products(id),\n    quantity INT NOT NULL CHECK (quantity > 0)\n);',
       expectedOutput: 'CREATE TABLE customers (...);\nCREATE TABLE products (...);\nCREATE TABLE orders (...);\nCREATE TABLE order_items (...);',
       hints: [
         '1NF: 各セルに1値（繰り返しグループを別テーブルに分離）',
@@ -522,7 +522,7 @@ const course: LangCourse = {
         'DROP VIEW 名前; でビューを削除できます',
       ],
       explanation:
-        'ビューの利点: 複雑なクエリの簡潔化、セキュリティ（特定カラムのみ公開）、論理的データ独立性。マテリアライズドビュー(PostgreSQL): CREATE MATERIALIZED VIEW ... でデータを物理保存し高速にアクセス。REFRESH MATERIALIZED VIEW で更新が必要です。CONCURRENTLY オプションでロックなしの更新も可能。MySQL にはマテリアライズドビューがないため、定期更新テーブルで代用します。',
+        'ビューの利点: 複雑なクエリの簡潔化、セキュリティ（特定カラムのみ公開）、論理的データ独立性。マテリアライズドビュー(PostgreSQL): CREATE MATERIALIZED VIEW ... でデータを物理保存し高速にアクセス。REFRESH MATERIALIZED VIEW で更新が必要です。CONCURRENTLY オプションを付けると、更新中も SELECT を待たせません（ビューに一意インデックスが必要）。MySQL にはマテリアライズドビューがないため、定期更新テーブルで代用します（クラウド版の MySQL HeatWave は9.5.0から対応）。',
     },
     {
       id: 28,
@@ -551,7 +551,7 @@ const course: LangCourse = {
         'トリガーはINSERT/UPDATE/DELETEの前後に自動実行される処理です。監査ログの自動記録、計算フィールドの自動更新、データの整合性チェックに使われます。BEFORE トリガーは操作前に値の検証・変更を行い、AFTER トリガーは操作後の記録・通知に使います。トリガーの内部でさらにDMLが実行されるとカスケード的に他のトリガーが発火する場合があり、設計には注意が必要です。',
       task: 'users テーブルへの全変更操作(INSERT/UPDATE/DELETE)を audit_log テーブルに自動記録するトリガーを作成してください。JSONBで変更前後のデータを保存します。',
       initialCode: '-- 監査ログトリガー\n-- audit_log テーブルを作成\n-- トリガー関数を定義\n-- トリガーを users テーブルに設定\n',
-      solutionCode: "CREATE TABLE audit_log (\n    id SERIAL PRIMARY KEY,\n    table_name VARCHAR(50),\n    operation VARCHAR(10),\n    old_data JSONB,\n    new_data JSONB,\n    changed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE OR REPLACE FUNCTION audit_trigger_func()\nRETURNS TRIGGER AS $$\nBEGIN\n    INSERT INTO audit_log (table_name, operation, old_data, new_data)\n    VALUES (\n        TG_TABLE_NAME,\n        TG_OP,\n        CASE WHEN TG_OP = 'DELETE' THEN row_to_json(OLD)::jsonb ELSE NULL END,\n        CASE WHEN TG_OP != 'DELETE' THEN row_to_json(NEW)::jsonb ELSE NULL END\n    );\n    RETURN COALESCE(NEW, OLD);\nEND;\n$$ LANGUAGE plpgsql;\n\nCREATE TRIGGER users_audit\nAFTER INSERT OR UPDATE OR DELETE ON users\nFOR EACH ROW EXECUTE FUNCTION audit_trigger_func();",
+      solutionCode: "CREATE TABLE audit_log (\n    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    table_name VARCHAR(50),\n    operation VARCHAR(10),\n    old_data JSONB,\n    new_data JSONB,\n    changed_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE OR REPLACE FUNCTION audit_trigger_func()\nRETURNS TRIGGER AS $$\nBEGIN\n    INSERT INTO audit_log (table_name, operation, old_data, new_data)\n    VALUES (\n        TG_TABLE_NAME,\n        TG_OP,\n        CASE WHEN TG_OP IN ('UPDATE', 'DELETE') THEN row_to_json(OLD)::jsonb ELSE NULL END,\n        CASE WHEN TG_OP != 'DELETE' THEN row_to_json(NEW)::jsonb ELSE NULL END\n    );\n    RETURN COALESCE(NEW, OLD);\nEND;\n$$ LANGUAGE plpgsql;\n\nCREATE TRIGGER users_audit\nAFTER INSERT OR UPDATE OR DELETE ON users\nFOR EACH ROW EXECUTE FUNCTION audit_trigger_func();",
       expectedOutput: "CREATE TABLE audit_log (...);\nCREATE FUNCTION audit_trigger_func() ...\nCREATE TRIGGER users_audit AFTER ... ON users ...;",
       hints: [
         'BEFORE（操作前の検証/変更）と AFTER（操作後の記録）があります',
@@ -567,14 +567,14 @@ const course: LangCourse = {
       title: 'パフォーマンスチューニング総合',
       difficulty: 'advanced',
       description:
-        'SQLパフォーマンスチューニングの総合的な改善手法: EXPLAIN で実行計画を分析、適切なインデックス戦略（複合・部分・カバリングインデックス）、クエリの書き換え（IN→JOIN, SELECT *→必要カラム）、N+1問題の解決、パーティション分割、接続プーリング、Read レプリカでの読み書き分離。これらを組み合わせてクエリ応答時間を数千倍改善できる場合もあります。',
+        'SQLパフォーマンスチューニングの総合的な改善手法: EXPLAIN で実行計画を分析、適切なインデックス戦略（複合・部分・カバリングインデックス）、クエリの書き換え（SELECT *→必要カラム、INとJOINの比較）、N+1問題の解決、パーティション分割、接続プーリング、Read レプリカでの読み書き分離。これらを組み合わせてクエリ応答時間を数千倍改善できる場合もあります。',
       task: '遅いクエリ（IN サブクエリ + SELECT * + ORDER BY + LIMIT なし）を分析し、インデックス作成とクエリ書き換えで最適化してください。',
       initialCode: "-- 遅いクエリ（改善前）:\nSELECT * FROM orders o\nWHERE o.user_id IN (\n    SELECT id FROM users WHERE created_at > '2024-01-01'\n)\nAND o.status = 'completed'\nORDER BY o.created_at DESC;\n\n-- 問題点を特定して最適化してください\n",
-      solutionCode: "-- 最適化後:\n-- 1. 必要なカラムだけ SELECT\n-- 2. IN サブクエリを JOIN に書き換え\n-- 3. 部分インデックス + 複合インデックスを作成\n-- 4. LIMIT で取得件数を制限\n\nCREATE INDEX idx_orders_status_created \n    ON orders (status, created_at DESC)\n    WHERE status = 'completed';\n\nCREATE INDEX idx_users_created \n    ON users (created_at);\n\nSELECT o.id, o.total, o.created_at\nFROM orders o\nJOIN users u ON o.user_id = u.id\nWHERE u.created_at > '2024-01-01'\n  AND o.status = 'completed'\nORDER BY o.created_at DESC\nLIMIT 100;",
+      solutionCode: "-- 最適化後:\n-- 1. 必要なカラムだけ SELECT\n-- 2. IN サブクエリを JOIN に書き換え（EXPLAIN で前後を比較）\n-- 3. 部分インデックス + 複合インデックスを作成\n-- 4. LIMIT で取得件数を制限\n\nCREATE INDEX idx_orders_status_created \n    ON orders (status, created_at DESC)\n    WHERE status = 'completed';\n\nCREATE INDEX idx_users_created \n    ON users (created_at);\n\nSELECT o.id, o.total, o.created_at\nFROM orders o\nJOIN users u ON o.user_id = u.id\nWHERE u.created_at > '2024-01-01'\n  AND o.status = 'completed'\nORDER BY o.created_at DESC\nLIMIT 100;",
       expectedOutput: "CREATE INDEX ...;\nSELECT o.id, o.total, o.created_at\nFROM orders o JOIN users u ON ...\nWHERE ... ORDER BY ... LIMIT 100;",
       hints: [
         'SELECT * を避け必要なカラムだけ取得します',
-        'IN サブクエリより JOIN が効率的な場合が多いです',
+        'IN サブクエリと JOIN のどちらが速いかは EXPLAIN で確認します',
         '部分インデックス(WHERE条件付き)で不要な行を除外します',
         'LIMIT で取得件数を制限しソートコストを削減します',
       ],

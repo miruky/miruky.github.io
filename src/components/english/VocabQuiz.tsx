@@ -4,6 +4,7 @@ import { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { allVocabQuestions } from '@/data/english/vocab-index';
 import { useEnglishProgress } from '@/hooks/useEnglishProgress';
+import { shuffleChoices } from '@/lib/shuffle-choices';
 import type { VocabQuestion, ToeicLevel } from '@/data/english/types';
 
 type QuizMode = 'menu' | 'quiz' | 'result';
@@ -27,7 +28,7 @@ export default function VocabQuiz({ onBack }: { onBack: () => void }) {
 
   const startQuiz = useCallback(() => {
     const shuffled = [...filteredQuestions].sort(() => Math.random() - 0.5);
-    setQuestions(shuffled.slice(0, batchSize));
+    setQuestions(shuffled.slice(0, batchSize).map(q => shuffleChoices(q)));
     setCurrent(0);
     setSelected(null);
     setShowAnswer(false);
@@ -86,7 +87,7 @@ export default function VocabQuiz({ onBack }: { onBack: () => void }) {
               </span>
               単語マスター
             </h1>
-            <p className="text-slate-400 mb-8">TOEIC頻出1000単語から出題</p>
+            <p className="text-slate-400 mb-8">TOEIC頻出609語・1000問から出題</p>
 
             <div className="glass-card p-6 mb-6">
               <h3 className="text-white font-bold mb-4">レベル選択</h3>

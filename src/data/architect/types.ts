@@ -28,11 +28,11 @@ export type AwsServiceId =
   // Networking
   | 'vpc' | 'cloudfront' | 'route53' | 'api-gateway' | 'alb' | 'nlb' | 'direct-connect' | 'transit-gateway' | 'nat-gateway' | 'igw'
   // Security
-  | 'iam' | 'cognito' | 'waf' | 'shield' | 'kms' | 'secrets-manager' | 'acm' | 'guardduty'
+  | 'iam' | 'cognito' | 'waf' | 'shield' | 'kms' | 'secrets-manager' | 'acm' | 'guardduty' | 'security-hub'
   // Integration
-  | 'sqs' | 'sns' | 'eventbridge' | 'step-functions' | 'appsync'
+  | 'sqs' | 'sns' | 'eventbridge' | 'step-functions' | 'appsync' | 'ses' | 'iot-core'
   // Management
-  | 'cloudwatch' | 'cloudformation' | 'cloudtrail' | 'systems-manager' | 'config'
+  | 'cloudwatch' | 'cloudformation' | 'cloudtrail' | 'systems-manager' | 'config' | 'xray' | 'budgets' | 'control-tower'
   // Analytics
   | 'athena' | 'kinesis' | 'glue' | 'quicksight' | 'emr' | 'opensearch'
   // AI/ML

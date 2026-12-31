@@ -16,8 +16,8 @@ interface Answer {
 
 const DIFFICULTY_INFO = [
   { diff: 'normal' as QuizDifficulty, label: 'Normal', sub: '基本情報レベル', desc: '基本情報技術者試験相当の問題', color: 'from-green-400 to-emerald-500', emoji: '📗' },
-  { diff: 'hard' as QuizDifficulty, label: 'Hard', sub: '応用情報レベル', desc: '応用情報技術者試験相当の問題', color: 'from-orange-400 to-amber-500', emoji: '📙' },
-  { diff: 'nightmare' as QuizDifficulty, label: 'Nightmare', sub: 'スペシャリストレベル', desc: '高度試験・スペシャリスト相当', color: 'from-red-500 to-rose-600', emoji: '💀' },
+  { diff: 'hard' as QuizDifficulty, label: 'Hard', sub: '応用レベル', desc: '応用情報技術者試験（2026年度まで）相当の問題', color: 'from-orange-400 to-amber-500', emoji: '📙' },
+  { diff: 'nightmare' as QuizDifficulty, label: 'Nightmare', sub: 'スペシャリストレベル', desc: '高度試験（2026年度まで）相当の問題', color: 'from-red-500 to-rose-600', emoji: '💀' },
 ];
 
 function getGrade(accuracy: number): string {

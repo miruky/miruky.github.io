@@ -53,15 +53,15 @@ const course: LangCourse = {
       difficulty: 'beginner',
       description:
         '文字列（str型）は文字の並びで、多くの便利なメソッドを持っています。f-string（f"..."）は Python 3.6 で導入された最も読みやすい文字列フォーマット方式です。文字列の連結は + 演算子、繰り返しは * 演算子で行います。スライス [start:end] で部分文字列を取得でき、upper(), lower(), strip(), split(), replace() などの文字列メソッドも日常的に使います。文字列はイミュータブル（変更不可）であることに注意が必要です。',
-      task: '変数 first_name に "Taro"、last_name に "Yamada" を代入し、f-string を使って「Hello, Taro Yamada! Your name has 12 characters.」と出力してください。文字数は len() で計算します。',
+      task: '変数 first_name に "Taro"、last_name に "Yamada" を代入し、f-string を使って「Hello, Taro Yamada! Your name has 11 characters.」と出力してください。文字数は len() で計算します。',
       initialCode: '# --- Lesson 3: 文字列操作 ---\n# f-string でフォーマット済み文字列を作成します\n\nfirst_name = "Taro"\nlast_name = "Yamada"\n\n# フルネームを結合\nfull_name = first_name + " " + last_name\n\n# f-string を使って文字数を含めた挨拶を出力\n# len() で文字数を取得できます\nprint()',
       solutionCode: '# --- Lesson 3: 文字列操作 ---\n# f-string でフォーマット済み文字列を作成します\n\nfirst_name = "Taro"\nlast_name = "Yamada"\n\n# フルネームを結合\nfull_name = first_name + " " + last_name\n\n# f-string を使って文字数を含めた挨拶を出力\n# len() で文字数を取得できます\nprint(f"Hello, {full_name}! Your name has {len(full_name)} characters.")',
-      expectedOutput: 'Hello, Taro Yamada! Your name has 12 characters.',
+      expectedOutput: 'Hello, Taro Yamada! Your name has 11 characters.',
       hints: [
         'f-string は f"..." の形式で書きます',
         '変数は {} の中に入れます: f"Hello, {full_name}!"',
         '{} の中では式も使えます: {len(full_name)}',
-        'full_name は "Taro Yamada" (スペース含め12文字) です',
+        'full_name は "Taro Yamada" (スペース含め11文字) です',
       ],
       explanation:
         'f-string（フォーマット済み文字列リテラル）は Python 3.6 で導入された強力な機能で、f"..." の中に {変数名} や {式} を書くと、値に置き換わります。f"{2 + 3}" → "5" のように計算式も埋め込めます。f"{value:.2f}" で小数点以下2桁、f"{value:>10}" で右寄せ10桁なども指定可能です。従来の .format() や % 演算子よりも読みやすく高速なため、f-string が推奨されています。len() は文字列の長さ（文字数）を返す組み込み関数で、スペースも1文字としてカウントされます。',
@@ -247,7 +247,7 @@ const course: LangCourse = {
       task: '1から20までの整数のうち、3の倍数を除外し、残りを2乗したリストを作成して出力してください。リスト内包表記の1行で書いてください。',
       initialCode: '# --- Lesson 13: リスト内包表記 ---\n# [式 for 変数 in イテラブル if 条件] の構文\n\n# 1から20のうち3の倍数を除外し、残りを2乗\nresult = []\n\nprint(result)\nprint(f"要素数: {len(result)}")',
       solutionCode: '# --- Lesson 13: リスト内包表記 ---\n# [式 for 変数 in イテラブル if 条件] の構文\n\n# 1から20のうち3の倍数を除外し、残りを2乗\nresult = [x ** 2 for x in range(1, 21) if x % 3 != 0]\n\nprint(result)\nprint(f"要素数: {len(result)}")',
-      expectedOutput: '[1, 4, 16, 25, 49, 64, 100, 121, 169, 196, 256, 289, 361]\n要素数: 13',
+      expectedOutput: '[1, 4, 16, 25, 49, 64, 100, 121, 169, 196, 256, 289, 361, 400]\n要素数: 14',
       hints: [
         '[式 for x in range(1, 21) if 条件] の形です',
         '3の倍数を除外: if x % 3 != 0',
@@ -255,7 +255,7 @@ const course: LangCourse = {
         'range(1, 21) は 1 から 20 を生成します',
       ],
       explanation:
-        'リスト内包表記は for ループ + append を1行に凝縮した構文です。3の倍数を除外するため if x % 3 != 0 というフィルタを付けます。1〜20のうち3の倍数は 3,6,9,12,15,18 の6個なので、残り14個...ではなく20-6=14個ですが、x**2した結果のリストの要素数は13個です（20個 - 3の倍数7個 = 13個。3,6,9,12,15,18を除く）。辞書内包表記は {x: x**2 for x in range(5)} → {0:0, 1:1, 2:4, 3:9, 4:16}。ジェネレータ式 (x**2 for x in ...) はメモリ効率が良く大量データ向きです。',
+        'リスト内包表記は for ループ + append を1行に凝縮した構文です。3の倍数を除外するため if x % 3 != 0 というフィルタを付けます。1〜20のうち3の倍数は 3,6,9,12,15,18 の6個なので、リストの要素数は 20 - 6 = 14 個です。辞書内包表記は {x: x**2 for x in range(5)} → {0:0, 1:1, 2:4, 3:9, 4:16}。ジェネレータ式 (x**2 for x in ...) はメモリ効率が良く大量データ向きです。',
     },
     {
       id: 14,
@@ -359,7 +359,20 @@ const course: LangCourse = {
       description:
         'モジュールは .py ファイルのことで、import 文で他のモジュールの機能を使えます。標準ライブラリには math, os, json, datetime, collections, itertools など便利なモジュールが多数あります。インポート方式は import math（全体）、from math import sqrt（特定）、import math as m（別名）があり、名前空間の管理が重要です。パッケージはモジュールをディレクトリで階層化したもので、__init__.py で定義されます。',
       task: 'math モジュールから ceil と floor を使って 7.3 の切り上げ・切り捨てを出力し、datetime モジュールで今日の曜日名を出力してください（曜日は "Monday" 形式の文字列にする）。',
-      initialCode: '# --- Lesson 19: モジュールとインポート ---\n# 標準ライブラリの活用\n\nimport math\nfrom datetime import datetime\n\n# 7.3 の切り上げ（ceil）\nprint(math.ceil(7.3))\n\n# 7.3 の切り捨て（floor）\nprint(math.floor(7.3))\n\n# 今日の曜日名を出力（strftime で文字列化）\ntoday = datetime.now()\nprint(today.strftime("%A"))',
+      initialCode: `# --- Lesson 19: モジュールとインポート ---
+# 標準ライブラリの活用
+
+# ここで math と datetime を読み込む
+
+
+# 7.3 の切り上げ（ceil）
+
+
+# 7.3 の切り捨て（floor）
+
+
+# 今日の曜日名を出力（strftime で文字列化）
+`,
       solutionCode: '# --- Lesson 19: モジュールとインポート ---\n# 標準ライブラリの活用\n\nimport math\nfrom datetime import datetime\n\n# 7.3 の切り上げ（ceil）\nprint(math.ceil(7.3))\n\n# 7.3 の切り捨て（floor）\nprint(math.floor(7.3))\n\n# 今日の曜日名を出力（strftime で文字列化）\ntoday = datetime.now()\nprint(today.strftime("%A"))',
       expectedOutput: '8\n7\n...(曜日名)',
       hints: [
@@ -378,7 +391,19 @@ const course: LangCourse = {
       description:
         'lambda は無名関数を作る構文で、簡単な処理を1行で定義できます。高階関数とは「関数を引数に取る関数」のことで、map()（各要素に関数適用）、filter()（条件に合う要素を抽出）、sorted()（ソート基準の指定）が代表例です。functools.reduce() は畳み込み処理を行います。Pythonでは関数がファーストクラスオブジェクトなので、変数に代入したり引数に渡したりできます。',
       task: '名前と年齢のタプルのリスト people を年齢でソート（昇順）し、さらに20歳以上の人だけをフィルタリングして名前のリストを出力してください。',
-      initialCode: '# --- Lesson 20: ラムダ式と高階関数 ---\n# lambda, sorted, filter, map の組み合わせ\n\npeople = [("Alice", 25), ("Bob", 17), ("Charlie", 30), ("Diana", 19), ("Eve", 22)]\n\n# 年齢でソート（昇順）\nsorted_people = sorted(people, key=lambda p: p[1])\nprint(sorted_people)\n\n# 20歳以上をフィルタリング\nadults = list(filter(lambda p: p[1] >= 20, people))\n\n# 名前だけを抽出\nadult_names = list(map(lambda p: p[0], adults))\nprint(adult_names)',
+      initialCode: `# --- Lesson 20: ラムダ式と高階関数 ---
+# lambda, sorted, filter, map の組み合わせ
+
+people = [("Alice", 25), ("Bob", 17), ("Charlie", 30), ("Diana", 19), ("Eve", 22)]
+
+# 年齢でソート（昇順）
+
+
+# 20歳以上をフィルタリング
+
+
+# 名前だけを抽出
+`,
       solutionCode: '# --- Lesson 20: ラムダ式と高階関数 ---\n# lambda, sorted, filter, map の組み合わせ\n\npeople = [("Alice", 25), ("Bob", 17), ("Charlie", 30), ("Diana", 19), ("Eve", 22)]\n\n# 年齢でソート（昇順）\nsorted_people = sorted(people, key=lambda p: p[1])\nprint(sorted_people)\n\n# 20歳以上をフィルタリング\nadults = list(filter(lambda p: p[1] >= 20, people))\n\n# 名前だけを抽出\nadult_names = list(map(lambda p: p[0], adults))\nprint(adult_names)',
       expectedOutput: "[('Bob', 17), ('Diana', 19), ('Eve', 22), ('Alice', 25), ('Charlie', 30)]\n['Alice', 'Charlie', 'Eve']",
       hints: [
@@ -427,26 +452,26 @@ const course: LangCourse = {
         'ジェネレータは無限に値を生成でき、必要な分だけ取得可能',
       ],
       explanation:
-        'ジェネレータは「遅延評価」(lazy evaluation) の典型例です。prime_generator() は無限列を表現しますが、next() で1つずつ値を要求するまで計算しないためメモリを消費しません。ジェネレータ式 (x**2 for x in range(10)) はjeneレータリスト内包表記のメモリ効率版です。itertools と組み合わせ: itertools.islice(gen, 10) で最初の10個を取得、itertools.takewhile(条件, gen) で条件を満たす間だけ取得。yield from は他のイテラブルに処理を委譲: yield from range(5) は for i in range(5): yield i と同じです。パイプライン処理: gen1 | gen2 的にジェネレータを繋げると、大規模データの変換処理が効率化されます。',
+        'ジェネレータは「遅延評価」(lazy evaluation) の典型例です。prime_generator() は無限列を表現しますが、next() で1つずつ値を要求するまで計算しないためメモリを消費しません。ジェネレータ式 (x**2 for x in range(10)) はリスト内包表記のメモリ効率版です。itertools と組み合わせ: itertools.islice(gen, 10) で最初の10個を取得、itertools.takewhile(条件, gen) で条件を満たす間だけ取得。yield from は他のイテラブルに処理を委譲: yield from range(5) は for i in range(5): yield i と同じです。パイプライン処理: gen1 | gen2 的にジェネレータを繋げると、大規模データの変換処理が効率化されます。',
     },
     {
       id: 23,
       title: 'コンテキストマネージャ',
       difficulty: 'advanced',
       description:
-        'with文で使えるオブジェクトをコンテキストマネージャと呼びます。__enter__ と __exit__ メソッドで定義するか、contextlib.contextmanager デコレータで簡単に作れます。リソース管理（ファイル、DB接続、ロック、一時ディレクトリ）のベストプラクティスです。例外が発生しても __exit__（yield以降）は必ず実行されるため、リソースリークを確実に防げます。contextlib にはsuppress()やredirect_stdout()など便利なユーティリティもあります。',
+        'with文で使えるオブジェクトをコンテキストマネージャと呼びます。__enter__ と __exit__ メソッドで定義するか、contextlib.contextmanager デコレータで簡単に作れます。リソース管理（ファイル、DB接続、ロック、一時ディレクトリ）のベストプラクティスです。例外が発生しても __exit__ は必ず呼ばれるため、リソースリークを防げます。contextmanager で作る場合は、yield を try / finally で囲んでおくと例外時も後処理が実行されます。contextlib にはsuppress()やredirect_stdout()など便利なユーティリティもあります。',
       task: '処理時間を計測する timer コンテキストマネージャを contextlib.contextmanager で作り、with timer("Loop") として100万回のループの実行時間を出力してください。',
-      initialCode: '# --- Lesson 23: コンテキストマネージャ ---\n# with 文で安全にリソースを管理する\n\nfrom contextlib import contextmanager\nimport time\n\n@contextmanager\ndef timer(label):\n    """処理時間を計測するコンテキストマネージャ"""\n    # yield の前: __enter__ (開始処理)\n    # yield: with ブロックに制御を渡す\n    # yield の後: __exit__ (終了処理)\n    pass\n\n# テスト: 100万回のループの実行時間を計測\nwith timer("Loop"):\n    total = sum(range(1_000_000))\n    print(f"合計: {total}")',
-      solutionCode: '# --- Lesson 23: コンテキストマネージャ ---\n# with 文で安全にリソースを管理する\n\nfrom contextlib import contextmanager\nimport time\n\n@contextmanager\ndef timer(label):\n    """処理時間を計測するコンテキストマネージャ"""\n    start = time.time()\n    print(f"[{label}] Start")\n    yield\n    elapsed = time.time() - start\n    print(f"[{label}] End ({elapsed:.4f}s)")\n\n# テスト: 100万回のループの実行時間を計測\nwith timer("Loop"):\n    total = sum(range(1_000_000))\n    print(f"合計: {total}")',
+      initialCode: '# --- Lesson 23: コンテキストマネージャ ---\n# with 文で安全にリソースを管理する\n\nfrom contextlib import contextmanager\nimport time\n\n@contextmanager\ndef timer(label):\n    """処理時間を計測するコンテキストマネージャ"""\n    # yield の前: __enter__ (開始処理)\n    # try の中の yield: with ブロックに制御を渡す\n    # finally の中: __exit__ (終了処理)\n    pass\n\n# テスト: 100万回のループの実行時間を計測\nwith timer("Loop"):\n    total = sum(range(1_000_000))\n    print(f"合計: {total}")',
+      solutionCode: '# --- Lesson 23: コンテキストマネージャ ---\n# with 文で安全にリソースを管理する\n\nfrom contextlib import contextmanager\nimport time\n\n@contextmanager\ndef timer(label):\n    """処理時間を計測するコンテキストマネージャ"""\n    start = time.time()\n    print(f"[{label}] Start")\n    try:\n        yield\n    finally:\n        elapsed = time.time() - start\n        print(f"[{label}] End ({elapsed:.4f}s)")\n\n# テスト: 100万回のループの実行時間を計測\nwith timer("Loop"):\n    total = sum(range(1_000_000))\n    print(f"合計: {total}")',
       expectedOutput: '[Loop] Start\n合計: 499999500000\n[Loop] End (...s)',
       hints: [
         'yield の前が開始処理（__enter__相当）',
-        'yield の後が終了処理（__exit__相当）',
+        'try の中で yield し、終了処理（__exit__相当）は finally に書く',
         'time.time() で現在のUNIXタイムスタンプを取得',
         'f"{elapsed:.4f}s" で小数点以下4桁のフォーマット',
       ],
       explanation:
-        'コンテキストマネージャはリソース管理のパターンです。@contextmanager で yield の前が __enter__、後が __exit__ に相当します。try-yield-finally パターンを使うと例外時も確実に後処理が実行されます。クラスベースの実装: __enter__(self) で値を返し、__exit__(self, exc_type, exc_val, exc_tb) でクリーンアップ。contextlib の便利ツール: suppress(ValueError) で特定例外を無視、redirect_stdout(f) で標準出力をファイルに、ExitStack() で動的に複数のコンテキストマネージャを管理。async with で非同期コンテキストマネージャも使えます。',
+        'コンテキストマネージャはリソース管理のパターンです。@contextmanager で yield の前が __enter__、後が __exit__ に相当します。with ブロックで起きた例外は yield の位置で送出されるため、try / finally で囲まないと yield より後の処理は実行されません。クラスベースの実装: __enter__(self) で値を返し、__exit__(self, exc_type, exc_val, exc_tb) でクリーンアップ。contextlib の便利ツール: suppress(ValueError) で特定例外を無視、redirect_stdout(f) で標準出力をファイルに、ExitStack() で動的に複数のコンテキストマネージャを管理。async with で非同期コンテキストマネージャも使えます。',
     },
     {
       id: 24,
@@ -484,7 +509,7 @@ const course: LangCourse = {
         'key in record でキーの存在チェックすると安全',
       ],
       explanation:
-        '型ヒントは mypy, pyright, pytype 等の静的型チェッカーで検証されます。Python 3.10 以降は int | None が使え、3.9以降は list[str] が直接使えます。typing モジュールの主要な型: Optional[T] = T | None, Union[A, B], Literal["a", "b"], TypeVar, Generic。Protocol はダックタイピングを型安全にします: Protocol で必要なメソッドを定義し、明示的な継承なしで構造的にマッチすればOK。TypedDict は辞書の構造を定義: class User(TypedDict): name: str; age: int。型ヒントはチーム開発でのコミュニケーションコストを大幅に削減します。',
+        '型ヒントは mypy, pyright 等の静的型チェッカーで検証されます。Python 3.10 以降は int | None が使え、3.9以降は list[str] が直接使えます。typing モジュールの主要な型: Optional[T] = T | None, Union[A, B], Literal["a", "b"], TypeVar, Generic。Protocol はダックタイピングを型安全にします: Protocol で必要なメソッドを定義し、明示的な継承なしで構造的にマッチすればOK。TypedDict は辞書の構造を定義: class User(TypedDict): name: str; age: int。型ヒントはチーム開発でのコミュニケーションコストを大幅に削減します。',
     },
     {
       id: 26,
@@ -529,7 +554,7 @@ const course: LangCourse = {
       title: 'マルチスレッドと並行処理',
       difficulty: 'advanced',
       description:
-        'concurrent.futures はPythonの高レベルな並行処理APIです。ThreadPoolExecutor は I/Oバウンドな処理（ネットワーク通信、ファイルI/O）に適しています。GIL（Global Interpreter Lock）により、CPUバウンドな処理では真の並列性は得られないため、ProcessPoolExecutor を使うか、asyncio で非同期I/Oを利用します。Python 3.4以降の asyncio / await は非同期プログラミングのための標準ライブラリです。',
+        'concurrent.futures はPythonの高レベルな並行処理APIです。ThreadPoolExecutor は I/Oバウンドな処理（ネットワーク通信、ファイルI/O）に適しています。標準のビルドでは GIL（Global Interpreter Lock）により、CPUバウンドな処理をスレッドで並列に実行できないため、ProcessPoolExecutor を使います。Python 3.14 からは GIL のないビルド（フリースレッド版）が正式にサポートされ、InterpreterPoolExecutor も追加されました。大量のI/Oを扱う場合は、Python 3.4 で標準ライブラリに入った asyncio と、3.5 で加わった async / await 構文も使えます。',
       task: 'ThreadPoolExecutor を使って、5つの「処理」を並行実行してください。各処理は worker(id) 関数で、処理IDと結果を返します。すべての結果を出力してください。',
       initialCode: '# --- Lesson 28: 並行処理 ---\n# ThreadPoolExecutor で並行実行\n\nfrom concurrent.futures import ThreadPoolExecutor, as_completed\n\ndef worker(task_id):\n    """模擬的な処理を行うワーカー関数"""\n    # 処理をシミュレーション\n    result = task_id * task_id\n    return f"Task {task_id}: result={result}"\n\n# ThreadPoolExecutor で5つのタスクを並行実行\nwith ThreadPoolExecutor(max_workers=3) as executor:\n    # submit でタスクを投入し、結果を収集\n    futures = []\n    for i in range(1, 6):\n        pass  # ここに submit を書く\n\n    # 完了した順に結果を取得して出力\n    for future in as_completed(futures):\n        print(future.result())',
       solutionCode: '# --- Lesson 28: 並行処理 ---\n# ThreadPoolExecutor で並行実行\n\nfrom concurrent.futures import ThreadPoolExecutor, as_completed\n\ndef worker(task_id):\n    """模擬的な処理を行うワーカー関数"""\n    # 処理をシミュレーション\n    result = task_id * task_id\n    return f"Task {task_id}: result={result}"\n\n# ThreadPoolExecutor で5つのタスクを並行実行\nwith ThreadPoolExecutor(max_workers=3) as executor:\n    # submit でタスクを投入し、結果を収集\n    futures = []\n    for i in range(1, 6):\n        futures.append(executor.submit(worker, i))\n\n    # 完了した順に結果を取得して出力\n    for future in as_completed(futures):\n        print(future.result())',
@@ -541,7 +566,7 @@ const course: LangCourse = {
         'future.result() で実行結果を取得',
       ],
       explanation:
-        'concurrent.futures は高レベルな並行処理APIです。submit() はFutureオブジェクトを返し、result() で結果を取得します。as_completed() は完了した順にFutureを返すため、先に終わったタスクから処理できます。executor.map(func, iterable) は submit + result のショートカットで、入力順に結果を返します。GIL の制約: CPUバウンドな処理（数値計算等）では ThreadPoolExecutor は効果が薄く、ProcessPoolExecutor を使うべきです。I/Oバウンド（ネットワーク、DB）なら Threading、大量の非同期I/Oなら asyncio が最適です。',
+        'concurrent.futures は高レベルな並行処理APIです。submit() はFutureオブジェクトを返し、result() で結果を取得します。as_completed() は完了した順にFutureを返すため、先に終わったタスクから処理できます。executor.map(func, iterable) は submit + result のショートカットで、入力順に結果を返します。GIL の制約: 標準のビルドでは、CPUバウンドな処理（数値計算等）に ThreadPoolExecutor を使っても効果が薄く、ProcessPoolExecutor を使うべきです。Python 3.14 以降は、1つのプロセスの中で複数のインタプリタを並列に動かす InterpreterPoolExecutor や、GIL のないビルドも選べます。I/Oバウンド（ネットワーク、DB）なら Threading、大量の非同期I/Oなら asyncio が最適です。',
     },
     {
       id: 29,

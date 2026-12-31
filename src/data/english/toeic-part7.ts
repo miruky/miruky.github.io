@@ -480,7 +480,7 @@ export const toeicPart7Questions: ToeicPart7Set[] = [
     id: 9,
     type: 'single',
     passages: [
-      `INTERNAL MEMORANDUM\n\nTo: All Department Managers\nFrom: Patricia Gomez, Chief Financial Officer\nDate: January 20, 2026\nRe: Updated Expense Reimbursement Policy\n\nEffective February 1, 2026, the following changes to the expense reimbursement policy will take effect:\n\n1. Receipt Requirement: All expenses over $25 must be accompanied by an original receipt or a clear digital scan. Previously, the threshold was $50.\n\n2. Submission Deadline: Expense reports must be submitted within 14 calendar days of the expense being incurred. Late submissions will require VP-level approval.\n\n3. Travel Meals: The daily meal allowance for domestic business travel has been increased from $60 to $75. International travel meal allowances remain unchanged at $100 per day.\n\n4. Mileage Rate: The mileage reimbursement rate has been updated to $0.67 per mile, in line with the latest IRS standard rate.\n\n5. Approval Workflow: All expense reports exceeding $500 must now be approved by both the department manager and the finance department.\n\nPlease share these updates with your teams. The updated expense report form is available on the company intranet under Forms & Documents. Training sessions on the new policy will be held on January 28 and 29.\n\nQuestions may be directed to the Finance Department at finance@company.com.`
+      `INTERNAL MEMORANDUM\n\nTo: All Department Managers\nFrom: Patricia Gomez, Chief Financial Officer\nDate: January 20, 2026\nRe: Updated Expense Reimbursement Policy\n\nEffective February 1, 2026, the following changes to the expense reimbursement policy will take effect:\n\n1. Receipt Requirement: All expenses over $25 must be accompanied by an original receipt or a clear digital scan. Previously, the threshold was $50.\n\n2. Submission Deadline: Expense reports must be submitted within 14 calendar days of the expense being incurred. Late submissions will require VP-level approval.\n\n3. Travel Meals: The daily meal allowance for domestic business travel has been increased from $60 to $75. International travel meal allowances remain unchanged at $100 per day.\n\n4. Mileage Rate: The mileage reimbursement rate has been updated to $0.725 per mile, in line with the IRS standard rate that took effect on January 1, 2026.\n\n5. Approval Workflow: All expense reports exceeding $500 must now be approved by both the department manager and the finance department.\n\nPlease share these updates with your teams. The updated expense report form is available on the company intranet under Forms & Documents. Training sessions on the new policy will be held on January 28 and 29.\n\nQuestions may be directed to the Finance Department at finance@company.com.`
     ],
     questions: [
       {
@@ -493,7 +493,7 @@ export const toeicPart7Questions: ToeicPart7Set[] = [
           '$75'
         ],
         answer: 1,
-        explanation: '「All expenses over $25 must be accompanied by an original receipt」と$25以上で領収書が必要になりました。'
+        explanation: '「All expenses over $25 must be accompanied by an original receipt」と$25を超える経費には領収書が必要になりました。'
       },
       {
         id: 34,
@@ -511,8 +511,8 @@ export const toeicPart7Questions: ToeicPart7Set[] = [
         id: 35,
         question: 'How much is the daily meal allowance for international travel?',
         choices: [
+          '$25',
           '$60',
-          '$67',
           '$75',
           '$100'
         ],
@@ -1042,7 +1042,7 @@ export const toeicPart7Questions: ToeicPart7Set[] = [
     passages: [
       `STRATTON & ASSOCIATES — NOW HIRING\n\nPosition: Junior Financial Analyst\nLocation: Chicago, IL\nDepartment: Corporate Finance\nType: Full-time\n\nStratton & Associates, a leading financial advisory firm, is seeking a Junior Financial Analyst to support our corporate finance team. The successful candidate will assist in financial modeling, data analysis, and preparation of client presentations.\n\nRequirements:\n- Bachelor's degree in Finance, Accounting, or Economics\n- Strong proficiency in Microsoft Excel and financial modeling\n- Excellent analytical and problem-solving skills\n- CFA Level 1 candidacy is a plus\n\nBenefits include competitive salary, annual bonus, health insurance, and a CFA exam preparation program. Applications are accepted through April 15.`,
 
-      `Dear Hiring Manager,\n\nI am writing to apply for the Junior Financial Analyst position at Stratton & Associates, as advertised on your company website.\n\nI recently graduated from Northwestern University with a Bachelor of Science in Finance, magna cum laude. During my studies, I completed a six-month internship at Meridian Capital, where I assisted the corporate finance team with financial modeling and valuation analysis for M&A transactions. I also served as treasurer of the university's Investment Club, managing a student portfolio of $50,000.\n\nI am proficient in Excel, including advanced functions such as VBA macros and pivot tables. I am currently studying for the CFA Level 1 exam, which I plan to take in June.\n\nI am drawn to Stratton & Associates because of your reputation for mentoring junior professionals and your diverse client base. I am confident that my academic background and internship experience make me a strong candidate.\n\nI have attached my resume and am available for an interview at your convenience.\n\nSincerely,\nMichael Torres`,
+      `Dear Hiring Manager,\n\nI am writing to apply for the Junior Financial Analyst position at Stratton & Associates, as advertised on your company website.\n\nI recently graduated from Northwestern University with a Bachelor of Science in Finance, magna cum laude. During my studies, I completed a six-month internship at Meridian Capital, where I assisted the corporate finance team with financial modeling and valuation analysis for M&A transactions. I also served as treasurer of the university's Investment Club, managing a student portfolio of $50,000.\n\nI am proficient in Excel, including advanced functions such as VBA macros and pivot tables. I am currently studying for the CFA Level 1 exam, which I plan to take in August.\n\nI am drawn to Stratton & Associates because of your reputation for mentoring junior professionals and your diverse client base. I am confident that my academic background and internship experience make me a strong candidate.\n\nI have attached my resume and am available for an interview at your convenience.\n\nSincerely,\nMichael Torres`,
 
       `INTERVIEW SCHEDULE — JUNIOR FINANCIAL ANALYST CANDIDATES\nDate: April 22 | Location: Stratton & Associates, 15th Floor Conference Room\n\n9:00 - 9:45 AM    Candidate: Sarah Kim\n                   Interviewer: Robert Yang (VP, Corporate Finance)\n\n10:00 - 10:45 AM   Candidate: Michael Torres\n                   Interviewer: Robert Yang (VP, Corporate Finance)\n\n11:00 - 11:45 AM   Candidate: James Patel\n                   Interviewer: Lisa Nguyen (Director, HR)\n\n1:00 - 1:45 PM     Candidate: Emily Watson\n                   Interviewer: Robert Yang (VP, Corporate Finance)\n\n2:00 - 2:45 PM     Second-round panel interview (if applicable)\n                   Panel: Robert Yang, Lisa Nguyen, CFO Patricia Adams\n\nNote: Candidates should bring a valid photo ID and two copies of their resume. Business formal attire is required.`
     ],
@@ -1262,7 +1262,7 @@ export const toeicPart7Questions: ToeicPart7Set[] = [
     id: 19,
     type: 'triple',
     passages: [
-      `INVITATION\n\nThe Westbrook Chamber of Commerce\ncordially invites you to the\n\n12th Annual Business Excellence Awards Gala\n\nDate: Saturday, May 10, 2026\nTime: 6:30 PM — Cocktail Reception\n       7:30 PM — Dinner & Awards Ceremony\nVenue: The Grand Meridian Hotel, Crystal Ballroom\nDress Code: Black Tie\n\nThis year, we will honor outstanding businesses and leaders in five categories: Innovation, Community Impact, Small Business of the Year, Sustainability, and Lifetime Achievement.\n\nTickets: $150 per person / $1,200 for a table of 10\nEarly bird: 20% off if purchased before April 10\n\nProceeds benefit the Westbrook Youth Entrepreneurship Program.\n\nRSVP by April 25 at www.westbrookchamber.org/gala\nFor sponsorship opportunities, contact events@westbrookchamber.org`,
+      `INVITATION\n\nThe Westbrook Chamber of Commerce\ncordially invites you to the\n\n12th Annual Business Excellence Awards Gala\n\nDate: Saturday, May 9, 2026\nTime: 6:30 PM — Cocktail Reception\n       7:30 PM — Dinner & Awards Ceremony\nVenue: The Grand Meridian Hotel, Crystal Ballroom\nDress Code: Black Tie\n\nThis year, we will honor outstanding businesses and leaders in five categories: Innovation, Community Impact, Small Business of the Year, Sustainability, and Lifetime Achievement.\n\nTickets: $150 per person / $1,200 for a table of 10\nEarly bird: 20% off if purchased before April 10\n\nProceeds benefit the Westbrook Youth Entrepreneurship Program.\n\nRSVP by April 25 at www.westbrookchamber.org/gala\nFor sponsorship opportunities, contact events@westbrookchamber.org`,
 
       `THE GRAND MERIDIAN HOTEL\n\nEvent Venue: Crystal Ballroom\nCapacity: Up to 300 guests (seated dinner)\nLocation: 500 Grand Avenue, Westbrook\n\nFacilities:\n- Full-service catering with customizable menus\n- State-of-the-art audio/visual equipment\n- Complimentary coat check\n- Valet parking available ($15 per vehicle)\n- Self-parking in the hotel garage ($8 per vehicle)\n\nAccessibility: The Crystal Ballroom is wheelchair accessible. An elevator provides direct access from the lobby. Hearing loop systems are available upon request.\n\nNearby Accommodations: Gala attendees receive a special room rate of $189/night (regularly $249) when booking with code GALA2026. Reservations: (555) 678-9012.\n\nThe hotel is located two blocks from Westbrook Central Station (Metro Blue Line).`,
 
@@ -1430,7 +1430,7 @@ export const toeicPart7Questions: ToeicPart7Set[] = [
       },
       {
         id: 99,
-        question: 'What benefit does Pinnacle offer that is unusual among employers?',
+        question: 'Which benefit is listed on Pinnacle\'s careers page?',
         choices: [
           'Free lunch every day',
           'A company car',
@@ -1438,7 +1438,7 @@ export const toeicPart7Questions: ToeicPart7Set[] = [
           'An on-site daycare center'
         ],
         answer: 2,
-        explanation: '福利厚生に「unlimited PTO」（無制限の有給休暇）が含まれており、比較的珍しい制度です。'
+        explanation: '採用ページの福利厚生に「unlimited PTO」（無制限の有給休暇）が含まれています。'
       },
       {
         id: 100,

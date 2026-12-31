@@ -4,6 +4,8 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import type { Lesson, LangId } from '@/data/courses/types';
+import { isEdited, matchesSolution } from '@/lib/grade-code';
+import { runJavaScript, transpileTypeScript } from '@/lib/run-code';
 
 interface Props {
   lesson: Lesson;
@@ -45,18 +47,22 @@ export default function ProgramEditor({
 }: Props) {
   const [code, setCode] = useState(lesson.initialCode);
   const [output, setOutput] = useState('');
+  const [running, setRunning] = useState(false);
   const [showHints, setShowHints] = useState(false);
   const [hintLevel, setHintLevel] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [consoleExpanded, setConsoleExpanded] = useState(true);
   const [sampleExpanded, setSampleExpanded] = useState(false);
+  const runIdRef = useRef(0);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const lineNumRef = useRef<HTMLDivElement>(null);
 
   // Reset when lesson changes
   useEffect(() => {
+    runIdRef.current++;
+    setRunning(false);
     setCode(lesson.initialCode);
     setOutput('');
     setShowHints(false);
@@ -97,8 +103,9 @@ export default function ProgramEditor({
     [code]
   );
 
-  // Run / execute code
-  const runCode = useCallback(() => {
+  // Run / execute code. 比較用に、console.log の出力だけをつなげて返す
+  const execute = useCallback(async (): Promise<string | null> => {
+    const id = ++runIdRef.current;
     setIsCorrect(null);
 
     if (langId === 'html-css') {
@@ -106,105 +113,39 @@ export default function ProgramEditor({
         iframeRef.current.srcdoc = code;
       }
       setOutput('プレビューが右側に表示されています。');
-      return;
+      return null;
     }
 
     if (langId === 'javascript' || langId === 'typescript') {
-      const logs: string[] = [];
-      const mockConsole = {
-        log: (...args: unknown[]) => logs.push(args.map(String).join(' ')),
-        error: (...args: unknown[]) => logs.push('Error: ' + args.map(String).join(' ')),
-        warn: (...args: unknown[]) => logs.push('Warn: ' + args.map(String).join(' ')),
-        info: (...args: unknown[]) => logs.push(args.map(String).join(' ')),
-      };
+      setRunning(true);
+      let text = '';
+      let logs: string | null = null;
       try {
-        let jsCode = code;
-        if (langId === 'typescript') {
-          jsCode = code
-            .replace(/:\s*(string|number|boolean|any|void|never|unknown|object|null|undefined)(\[\])?\s*/g, ' ')
-            .replace(/:\s*\w+(\[\])?\s*/g, ' ')
-            .replace(/<[^>]+>/g, '')
-            .replace(/\binterface\s+\w+\s*\{[\s\S]*?\}/g, '')
-            .replace(/\btype\s+\w+\s*=\s*[^;]+;/g, '')
-            .replace(/\bas\s+\w+/g, '');
-        }
-        const fn = new Function('console', jsCode);
-        fn(mockConsole);
-        setOutput(logs.join('\n'));
+        const js = langId === 'typescript' ? await transpileTypeScript(code) : code;
+        const { lines, timedOut } = await runJavaScript(js);
+        const prefix = { log: '', warn: 'Warn: ', error: 'Error: ', exception: '❌ ' };
+        text = lines.map((l) => prefix[l.kind] + l.text).join('\n');
+        if (timedOut) text += `${text ? '\n' : ''}❌ 時間内に終わらなかったため、実行を止めました`;
+        const failed = timedOut || lines.some((l) => l.kind === 'exception');
+        logs = failed ? null : lines.filter((l) => l.kind === 'log').map((l) => l.text).join('\n');
       } catch (err: unknown) {
-        const msg = err instanceof Error ? err.message : String(err);
-        setOutput(`❌ Error: ${msg}`);
+        text = `❌ ${err instanceof Error ? `${err.name}: ${err.message}` : String(err)}`;
       }
-      return;
+      // 実行中にレッスンを移動した、またはもう一度実行したときは結果を捨てる
+      if (id !== runIdRef.current) return null;
+      setOutput(text);
+      setRunning(false);
+      return logs;
     }
 
     // Other languages: show expected output for comparison
     setOutput(lesson.expectedOutput);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    return null;
   }, [code, langId, lesson.expectedOutput]);
 
-  // Check if correct
-  const checkCode = useCallback(() => {
-    runCode();
-    setTimeout(() => {
-      const normalize = (s: string) => s.replace(/\s+/g, ' ').trim();
-
-      if (langId === 'javascript' || langId === 'typescript') {
-        // Already ran, check output
-        const logs: string[] = [];
-        const mockConsole = {
-          log: (...args: unknown[]) => logs.push(args.map(String).join(' ')),
-          error: () => {},
-          warn: () => {},
-          info: (...args: unknown[]) => logs.push(args.map(String).join(' ')),
-        };
-        try {
-          let jsCode = code;
-          if (langId === 'typescript') {
-            jsCode = code
-              .replace(/:\s*(string|number|boolean|any|void|never|unknown|object|null|undefined)(\[\])?\s*/g, ' ')
-              .replace(/:\s*\w+(\[\])?\s*/g, ' ')
-              .replace(/<[^>]+>/g, '')
-            .replace(/\binterface\s+\w+\s*\{[\s\S]*?\}/g, '')
-              .replace(/\btype\s+\w+\s*=\s*[^;]+;/g, '')
-              .replace(/\bas\s+\w+/g, '');
-          }
-          const fn = new Function('console', jsCode);
-          fn(mockConsole);
-          const result = logs.join('\n').trim();
-          if (result === lesson.expectedOutput.trim()) {
-            setIsCorrect(true);
-            markCompleted();
-          } else {
-            setIsCorrect(false);
-          }
-        } catch {
-          setIsCorrect(false);
-        }
-      } else {
-        // Compare code structure
-        if (normalize(code) === normalize(lesson.solutionCode)) {
-          setIsCorrect(true);
-          markCompleted();
-        } else {
-          // Loose check - at least similar length and key parts
-          const solutionParts = lesson.solutionCode
-            .split('\n')
-            .filter((l) => l.trim().length > 0);
-          const codeParts = code.split('\n').filter((l) => l.trim().length > 0);
-          const matchCount = solutionParts.filter((sp) =>
-            codeParts.some((cp) => normalize(cp) === normalize(sp))
-          ).length;
-          if (matchCount >= solutionParts.length * 0.8) {
-            setIsCorrect(true);
-            markCompleted();
-          } else {
-            setIsCorrect(false);
-          }
-        }
-      }
-    }, 100);
-  }, [code, langId, lesson, runCode]);
+  const runCode = useCallback(() => {
+    void execute();
+  }, [execute]);
 
   // Save completion to localStorage
   const markCompleted = useCallback(() => {
@@ -218,8 +159,29 @@ export default function ProgramEditor({
     } catch {}
   }, [langId, lesson.id]);
 
+  // Check if correct
+  const checkCode = useCallback(async () => {
+    const id = runIdRef.current + 1;
+    const logs = await execute();
+    if (id !== runIdRef.current) return;
+
+    let passed: boolean;
+    if (langId === 'javascript' || langId === 'typescript') {
+      passed =
+        logs !== null &&
+        logs.trim() === lesson.expectedOutput.trim() &&
+        isEdited(code, lesson.initialCode);
+    } else {
+      passed = matchesSolution(code, lesson.initialCode, lesson.solutionCode);
+    }
+    setIsCorrect(passed);
+    if (passed) markCompleted();
+  }, [code, langId, lesson, execute, markCompleted]);
+
   // Reset code
   const resetCode = useCallback(() => {
+    runIdRef.current++;
+    setRunning(false);
     setCode(lesson.initialCode);
     setOutput('');
     setIsCorrect(null);
@@ -367,7 +329,9 @@ export default function ProgramEditor({
                   <iframe ref={iframeRef} className="w-full h-full bg-white" sandbox="allow-scripts" title="Preview" />
                 ) : (
                   <pre className="p-4 text-[13px] text-slate-300 whitespace-pre-wrap leading-relaxed" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
-                    {output || <span className="text-slate-600 italic text-xs">実行結果がここに表示されます</span>}
+                    {running
+                      ? <span className="text-slate-500 italic text-xs">実行中...</span>
+                      : output || <span className="text-slate-600 italic text-xs">実行結果がここに表示されます</span>}
                   </pre>
                 )}
               </div>

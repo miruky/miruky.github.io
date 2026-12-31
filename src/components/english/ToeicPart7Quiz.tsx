@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toeicPart7Questions } from '@/data/english/toeic-part7';
 import { useEnglishProgress } from '@/hooks/useEnglishProgress';
+import { shuffleChoices } from '@/lib/shuffle-choices';
 import type { ToeicPart7Set } from '@/data/english/types';
 
 type Mode = 'list' | 'quiz' | 'result';
@@ -23,10 +24,12 @@ export default function ToeicPart7Quiz({ onBack }: { onBack: () => void }) {
   const [answers, setAnswers] = useState<(number | null)[]>([]);
   const { recordToeic } = useEnglishProgress();
 
-  const currentSet = toeicPart7Questions[setIdx];
+  const [currentSet, setCurrentSet] = useState(toeicPart7Questions[0]);
 
   const startSet = useCallback((idx: number) => {
+    const set = toeicPart7Questions[idx];
     setSetIdx(idx);
+    setCurrentSet({ ...set, questions: set.questions.map(q => shuffleChoices(q)) });
     setCurrentQ(0);
     setSelected(null);
     setShowAnswer(false);

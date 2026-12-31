@@ -14,7 +14,7 @@ const course: LangCourse = {
       title: 'Hello TypeScript',
       difficulty: 'beginner',
       description:
-        'TypeScript は Microsoft が開発した JavaScript のスーパーセットです。静的型付けを追加することで、大規模プロジェクトの品質と生産性を大幅に向上させます。.ts ファイルに書いたコードは、tsc（TypeScript Compiler）で .js に変換（トランスパイル）してから実行します。console.log() で値を出力できます。正しい JavaScript はすべて有効な TypeScript なので、段階的に移行できるのが強みです。',
+        'TypeScript は Microsoft が開発した JavaScript のスーパーセットです。静的型付けを追加することで、大規模プロジェクトの品質と生産性を大幅に向上させます。.ts ファイルに書いたコードは、tsc（TypeScript Compiler）で .js に変換（トランスパイル）して実行するのが基本です。Node.js 22.18 以降は、型の記述を取り除いて .ts ファイルを直接実行できます。console.log() で値を出力できます。正しい JavaScript はすべて有効な TypeScript なので、段階的に移行できるのが強みです。',
       task: 'console.log() を使って1行目に「Hello, TypeScript!」、2行目に「Type-safe JavaScript!」と出力してください。',
       initialCode: '// --- Lesson 1: Hello TypeScript ---\n// console.log() で文字列を出力します\n// TypeScript は JavaScript のスーパーセットです\n\n// 1行目: Hello, TypeScript! を出力\n\n\n// 2行目: Type-safe JavaScript! を出力\n',
       solutionCode: '// --- Lesson 1: Hello TypeScript ---\n// console.log() で文字列を出力します\n// TypeScript は JavaScript のスーパーセットです\n\n// 1行目: Hello, TypeScript! を出力\nconsole.log("Hello, TypeScript!");\n\n// 2行目: Type-safe JavaScript! を出力\nconsole.log("Type-safe JavaScript!");',
@@ -26,7 +26,7 @@ const course: LangCourse = {
         '答え: console.log("Hello, TypeScript!"); と console.log("Type-safe JavaScript!");',
       ],
       explanation:
-        'TypeScript のコードは tsc（TypeScript Compiler）で JavaScript に変換されてから実行されます。console.log() は JavaScript と同じ出力メソッドです。TypeScript は JavaScript のスーパーセットなので、正しい JavaScript コードはすべて TypeScript でも動作します。tsconfig.json でコンパイラオプション（target, module, strict 等）を設定します。strict: true を有効にすると、strictNullChecks, noImplicitAny など厳格なチェックが一括で有効になり、バグの早期発見に繋がります。TypeScript は現在、React, Angular, Vue.js, Next.js など主要フレームワークで事実上の標準となっています。',
+        'tsc（TypeScript Compiler）は型を検査し、TypeScript のコードを JavaScript に変換します。Node.js で .ts を直接実行する場合は型が検査されないため、tsc --noEmit などで確認します。console.log() は JavaScript と同じ出力メソッドです。TypeScript は JavaScript のスーパーセットなので、正しい JavaScript コードはすべて TypeScript でも動作します。tsconfig.json でコンパイラオプション（target, module, strict 等）を設定します。strict は strictNullChecks, noImplicitAny など厳格なチェックを一括で有効にする設定で、バグの早期発見に繋がります。TypeScript 6.0 から既定で有効になり、5.x 以前では strict: true を指定します。TypeScript は現在、React, Angular, Vue.js, Next.js など主要フレームワークで事実上の標準となっています。',
     },
     {
       id: 2,
@@ -42,17 +42,17 @@ const course: LangCourse = {
         'const language: string = "TypeScript"; のように書きます',
         'number は整数 (5) も小数 (5.4) も含みます',
         'boolean は true または false です',
-        '型推論があるため const name = "TS" だけでも string と推論されます',
+        '型推論があるため let title = "TS" だけでも string と推論されます',
       ],
       explanation:
-        '型アノテーションにより、開発時にコンパイラがエラーを検出します。たとえば const age: number = "abc" はコンパイルエラーになります。TypeScript は「型推論」も強力で、const name = "TypeScript" と書くだけで string 型と推論されます（さらにリテラル型 "TypeScript" として推論）。let で宣言すると string 型に拡大されます。undefined と null は独立した型があり、strictNullChecks を有効にすると、string 型に null を代入できなくなります。基本型以外に、any（型チェックの無効化）、unknown（安全な any）、void、never もあります。',
+        '型アノテーションにより、開発時にコンパイラがエラーを検出します。たとえば const age: number = "abc" はコンパイルエラーになります。TypeScript は「型推論」も強力で、let title = "TypeScript" と書くだけで string 型と推論されます。const で宣言すると、リテラル型 "TypeScript" として推論されます。undefined と null は独立した型があり、strictNullChecks（strict に含まれ、TypeScript 6.0 から既定で有効）が有効なら、string 型に null を代入できません。基本型以外に、any（型チェックの無効化）、unknown（安全な any）、void、never もあります。',
     },
     {
       id: 3,
       title: '配列とタプル',
       difficulty: 'beginner',
       description:
-        '配列は number[] または Array<number> の2通りで型指定できます。number[] の書き方が一般的です。タプルは固定長で各要素の型が決まった配列で、[string, number] のように定義します。配列は同じ型の可変長、タプルは異なる型の固定長という違いがあります。readonly 修飾子を付けると不変な配列/タプルを作れます: readonly number[]。TypeScript 4.0 以降、可変長タプル型（...T[]）もサポートされています。',
+        '配列は number[] または Array<number> の2通りで型指定できます。number[] の書き方が一般的です。タプルは固定長で各要素の型が決まった配列で、[string, number] のように定義します。配列は同じ型の可変長、タプルは異なる型の固定長という違いがあります。readonly 修飾子を付けると不変な配列/タプルを作れます: readonly number[]。[string, ...number[]] のように残りの要素を可変長にもでき（TypeScript 3.0 以降）、4.0 からは型引数を展開する可変長タプル型（[...T, string]）もサポートされています。',
       task: 'number 型の配列 scores に [85, 92, 78] を定義し、[string, number, boolean] のタプル profile に ["太郎", 20, true] を定義して、それぞれ出力してください。',
       initialCode: '// --- Lesson 3: 配列とタプル ---\n// 配列: 型[] またタプル: [型1, 型2, ...]\n\n// number 型の配列\nconst scores: number[] = \n\n// 3要素のタプル [名前, 年齢, アクティブ]\nconst profile: [string, number, boolean] = \n\nconsole.log(scores);\nconsole.log(profile);',
       solutionCode: '// --- Lesson 3: 配列とタプル ---\n// 配列: 型[] またタプル: [型1, 型2, ...]\n\n// number 型の配列\nconst scores: number[] = [85, 92, 78];\n\n// 3要素のタプル [名前, 年齢, アクティブ]\nconst profile: [string, number, boolean] = ["太郎", 20, true];\n\nconsole.log(scores);\nconsole.log(profile);',
@@ -64,7 +64,7 @@ const course: LangCourse = {
         'readonly number[] で読み取り専用の配列を定義できます',
       ],
       explanation:
-        '配列とタプルの違いは重要です。配列は同じ型の要素を可変長で持ち、push/pop が可能です。タプルは異なる型の要素を固定長で持ち、各位置の型が決まっています。タプルの分割代入も可能: const [name, age] = profile; 。readonly 修飾子: readonly number[] は push/pop 等ができない不変配列になります。TypeScript 4.0 以降、可変長タプル [...T, string] で先頭が任意の型、末尾が string というパターンも表現できます。as const アサーションを付けると、配列がリテラル型のタプルとして推論されます。',
+        '配列とタプルの違いは重要です。配列は同じ型の要素を可変長で持ち、push/pop が可能です。タプルは異なる型の要素を固定長で持ち、各位置の型が決まっています。タプルの分割代入も可能: const [userName, age] = profile; 。readonly 修飾子: readonly number[] は push/pop 等ができない不変配列になります。TypeScript 4.0 以降、可変長タプル [...T, string] で先頭が任意の型、末尾が string というパターンも表現できます。as const アサーションを付けると、配列がリテラル型のタプルとして推論されます。',
     },
     {
       id: 4,
@@ -121,7 +121,7 @@ const course: LangCourse = {
         '"invalid" は Status 型に含まれないためコンパイルエラーになります',
       ],
       explanation:
-        'リテラル型とUnion型の組み合わせは、TypeScriptで最も頻繁に使われるパターンの一つです。文字列リテラルのUnion型は enum の代替として使われ、より型安全で軽量です。API レスポンスのステータスや状態管理に最適です。数値リテラル型 (1 | 2 | 3) やテンプレートリテラル型 (`on${string}`) も可能です。Union型の変数を使う際は、typeof や in 演算子で型を絞り込む「ナローイング」が必要になります（次のレッスンで学びます）。Union型はnull/undefined の表現にも使われ、strictNullChecks下では string | null のように明示する必要があります。',
+        'リテラル型とUnion型の組み合わせは、TypeScriptで最も頻繁に使われるパターンの一つです。文字列リテラルのUnion型は enum の代替として使われ、より型安全で軽量です。API レスポンスのステータスや状態管理に最適です。数値リテラル型 (1 | 2 | 3) やテンプレートリテラル型 (`on${string}`) も可能です。Union型の変数を使う際は、typeof や in 演算子で型を絞り込む「ナローイング」が必要になります（レッスン10で学びます）。Union型はnull/undefined の表現にも使われ、strictNullChecks（TypeScript 6.0 から既定で有効）下では string | null のように明示する必要があります。',
     },
     {
       id: 7,
@@ -147,7 +147,7 @@ const course: LangCourse = {
       title: 'Enum と as const',
       difficulty: 'beginner',
       description:
-        'Enum（列挙型）は名前付き定数の集合を定義します。数値 Enum はデフォルトで0から自動連番、文字列 Enum は各値を明示的に指定します。const enum にするとコンパイル時にインライン化されパフォーマンスが向上します。ただし、現代の TypeScript では as const + typeof パターンが Enum の代替として好まれることがあります。as const はオブジェクトを全プロパティ readonly のリテラル型として推論させます。',
+        'Enum（列挙型）は名前付き定数の集合を定義します。数値 Enum はデフォルトで0から自動連番、文字列 Enum は各値を明示的に指定します。const enum にするとコンパイル時にインライン化されパフォーマンスが向上します。Enum は JavaScript への変換が必要な構文で、Node.js の .ts 直接実行では使えません。ただし、現代の TypeScript では as const + typeof パターンが Enum の代替として好まれることがあります。as const はオブジェクトを全プロパティ readonly のリテラル型として推論させます。',
       task: '文字列 Enum Direction に Up="UP", Down="DOWN", Left="LEFT", Right="RIGHT" を定義し、Direction.Up と Direction.Right を出力してください。',
       initialCode: '// --- Lesson 8: Enum ---\n// 名前付き定数の集合を定義する\n\n// Direction を文字列 Enum で定義\n\n\nconsole.log(Direction.Up);\nconsole.log(Direction.Right);',
       solutionCode: '// --- Lesson 8: Enum ---\n// 名前付き定数の集合を定義する\n\n// Direction を文字列 Enum で定義\nenum Direction {\n  Up = "UP",\n  Down = "DOWN",\n  Left = "LEFT",\n  Right = "RIGHT",\n}\n\nconsole.log(Direction.Up);\nconsole.log(Direction.Right);',
@@ -167,14 +167,14 @@ const course: LangCourse = {
       difficulty: 'beginner',
       description:
         'JavaScript のテンプレートリテラル（`${式}`）は TypeScript でも使えます。バッククォートで囲み、${} 内に変数や式を埋め込みます。文字列結合 (+) よりも可読性が高く、複数行の文字列にも対応しています。TypeScript ではさらにテンプレートリテラル「型」も定義でき（TypeScript 4.1+）、文字列パターンの型安全性を確保できます。',
-      task: '変数 name, age, city を使って、テンプレートリテラルで「太郎 (25歳) - Tokyo」と出力してください。',
-      initialCode: '// --- Lesson 9: テンプレートリテラル ---\n// `${}` で変数や式を文字列に埋め込む\n\nconst name: string = "太郎";\nconst age: number = 25;\nconst city: string = "Tokyo";\n\n// テンプレートリテラルで整形して出力\nconsole.log();',
-      solutionCode: '// --- Lesson 9: テンプレートリテラル ---\n// `${}` で変数や式を文字列に埋め込む\n\nconst name: string = "太郎";\nconst age: number = 25;\nconst city: string = "Tokyo";\n\n// テンプレートリテラルで整形して出力\nconsole.log(`${name} (${age}歳) - ${city}`);',
+      task: '変数 userName, age, city を使って、テンプレートリテラルで「太郎 (25歳) - Tokyo」と出力してください。',
+      initialCode: '// --- Lesson 9: テンプレートリテラル ---\n// `${}` で変数や式を文字列に埋め込む\n\nconst userName: string = "太郎";\nconst age: number = 25;\nconst city: string = "Tokyo";\n\n// テンプレートリテラルで整形して出力\nconsole.log();',
+      solutionCode: '// --- Lesson 9: テンプレートリテラル ---\n// `${}` で変数や式を文字列に埋め込む\n\nconst userName: string = "太郎";\nconst age: number = 25;\nconst city: string = "Tokyo";\n\n// テンプレートリテラルで整形して出力\nconsole.log(`${userName} (${age}歳) - ${city}`);',
       expectedOutput: '太郎 (25歳) - Tokyo',
       hints: [
         'バッククォート ` で囲みます',
-        '変数は ${name} の形で埋め込みます',
-        '`${name} (${age}歳) - ${city}` と書きます',
+        '変数は ${userName} の形で埋め込みます',
+        '`${userName} (${age}歳) - ${city}` と書きます',
         '${} 内では計算式も使えます: ${age + 1}',
       ],
       explanation:
@@ -197,7 +197,7 @@ const course: LangCourse = {
         '三項演算子 input ? "Yes" : "No" で boolean を変換',
       ],
       explanation:
-        '型の絞り込み（Narrowing）はTypeScriptの最も重要な機能の一つです。typeof は "string", "number", "boolean", "object", "function", "undefined", "bigint", "symbol" を判定できます。instanceof はクラスのインスタンス判定、"prop" in obj はプロパティの存在チェックでナローイングが起きます。else ブランチでは、チェック済みの型が除外された残りの型になります（ここでは boolean）。strictNullChecks 下では value !== null のチェックも重要なナローイングです。カスタム型ガード関数（次のレッスンで詳しく学びます）を使うと、より複雑なナローイングも可能です。',
+        '型の絞り込み（Narrowing）はTypeScriptの最も重要な機能の一つです。typeof は "string", "number", "boolean", "object", "function", "undefined", "bigint", "symbol" を判定できます。instanceof はクラスのインスタンス判定、"prop" in obj はプロパティの存在チェックでナローイングが起きます。else ブランチでは、チェック済みの型が除外された残りの型になります（ここでは boolean）。strictNullChecks（TypeScript 6.0 から既定で有効）下では value !== null のチェックも重要なナローイングです。カスタム型ガード関数（レッスン14で詳しく学びます）を使うと、より複雑なナローイングも可能です。',
     },
     // ==================== 中級 (11-20) ====================
     {
@@ -245,7 +245,24 @@ const course: LangCourse = {
       description:
         'TypeScript には型を変換する組み込みユーティリティ型が豊富です。Partial<T>（全プロパティを省略可能に）、Required<T>（全プロパティを必須に）、Pick<T, K>（特定プロパティの抽出）、Omit<T, K>（特定プロパティの除外）、Readonly<T>（全プロパティを読み取り専用に）。これらは Mapped Types で実装されており、DRY な型定義の基盤です。Record<K, V> はキーと値の型を指定したオブジェクト型を作ります。',
       task: 'User interface の全プロパティを省略可能にした PartialUser 型と、name だけを抽出した NameOnly 型を使ってオブジェクトを作り出力してください。',
-      initialCode: '// --- Lesson 13: ユーティリティ型 ---\n// 既存の型を変換する「型レベルの関数」\n\ninterface User {\n  name: string;\n  age: number;\n  email: string;\n}\n\n// Partial で全プロパティを省略可能に\nconst partialUser: Partial<User> = { name: "太郎" };\n\n// Pick で name だけの型を抽出\nconst nameOnly: Pick<User, "name"> = { name: "花子" };\n\nconsole.log(partialUser.name);\nconsole.log(nameOnly.name);',
+      initialCode: `// --- Lesson 13: ユーティリティ型 ---
+// 既存の型を変換する「型レベルの関数」
+
+interface User {
+  name: string;
+  age: number;
+  email: string;
+}
+
+// Partial で全プロパティを省略可能に
+const partialUser = {};
+
+// Pick で name だけの型を抽出
+const nameOnly = {};
+
+console.log(partialUser.name);
+console.log(nameOnly.name);
+`,
       solutionCode: '// --- Lesson 13: ユーティリティ型 ---\n// 既存の型を変換する「型レベルの関数」\n\ninterface User {\n  name: string;\n  age: number;\n  email: string;\n}\n\n// Partial で全プロパティを省略可能に\nconst partialUser: Partial<User> = { name: "太郎" };\n\n// Pick で name だけの型を抽出\nconst nameOnly: Pick<User, "name"> = { name: "花子" };\n\nconsole.log(partialUser.name);\nconsole.log(nameOnly.name);',
       expectedOutput: '太郎\n花子',
       hints: [
@@ -264,7 +281,32 @@ const course: LangCourse = {
       description:
         'カスタム型ガード関数は戻り値に is キーワードを使って、引数の型を絞り込みます。value is string の形で、「この関数が true を返したら value は string 型」と TypeScript に伝えます。unknown 型（any より安全な「何でもあり」型）のナローイングや、複雑な Union型の処理に不可欠なテクニックです。Zod や io-ts ライブラリのバリデーションも内部的には型ガードの仕組みを使っています。',
       task: 'isString と isNumber の型ガード関数を定義し、unknown 型の値を安全に処理する format 関数を作成してください。',
-      initialCode: '// --- Lesson 14: カスタム型ガード ---\n// value is Type で型ガード関数を定義\n\n// string の型ガード\nfunction isString(value: unknown): value is string {\n  return typeof value === "string";\n}\n\n// number の型ガード\nfunction isNumber(value: unknown): value is number {\n  return typeof value === "number";\n}\n\n// unknown 型を安全に処理\nfunction format(value: unknown): string {\n  if (isString(value)) {\n    return value.toUpperCase();\n  }\n  if (isNumber(value)) {\n    return (value * 2).toString();\n  }\n  return "unknown";\n}\n\nconsole.log(format("hello"));\nconsole.log(format(21));\nconsole.log(format(true));',
+      initialCode: `// --- Lesson 14: カスタム型ガード ---
+// value is Type で型ガード関数を定義
+
+// string の型ガード
+function isString(value: unknown): boolean {
+  // ここに判定を書き、戻り値の型を value is string に変える
+  return false;
+}
+
+// number の型ガード
+function isNumber(value: unknown): boolean {
+  // ここに判定を書き、戻り値の型を value is number に変える
+  return false;
+}
+
+// unknown 型を安全に処理
+function format(value: unknown): string {
+  // string なら大文字に、number なら2倍にして文字列で返す
+
+  return "unknown";
+}
+
+console.log(format("hello"));
+console.log(format(21));
+console.log(format(true));
+`,
       solutionCode: '// --- Lesson 14: カスタム型ガード ---\n// value is Type で型ガード関数を定義\n\n// string の型ガード\nfunction isString(value: unknown): value is string {\n  return typeof value === "string";\n}\n\n// number の型ガード\nfunction isNumber(value: unknown): value is number {\n  return typeof value === "number";\n}\n\n// unknown 型を安全に処理\nfunction format(value: unknown): string {\n  if (isString(value)) {\n    return value.toUpperCase();\n  }\n  if (isNumber(value)) {\n    return (value * 2).toString();\n  }\n  return "unknown";\n}\n\nconsole.log(format("hello"));\nconsole.log(format(21));\nconsole.log(format(true));',
       expectedOutput: 'HELLO\n42\nunknown',
       hints: [
@@ -302,7 +344,16 @@ const course: LangCourse = {
       description:
         'インデックスシグネチャ（{ [key: string]: type }）は任意のキー名を許容するオブジェクト型を定義します。Record<K, V> ユーティリティ型でも同様のことが可能で、よりシンプルに書けます。固定のキーと動的なキーを混在させることもできます。noUncheckedIndexedAccess を有効にすると、インデックスアクセスの戻り値が T | undefined になり安全性が向上します。',
       task: 'Record<string, number> 型の scores オブジェクトに3教科のスコアを定義し、Object.entries() でキーと値を出力してください。',
-      initialCode: '// --- Lesson 16: インデックスシグネチャ ---\n// 動的なキーを持つオブジェクトの型定義\n\n// Record<string, number> でスコアを管理\nconst scores: Record<string, number> = {\n  math: 90,\n  english: 85,\n  science: 92,\n};\n\n// Object.entries でキーと値のペアを出力\nfor (const [subject, score] of Object.entries(scores)) {\n  console.log(`${subject}: ${score}`);\n}',
+      initialCode: `// --- Lesson 16: インデックスシグネチャ ---
+// 動的なキーを持つオブジェクトの型定義
+
+// Record<string, number> でスコアを管理
+const scores: Record<string, number> = {
+  // ここに3教科のスコアを定義（math: 90, english: 85, science: 92）
+};
+
+// Object.entries でキーと値のペアを出力
+`,
       solutionCode: '// --- Lesson 16: インデックスシグネチャ ---\n// 動的なキーを持つオブジェクトの型定義\n\n// Record<string, number> でスコアを管理\nconst scores: Record<string, number> = {\n  math: 90,\n  english: 85,\n  science: 92,\n};\n\n// Object.entries でキーと値のペアを出力\nfor (const [subject, score] of Object.entries(scores)) {\n  console.log(`${subject}: ${score}`);\n}',
       expectedOutput: 'math: 90\nenglish: 85\nscience: 92',
       hints: [
@@ -312,7 +363,7 @@ const course: LangCourse = {
         'noUncheckedIndexedAccess で T | undefined の安全な型を取得可能',
       ],
       explanation:
-        'Record<K, V> は { [key: K]: V } の糖衣構文です。Record<"math" | "english", number> のようにリテラル型のUnionをキーにすると、いずれのキーも必須になります。Object.entries() は [string, V][] を返し、Object.keys() は string[] を返します。noUncheckedIndexedAccess: tsconfig.json でこのオプションを有効にすると scores["unknown"] の型が number | undefined になり、存在チェックが強制されます。Map<K, V> はオブジェクトよりも型安全な動的キー値ストアです。',
+        'Record<K, V> は { [P in K]: V } という Mapped Type です。Record<"math" | "english", number> のようにリテラル型のUnionをキーにすると、いずれのキーも必須になります。Object.entries() は [string, V][] を返し、Object.keys() は string[] を返します。noUncheckedIndexedAccess: tsconfig.json でこのオプションを有効にすると scores["unknown"] の型が number | undefined になり、存在チェックが強制されます。Map<K, V> はオブジェクトよりも型安全な動的キー値ストアです。',
     },
     {
       id: 17,
@@ -321,14 +372,14 @@ const course: LangCourse = {
       description:
         'Mapped Types は既存の型のプロパティを変換して新しい型を作ります。{ [K in keyof T]: 新しい型 } の構文で、全プロパティに変換を適用できます。Partial, Required, Readonly, Pick などの標準ユーティリティ型はすべて Mapped Types で実装されています。修飾子の追加 (+readonly) や除去 (-?) も可能で、柔軟な型変換ができます。',
       task: 'すべてのプロパティを string 型に変換する Stringify<T> Mapped Type と、すべてのプロパティを省略可能にする MyPartial<T> を自作してください。',
-      initialCode: '// --- Lesson 17: Mapped Types ---\n// { [K in keyof T]: 新しい型 } で型を変換\n\ninterface Config {\n  port: number;\n  host: string;\n  debug: boolean;\n}\n\n// 全プロパティを string にする Mapped Type\ntype Stringify<T> = {\n  // ここに定義\n};\n\nconst config: Stringify<Config> = {\n  port: "3000",\n  host: "localhost",\n  debug: "true",\n};\n\nconsole.log(config.port);\nconsole.log(config.host);',
-      solutionCode: '// --- Lesson 17: Mapped Types ---\n// { [K in keyof T]: 新しい型 } で型を変換\n\ninterface Config {\n  port: number;\n  host: string;\n  debug: boolean;\n}\n\n// 全プロパティを string にする Mapped Type\ntype Stringify<T> = {\n  [K in keyof T]: string;\n};\n\nconst config: Stringify<Config> = {\n  port: "3000",\n  host: "localhost",\n  debug: "true",\n};\n\nconsole.log(config.port);\nconsole.log(config.host);',
-      expectedOutput: '3000\nlocalhost',
+      initialCode: '// --- Lesson 17: Mapped Types ---\n// { [K in keyof T]: 新しい型 } で型を変換\n\ninterface Config {\n  port: number;\n  host: string;\n  debug: boolean;\n}\n\n// 全プロパティを string にする Mapped Type\ntype Stringify<T> = {\n  // ここに定義\n};\n\n// 全プロパティを省略可能にする Mapped Type\ntype MyPartial<T> = {\n  // ここに定義\n};\n\nconst config: Stringify<Config> = {\n  port: "3000",\n  host: "localhost",\n  debug: "true",\n};\n\n// port だけを指定（host と debug は省略）\nconst partialConfig: MyPartial<Config> = { port: 8080 };\n\nconsole.log(config.port);\nconsole.log(config.host);\nconsole.log(partialConfig.port);',
+      solutionCode: '// --- Lesson 17: Mapped Types ---\n// { [K in keyof T]: 新しい型 } で型を変換\n\ninterface Config {\n  port: number;\n  host: string;\n  debug: boolean;\n}\n\n// 全プロパティを string にする Mapped Type\ntype Stringify<T> = {\n  [K in keyof T]: string;\n};\n\n// 全プロパティを省略可能にする Mapped Type\ntype MyPartial<T> = {\n  [K in keyof T]?: T[K];\n};\n\nconst config: Stringify<Config> = {\n  port: "3000",\n  host: "localhost",\n  debug: "true",\n};\n\n// port だけを指定（host と debug は省略）\nconst partialConfig: MyPartial<Config> = { port: 8080 };\n\nconsole.log(config.port);\nconsole.log(config.host);\nconsole.log(partialConfig.port);',
+      expectedOutput: '3000\nlocalhost\n8080',
       hints: [
         '[K in keyof T]: string で各プロパティを string に変換',
         'keyof T は T の全キーのUnion型を取得します',
         'in で各キーに対してマッピングします',
-        'Partial<T> は [K in keyof T]?: T[K] で実装されています',
+        'MyPartial<T> は [K in keyof T]?: T[K]（標準の Partial<T> と同じ実装）',
       ],
       explanation:
         'Mapped Types は TypeScript の型システムの核心的な機能です。keyof T で型のキーのUnion型を取得し、[K in ...] で各キーに対する変換を定義します。標準ユーティリティ型の内部実装: Partial<T> = { [K in keyof T]?: T[K] }、Readonly<T> = { readonly [K in keyof T]: T[K] }、Required<T> = { [K in keyof T]-?: T[K] }。修飾子の追加/除去: +readonly（追加）、-readonly（除去）、+?（省略可能追加）、-?（省略可能除去）。as 句（TypeScript 4.1+）でキーのリマッピングも可能: { [K in keyof T as `get${Capitalize<string & K>}`]: () => T[K] }。',
@@ -340,7 +391,21 @@ const course: LangCourse = {
       description:
         'Conditional Types は T extends U ? X : Y の形で、型の条件分岐を行います。型レベルの三項演算子のようなもので、ジェネリクスと組み合わせて入力の型に応じた戻り値型を動的に決定できます。Distribution（分配）機能により、Union型の各メンバーに自動的に適用されます。infer キーワードと組み合わせると、型の一部を抽出する強力なパターンマッチングが可能になります。',
       task: '型 T が string を extends するなら "text"、number なら "number"、それ以外なら "other" を返す TypeName<T> 条件付き型を定義してください。',
-      initialCode: '// --- Lesson 18: Conditional Types ---\n// T extends U ? X : Y で型の条件分岐\n\n// TypeName 条件付き型を定義\ntype TypeName<T> = T extends string\n  ? "text"\n  : T extends number\n  ? "number"\n  : "other";\n\nconst a: TypeName<string> = "text";\nconst b: TypeName<number> = "number";\nconst c: TypeName<boolean> = "other";\n\nconsole.log(a);\nconsole.log(b);\nconsole.log(c);',
+      initialCode: `// --- Lesson 18: Conditional Types ---
+// T extends U ? X : Y で型の条件分岐
+
+// TypeName 条件付き型を定義
+type TypeName<T> = unknown;
+
+// 型に合う値を入れる
+const a: TypeName<string> = "";
+const b: TypeName<number> = "";
+const c: TypeName<boolean> = "";
+
+console.log(a);
+console.log(b);
+console.log(c);
+`,
       solutionCode: '// --- Lesson 18: Conditional Types ---\n// T extends U ? X : Y で型の条件分岐\n\n// TypeName 条件付き型を定義\ntype TypeName<T> = T extends string\n  ? "text"\n  : T extends number\n  ? "number"\n  : "other";\n\nconst a: TypeName<string> = "text";\nconst b: TypeName<number> = "number";\nconst c: TypeName<boolean> = "other";\n\nconsole.log(a);\nconsole.log(b);\nconsole.log(c);',
       expectedOutput: 'text\nnumber\nother',
       hints: [
@@ -350,14 +415,14 @@ const course: LangCourse = {
         'infer と組み合わせて型の一部を抽出できます',
       ],
       explanation:
-        'Conditional Types は型レベルの if 文です。ネスト可能で、複数の条件を連鎖できます。分配（Distribution）: TypeName<string | number> は TypeName<string> | TypeName<number> = "text" | "number" として評価されます。分配を防ぐには [T] extends [string] のようにタプルで囲みます。infer チーワード: T extends Promise<infer U> ? U : T で Promise の中身の型を抽出できます（Awaited<T>と同等）。Exclude<U, T> = U extends T ? never : U、Extract<U, T> = U extends T ? U : never はCondtional Typesで実装されています。',
+        'Conditional Types は型レベルの if 文です。ネスト可能で、複数の条件を連鎖できます。分配（Distribution）: TypeName<string | number> は TypeName<string> | TypeName<number> = "text" | "number" として評価されます。分配を防ぐには [T] extends [string] のようにタプルで囲みます。infer キーワード: T extends Promise<infer U> ? U : T で Promise の中身の型を抽出できます（標準の Awaited<T> は、ネストした Promise も再帰的に取り出します）。Exclude<U, T> = U extends T ? never : U、Extract<U, T> = U extends T ? U : never は Conditional Types で実装されています。',
     },
     {
       id: 19,
       title: 'クラスとアクセス修飾子',
       difficulty: 'intermediate',
       description:
-        'TypeScript のクラスには public, private, protected の3つのアクセス修飾子があります。private はクラス内のみ、protected は子クラスからもアクセス可能、public はどこからでもアクセス可能（デフォルト）です。constructor のパラメータに修飾子を付けると、宣言と代入を1行で行えるパラメータプロパティが使えます。TypeScript の private はコンパイル時の制約で、JavaScript の # プライベートフィールド（ES2022）は実行時にも強制されます。',
+        'TypeScript のクラスには public, private, protected の3つのアクセス修飾子があります。private はクラス内のみ、protected は子クラスからもアクセス可能、public はどこからでもアクセス可能（デフォルト）です。constructor のパラメータに修飾子を付けると、宣言と代入を1行で行えるパラメータプロパティが使えます（変換が必要な構文で、Node.js の .ts 直接実行では使えません）。TypeScript の private はコンパイル時の制約で、JavaScript の # プライベートフィールド（ES2022）は実行時にも強制されます。',
       task: 'name (public) と balance (private) を持つ BankAccount クラスを定義し、deposit(), getBalance() メソッドで残高を操作・取得してください。',
       initialCode: '// --- Lesson 19: クラスとアクセス修飾子 ---\n// public, private, protected でアクセスを制御\n\nclass BankAccount {\n  // パラメータプロパティ で宣言と代入を同時に\n  constructor(\n    public name: string,\n    private balance: number\n  ) {}\n\n  // 入金メソッド\n  deposit(amount: number): void {\n    // ここに処理を書く\n  }\n\n  // 残高取得メソッド\n  getBalance(): number {\n    // ここに処理を書く\n  }\n}\n\nconst account = new BankAccount("太郎", 1000);\naccount.deposit(500);\nconsole.log(account.getBalance());',
       solutionCode: '// --- Lesson 19: クラスとアクセス修飾子 ---\n// public, private, protected でアクセスを制御\n\nclass BankAccount {\n  // パラメータプロパティ で宣言と代入を同時に\n  constructor(\n    public name: string,\n    private balance: number\n  ) {}\n\n  // 入金メソッド\n  deposit(amount: number): void {\n    this.balance += amount;\n  }\n\n  // 残高取得メソッド\n  getBalance(): number {\n    return this.balance;\n  }\n}\n\nconst account = new BankAccount("太郎", 1000);\naccount.deposit(500);\nconsole.log(account.getBalance());',
@@ -369,7 +434,7 @@ const course: LangCourse = {
         'パラメータプロパティ: constructor(private x: number) で宣言と代入を同時に',
       ],
       explanation:
-        'アクセス修飾子はカプセル化（Encapsulation）を実現します。balance を private にすることで、外部から直接変更できなくなり、deposit/withdraw メソッドを通じてのみ操作可能になります。パラメータプロパティは TypeScript の便利な糖衣構文で、constructor(private balance: number) は this.balance = balance を自動で行います。TypeScript の private はコンパイル時の制約（JavaScript に変換すると消える）で、ES2022 の #privateField は実行時にも強制されます。abstract クラス、implements interface、getter/setter (@property) もクラスの重要な機能です。',
+        'アクセス修飾子はカプセル化（Encapsulation）を実現します。balance を private にすることで、外部から直接変更できなくなり、deposit/withdraw メソッドを通じてのみ操作可能になります。パラメータプロパティは TypeScript の便利な糖衣構文で、constructor(private balance: number) は this.balance = balance を自動で行います。tsconfig.json の erasableSyntaxOnly を有効にすると、パラメータプロパティや Enum など、型の記述を取り除くだけでは動かない構文をエラーにできます。TypeScript の private はコンパイル時の制約（JavaScript に変換すると消える）で、ES2022 の #privateField は実行時にも強制されます。abstract クラス、implements interface、getter/setter (get / set) もクラスの重要な機能です。',
     },
     {
       id: 20,
@@ -398,14 +463,27 @@ const course: LangCourse = {
       description:
         'infer は Conditional Types 内で型の一部を「推論して抽出」するキーワードです。型のパターンマッチングを可能にし、関数の戻り値型（ReturnType<T>）、引数の型（Parameters<T>）、Promise のアンラップ（Awaited<T>）、配列の要素型の抽出などに使われます。TypeScript の標準ユーティリティ型の多くが infer で実装されており、高度な型操作には必須の概念です。',
       task: '関数型から戻り値の型を抽出する MyReturnType<T> と、Promise の中身を取り出す Unwrap<T> を定義して使用してください。',
-      initialCode: '// --- Lesson 21: infer ---\n// Conditional Types 内で型を推論して抽出する\n\n// 関数の戻り値型を抽出\ntype MyReturnType<T> = T extends (...args: unknown[]) => infer R ? R : never;\n\n// Promise の中身を抽出\ntype Unwrap<T> = T extends Promise<infer U> ? U : T;\n\n// テスト\ntype Fn = () => string;\ntype Result = MyReturnType<Fn>;\nconst a: Result = "hello";\n\ntype Promised = Promise<number>;\ntype Resolved = Unwrap<Promised>;\nconst b: Resolved = 42;\n\nconsole.log(a);\nconsole.log(b);',
-      solutionCode: '// --- Lesson 21: infer ---\n// Conditional Types 内で型を推論して抽出する\n\n// 関数の戻り値型を抽出\ntype MyReturnType<T> = T extends (...args: unknown[]) => infer R ? R : never;\n\n// Promise の中身を抽出\ntype Unwrap<T> = T extends Promise<infer U> ? U : T;\n\n// テスト\ntype Fn = () => string;\ntype Result = MyReturnType<Fn>;\nconst a: Result = "hello";\n\ntype Promised = Promise<number>;\ntype Resolved = Unwrap<Promised>;\nconst b: Resolved = 42;\n\nconsole.log(a);\nconsole.log(b);',
+      initialCode: `// --- Lesson 21: infer ---
+// Conditional Types 内で型を推論して抽出する
+
+// 関数の戻り値型を抽出
+type MyReturnType<T> = unknown;
+
+// Promise の中身を抽出
+type Unwrap<T> = unknown;
+
+// テスト: 取り出した型を使い、a に "hello"、b に 42 を入れる
+type Fn = () => string;
+
+type Promised = Promise<number>;
+`,
+      solutionCode: '// --- Lesson 21: infer ---\n// Conditional Types 内で型を推論して抽出する\n\n// 関数の戻り値型を抽出\ntype MyReturnType<T> = T extends (...args: any[]) => infer R ? R : never;\n\n// Promise の中身を抽出\ntype Unwrap<T> = T extends Promise<infer U> ? U : T;\n\n// テスト\ntype Fn = () => string;\ntype Result = MyReturnType<Fn>;\nconst a: Result = "hello";\n\ntype Promised = Promise<number>;\ntype Resolved = Unwrap<Promised>;\nconst b: Resolved = 42;\n\nconsole.log(a);\nconsole.log(b);',
       expectedOutput: 'hello\n42',
       hints: [
         'infer R で戻り値の型を R に「キャプチャ」します',
-        'T extends (...args: unknown[]) => infer R で関数パターンにマッチ',
+        'T extends (...args: any[]) => infer R で関数パターンにマッチ（unknown[] だと、引数を持つ関数がマッチせず never になる）',
         'T extends Promise<infer U> で Promise の中身を U に抽出',
-        'パターンにマッチしない場合は ? の後の分岐（never）になります',
+        'パターンにマッチしない場合は : の後の分岐（never）になります',
       ],
       explanation:
         'infer はパターンマッチの型版で、TypeScript の型システムの最も強力な機能の一つです。ReturnType<T>, Parameters<T>, ConstructorParameters<T>, InstanceType<T> はすべて infer で実装されています。応用例: 配列の要素型抽出 T extends (infer U)[] ? U : T、タプルの先頭 T extends [infer H, ...unknown[]] ? H : never、文字列のパース T extends `${infer A}.${infer B}` ? [A, B] : never。再帰的な infer: DeepUnwrap<T> = T extends Promise<infer U> ? DeepUnwrap<U> : T でネストされた Promise を完全にアンラップ可能。',
@@ -417,7 +495,28 @@ const course: LangCourse = {
       description:
         'テンプレートリテラル型は `${A}${B}` の形で文字列パターンの型を定義します。Union型と組み合わせると全パターンが自動生成される分配動作が起きます。Capitalize, Lowercase, Uppercase, Uncapitalize の組み込み型変換と組み合わせて、型安全なイベント名や API パースの型を構築できます。TypeScript 4.1 で導入されたこの機能は、型安全な文字列操作を可能にしました。',
       task: '"get" | "set" と "Name" | "Age" を組み合わせた Method 型を定義し、さらに "on" + Capitalize<イベント名> の型も定義してください。',
-      initialCode: '// --- Lesson 22: テンプレートリテラル型の応用 ---\n// 型レベルで文字列パターンを組み合わせる\n\ntype Verb = "get" | "set";\ntype Prop = "Name" | "Age";\n\n// getter/setter メソッド名の型を生成\ntype Methods = `${Verb}${Prop}`;\n\nconst m1: Methods = "getName";\nconst m2: Methods = "setAge";\n\n// イベントハンドラ名の型\ntype EventName = "click" | "focus" | "blur";\ntype Handler = `on${Capitalize<EventName>}`;\n\nconst h: Handler = "onClick";\n\nconsole.log(m1);\nconsole.log(m2);\nconsole.log(h);',
+      initialCode: `// --- Lesson 22: テンプレートリテラル型の応用 ---
+// 型レベルで文字列パターンを組み合わせる
+
+type Verb = "get" | "set";
+type Prop = "Name" | "Age";
+
+// getter/setter メソッド名の型を生成
+type Methods = unknown;
+
+const m1: Methods = "";
+const m2: Methods = "";
+
+// イベントハンドラ名の型
+type EventName = "click" | "focus" | "blur";
+type Handler = unknown;
+
+const h: Handler = "";
+
+console.log(m1); // getName
+console.log(m2); // setAge
+console.log(h);  // onClick
+`,
       solutionCode: '// --- Lesson 22: テンプレートリテラル型の応用 ---\n// 型レベルで文字列パターンを組み合わせる\n\ntype Verb = "get" | "set";\ntype Prop = "Name" | "Age";\n\n// getter/setter メソッド名の型を生成\ntype Methods = `${Verb}${Prop}`;\n\nconst m1: Methods = "getName";\nconst m2: Methods = "setAge";\n\n// イベントハンドラ名の型\ntype EventName = "click" | "focus" | "blur";\ntype Handler = `on${Capitalize<EventName>}`;\n\nconst h: Handler = "onClick";\n\nconsole.log(m1);\nconsole.log(m2);\nconsole.log(h);',
       expectedOutput: 'getName\nsetAge\nonClick',
       hints: [
@@ -473,7 +572,7 @@ const course: LangCourse = {
       difficulty: 'advanced',
       description:
         '.d.ts ファイルは型情報だけを記述した宣言ファイルです。JavaScript ライブラリに型を付けるために使われ、DefinitelyTyped (@types/xxx) は世界最大の型定義リポジトリです。declare キーワードで外部の変数や関数の型を宣言し、declare module で既存モジュールの型を拡張（モジュール拡張）できます。declare global でグローバルスコープの型を拡張することも可能です。',
-      task: '.d.ts の概念を理解するため、ExtendedString interface でString型にisEmail()メソッドを「型レベルで追加する」概念を学び、通常の実装で同等の関数を出力してください。',
+      task: '.d.ts の概念を理解するため、declare global の interface String で isEmail() メソッドを「型レベルで追加する」概念を学び、通常の関数として実装した isEmail の結果を出力してください。',
       initialCode: '// --- Lesson 25: 宣言ファイルと型拡張 ---\n// .d.ts で型情報を定義、declare で型を拡張\n\n// 概念: declare global で String を拡張する場合\n// declare global {\n//   interface String {\n//     isEmail(): boolean;\n//   }\n// }\n\n// 通常の関数として実装\nfunction isEmail(str: string): boolean {\n  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(str);\n}\n\nconsole.log(isEmail("user@example.com"));\nconsole.log(isEmail("invalid-email"));',
       solutionCode: '// --- Lesson 25: 宣言ファイルと型拡張 ---\n// .d.ts で型情報を定義、declare で型を拡張\n\nfunction isEmail(str: string): boolean {\n  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(str);\n}\n\nconsole.log(isEmail("user@example.com"));\nconsole.log(isEmail("invalid-email"));',
       expectedOutput: 'true\nfalse',
@@ -491,19 +590,19 @@ const course: LangCourse = {
       title: 'デコレータパターン',
       difficulty: 'advanced',
       description:
-        'デコレータはクラスやメソッドにメタデータや振る舞いを追加する構文です。TC39 Stage 3 のデコレータ提案が TypeScript 5.0 で正式サポートされました。NestJS, Angular など主要フレームワークがデコレータを活用しています。高階関数による関数のラッピングは、デコレータの本質的な概念で、ログ、キャッシュ、認証、バリデーションなどの横断的関心事に使われます。',
-      task: 'メソッドの実行前後にログを出力する withLog 高階関数と、実行時間を計測する withTiming 高階関数を作成し、それぞれ適用して出力してください。',
-      initialCode: '// --- Lesson 26: デコレータパターン ---\n// 高階関数で関数の振る舞いを拡張する\n\n// ログデコレータ\nfunction withLog<T extends (...args: unknown[]) => unknown>(fn: T, name: string) {\n  return function(...args: unknown[]) {\n    console.log(`[LOG] Calling ${name}`);\n    const result = fn(...args);\n    console.log(`[LOG] ${name} returned: ${result}`);\n    return result;\n  };\n}\n\nfunction add(a: number, b: number): number {\n  return a + b;\n}\n\nconst loggedAdd = withLog(add, "add");\nloggedAdd(3, 5);',
-      solutionCode: '// --- Lesson 26: デコレータパターン ---\n// 高階関数で関数の振る舞いを拡張する\n\n// ログデコレータ\nfunction withLog<T extends (...args: unknown[]) => unknown>(fn: T, name: string) {\n  return function(...args: unknown[]) {\n    console.log(`[LOG] Calling ${name}`);\n    const result = fn(...args);\n    console.log(`[LOG] ${name} returned: ${result}`);\n    return result;\n  };\n}\n\nfunction add(a: number, b: number): number {\n  return a + b;\n}\n\nconst loggedAdd = withLog(add, "add");\nloggedAdd(3, 5);',
-      expectedOutput: '[LOG] Calling add\n[LOG] add returned: 8',
+        'デコレータはクラスやメソッドにメタデータや振る舞いを追加する構文です。TypeScript 5.0 は、TC39 で標準化が進むデコレータ提案をサポートしました。この提案は2026年5月に Stage 3 から Stage 2.7 へ戻され、ECMAScript 標準にはまだ入っていません。NestJS, Angular など主要フレームワークがデコレータを活用しています。高階関数による関数のラッピングは、デコレータの本質的な概念で、ログ、キャッシュ、認証、バリデーションなどの横断的関心事に使われます。',
+      task: 'メソッドの実行前後にログを出力する withLog 高階関数と、実行時間を計測する withTiming 高階関数を作成し、それぞれ適用して出力してください。withTiming は、かかった時間が1秒未満なら「[TIME] add: 1秒未満」と出力します。',
+      initialCode: '// --- Lesson 26: デコレータパターン ---\n// 高階関数で関数の振る舞いを拡張する\n\n// ログデコレータ\n// A は引数の型、R は戻り値の型\nfunction withLog<A extends unknown[], R>(fn: (...args: A) => R, name: string) {\n  return function(...args: A): R {\n    console.log(`[LOG] Calling ${name}`);\n    const result = fn(...args);\n    console.log(`[LOG] ${name} returned: ${result}`);\n    return result;\n  };\n}\n\n// 実行時間を計測するデコレータ\nfunction withTiming<A extends unknown[], R>(fn: (...args: A) => R, name: string) {\n  return function(...args: A): R {\n    // ここに処理を書く\n    // performance.now() の差で経過時間（ミリ秒）を求める\n    // 1000 未満なら "1秒未満"、それ以外は "1秒以上" を出力\n  };\n}\n\nfunction add(a: number, b: number): number {\n  return a + b;\n}\n\nconst loggedAdd = withLog(add, "add");\nloggedAdd(3, 5);\n\nconst timedAdd = withTiming(add, "add");\ntimedAdd(3, 5);',
+      solutionCode: '// --- Lesson 26: デコレータパターン ---\n// 高階関数で関数の振る舞いを拡張する\n\n// ログデコレータ\n// A は引数の型、R は戻り値の型\nfunction withLog<A extends unknown[], R>(fn: (...args: A) => R, name: string) {\n  return function(...args: A): R {\n    console.log(`[LOG] Calling ${name}`);\n    const result = fn(...args);\n    console.log(`[LOG] ${name} returned: ${result}`);\n    return result;\n  };\n}\n\n// 実行時間を計測するデコレータ\nfunction withTiming<A extends unknown[], R>(fn: (...args: A) => R, name: string) {\n  return function(...args: A): R {\n    const start = performance.now();\n    const result = fn(...args);\n    const elapsed = performance.now() - start;\n    // ミリ秒の値は実行のたびに変わるため、1秒未満かどうかを出力\n    console.log(`[TIME] ${name}: ${elapsed < 1000 ? "1秒未満" : "1秒以上"}`);\n    return result;\n  };\n}\n\nfunction add(a: number, b: number): number {\n  return a + b;\n}\n\nconst loggedAdd = withLog(add, "add");\nloggedAdd(3, 5);\n\nconst timedAdd = withTiming(add, "add");\ntimedAdd(3, 5);',
+      expectedOutput: '[LOG] Calling add\n[LOG] add returned: 8\n[TIME] add: 1秒未満',
       hints: [
         '高階関数: 関数を受け取り、拡張した関数を返す',
-        'fn(...args) で元の関数を実行し結果を取得',
+        'fn(...args) で元の関数を実行し、前後の performance.now() の差で時間を計測',
         '@decorator 構文はこの概念のシンタックスシュガー',
-        'TypeScript 5.0 以降の新デコレータは ECMAScript 標準に準拠',
+        'TypeScript 5.0 以降の新デコレータは TC39 の提案（Stage 2.7）に沿った仕様',
       ],
       explanation:
-        'デコレータは AOP（アスペクト指向プログラミング）をTypeScript で実現する手段です。高階関数パターン: 関数を受け取り、前後に処理を追加した新しい関数を返します。@decorator 構文はこのパターンのシンタックスシュガーです。TypeScript 5.0 の新デコレータは ECMAScript 標準に準拠しており、旧 experimentalDecorators とは仕様が異なります。NestJS は @Controller, @Get, @Injectable などのデコレータでDIとルーティングを実現。Angular も @Component, @Service でデコレータを多用しています。',
+        'デコレータは AOP（アスペクト指向プログラミング）をTypeScript で実現する手段です。高階関数パターン: 関数を受け取り、前後に処理を追加した新しい関数を返します。@decorator 構文はこのパターンのシンタックスシュガーです。TypeScript 5.0 の新デコレータは TC39 の提案（Stage 2.7）に沿っており、旧 experimentalDecorators とは仕様が異なります。NestJS は @Controller, @Get, @Injectable などのデコレータでDIとルーティングを実現。Angular も @Component, @Service でデコレータを多用しています。',
     },
     {
       id: 27,
@@ -512,7 +611,33 @@ const course: LangCourse = {
       description:
         '再帰型は自身を参照する型定義で、ツリー構造、ネストされたオブジェクト、JSON などの再帰的なデータ構造を表現します。TypeScript では interface と type alias の両方で再帰型を定義できます。JSON型の定義は再帰型の典型的な例です。型の深さに制限はありますが、実用上問題になることは稀です。',
       task: 'JSON の全型を表現する JsonValue 再帰型と、ネストされたファイルシステムを表す FileNode 再帰型を定義してください。',
-      initialCode: '// --- Lesson 27: 再帰型 ---\n// 自身を参照する型でツリー構造を表現\n\n// JSON の全型を再帰的に定義\ntype JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };\n\n// ファイルシステムの再帰型\ninterface FileNode {\n  name: string;\n  children: FileNode[];\n}\n\n// テスト: JSON\nconst data: JsonValue = {\n  name: "Alice",\n  scores: [90, 85, 92],\n  active: true,\n};\nconsole.log(typeof data);\n\n// テスト: ファイルツリー\nconst root: FileNode = {\n  name: "src",\n  children: [\n    { name: "index.ts", children: [] },\n    { name: "utils", children: [\n      { name: "helper.ts", children: [] },\n    ]},\n  ],\n};\nconsole.log(root.name);\nconsole.log(root.children.length);',
+      initialCode: `// --- Lesson 27: 再帰型 ---
+// 自身を参照する型でツリー構造を表現
+
+// JSON の全型を再帰的に定義
+type JsonValue = unknown;
+
+// ファイルシステムの再帰型
+interface FileNode {
+  name: string;
+  // 子の一覧 children を定義
+}
+
+// テスト: JSON
+const data: JsonValue = {
+  name: "Alice",
+  scores: [90, 85, 92],
+  active: true,
+};
+console.log(typeof data);
+
+// テスト: ファイルツリー（src の下に index.ts と、helper.ts が入った utils を置く）
+const root: FileNode = {
+  name: "src",
+};
+console.log(root.name);
+console.log(root.children.length);
+`,
       solutionCode: '// --- Lesson 27: 再帰型 ---\n// 自身を参照する型でツリー構造を表現\n\n// JSON の全型を再帰的に定義\ntype JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };\n\n// ファイルシステムの再帰型\ninterface FileNode {\n  name: string;\n  children: FileNode[];\n}\n\n// テスト: JSON\nconst data: JsonValue = {\n  name: "Alice",\n  scores: [90, 85, 92],\n  active: true,\n};\nconsole.log(typeof data);\n\n// テスト: ファイルツリー\nconst root: FileNode = {\n  name: "src",\n  children: [\n    { name: "index.ts", children: [] },\n    { name: "utils", children: [\n      { name: "helper.ts", children: [] },\n    ]},\n  ],\n};\nconsole.log(root.name);\nconsole.log(root.children.length);',
       expectedOutput: 'object\nsrc\n2',
       hints: [
@@ -522,7 +647,7 @@ const course: LangCourse = {
         'LinkedList, BinaryTree, AST なども再帰型で表現可能',
       ],
       explanation:
-        '再帰型はツリー構造（ファイルシステム、DOM、AST、JSON）の型定義に不可欠です。JsonValue 型は JSON.parse() の戻り値として使え、any より型安全です。interface と type alias のどちらでも再帰型を定義できますが、相互参照が必要な場合は interface が便利です。応用例: LinkedList<T> = { value: T; next: LinkedList<T> | null }、BinaryTree<T> = { value: T; left: BinaryTree<T> | null; right: BinaryTree<T> | null }。型の再帰深度に制限はありますが（TS は約 50 レベル）、実用上問題になることは稀です。',
+        '再帰型はツリー構造（ファイルシステム、DOM、AST、JSON）の型定義に不可欠です。JsonValue 型は JSON.parse() の戻り値として使え、any より型安全です。interface と type alias のどちらでも再帰型を定義できますが、相互参照が必要な場合は interface が便利です。応用例: LinkedList<T> = { value: T; next: LinkedList<T> | null }、BinaryTree<T> = { value: T; left: BinaryTree<T> | null; right: BinaryTree<T> | null }。型の再帰深度に制限はありますが（条件付き型などの展開は100段階、末尾再帰の条件付き型は1000回まで）、実用上問題になることは稀です。',
     },
     {
       id: 28,
@@ -531,7 +656,25 @@ const course: LangCourse = {
       description:
         '高度な型操作として、Conditional Types と infer、可変長タプルを組み合わせたパターンマッチングがあります。タプルの先頭/末尾の抽出、配列の要素型取得、関数の引数解析など、型レベルの「データ操作」が可能です。Type Challenges（型パズル問題集）でこれらのテクニックを練習すると、TypeScript の型システムへの理解が深まります。',
       task: '配列の最初の要素型を取得する Head<T> と最後の要素型を取得する Last<T> を定義して使用してください。',
-      initialCode: '// --- Lesson 28: パターンマッチング型 ---\n// infer + 可変長タプルで型を分解する\n\n// 配列の最初の要素の型\ntype Head<T extends unknown[]> = T extends [infer First, ...unknown[]] ? First : never;\n\n// 配列の最後の要素の型\ntype Last<T extends unknown[]> = T extends [...unknown[], infer L] ? L : never;\n\n// テスト\ntype A = Head<[string, number, boolean]>;\nconst a: A = "hello";\n\ntype B = Last<[string, number, boolean]>;\nconst b: B = true;\n\nconsole.log(a);\nconsole.log(b);',
+      initialCode: `// --- Lesson 28: パターンマッチング型 ---
+// infer + 可変長タプルで型を分解する
+
+// 配列の最初の要素の型
+type Head<T extends unknown[]> = unknown;
+
+// 配列の最後の要素の型
+type Last<T extends unknown[]> = unknown;
+
+// テスト: 型 A と B に合う値を入れる
+type A = Head<[string, number, boolean]>;
+const a: A = undefined;
+
+type B = Last<[string, number, boolean]>;
+const b: B = undefined;
+
+console.log(a); // hello
+console.log(b); // true
+`,
       solutionCode: '// --- Lesson 28: パターンマッチング型 ---\n// infer + 可変長タプルで型を分解する\n\n// 配列の最初の要素の型\ntype Head<T extends unknown[]> = T extends [infer First, ...unknown[]] ? First : never;\n\n// 配列の最後の要素の型\ntype Last<T extends unknown[]> = T extends [...unknown[], infer L] ? L : never;\n\n// テスト\ntype A = Head<[string, number, boolean]>;\nconst a: A = "hello";\n\ntype B = Last<[string, number, boolean]>;\nconst b: B = true;\n\nconsole.log(a);\nconsole.log(b);',
       expectedOutput: 'hello\ntrue',
       hints: [
@@ -550,9 +693,9 @@ const course: LangCourse = {
       description:
         'Result 型パターン（成功/失敗を型で表現）は、throw/catch ではなく戻り値でエラーを返すアプローチです。Discriminated Union を使い、成功時は { ok: true; value: T }、失敗時は { ok: false; error: E } を返します。Rust の Result<T, E> や Haskell の Either に由来し、エラーハンドリングの漏れを型レベルで防止できます。neverthrow, ts-results ライブラリがこのパターンを実装しています。',
       task: 'Result<T, E> 型を定義し、安全な除算関数 safeDivide と JSON パース関数 safeJsonParse を実装してください。',
-      initialCode: '// --- Lesson 29: Result型パターン ---\n// 成功/失敗を戻り値の型で表現する\n\ntype Result<T, E = Error> =\n  | { ok: true; value: T }\n  | { ok: false; error: E };\n\n// 成功/失敗のヘルパー関数\nfunction ok<T>(value: T): Result<T, never> {\n  return { ok: true, value };\n}\nfunction err<E>(error: E): Result<never, E> {\n  return { ok: false, error };\n}\n\n// 安全な除算\nfunction safeDivide(a: number, b: number): Result<number, string> {\n  if (b === 0) return err("Division by zero");\n  return ok(a / b);\n}\n\n// テスト\nconst r1 = safeDivide(10, 3);\nif (r1.ok) console.log(r1.value.toFixed(2));\n\nconst r2 = safeDivide(10, 0);\nif (!r2.ok) console.log(r2.error);',
-      solutionCode: '// --- Lesson 29: Result型パターン ---\n// 成功/失敗を戻り値の型で表現する\n\ntype Result<T, E = Error> =\n  | { ok: true; value: T }\n  | { ok: false; error: E };\n\nfunction ok<T>(value: T): Result<T, never> {\n  return { ok: true, value };\n}\nfunction err<E>(error: E): Result<never, E> {\n  return { ok: false, error };\n}\n\nfunction safeDivide(a: number, b: number): Result<number, string> {\n  if (b === 0) return err("Division by zero");\n  return ok(a / b);\n}\n\nconst r1 = safeDivide(10, 3);\nif (r1.ok) console.log(r1.value.toFixed(2));\n\nconst r2 = safeDivide(10, 0);\nif (!r2.ok) console.log(r2.error);',
-      expectedOutput: '3.33\nDivision by zero',
+      initialCode: '// --- Lesson 29: Result型パターン ---\n// 成功/失敗を戻り値の型で表現する\n\ntype Result<T, E = Error> =\n  | { ok: true; value: T }\n  | { ok: false; error: E };\n\n// 成功/失敗のヘルパー関数\nfunction ok<T>(value: T): Result<T, never> {\n  return { ok: true, value };\n}\nfunction err<E>(error: E): Result<never, E> {\n  return { ok: false, error };\n}\n\n// 安全な除算\nfunction safeDivide(a: number, b: number): Result<number, string> {\n  if (b === 0) return err("Division by zero");\n  return ok(a / b);\n}\n\n// 安全な JSON パース（失敗時のエラーは "Invalid JSON"）\nfunction safeJsonParse(text: string): Result<unknown, string> {\n  // ここに処理を書く（JSON.parse を try/catch で囲む）\n}\n\n// テスト\nconst r1 = safeDivide(10, 3);\nif (r1.ok) console.log(r1.value.toFixed(2));\n\nconst r2 = safeDivide(10, 0);\nif (!r2.ok) console.log(r2.error);\n\nconst r3 = safeJsonParse(\'{"lang":"TypeScript"}\');\nif (r3.ok) console.log(JSON.stringify(r3.value));\n\nconst r4 = safeJsonParse("{ invalid }");\nif (!r4.ok) console.log(r4.error);',
+      solutionCode: '// --- Lesson 29: Result型パターン ---\n// 成功/失敗を戻り値の型で表現する\n\ntype Result<T, E = Error> =\n  | { ok: true; value: T }\n  | { ok: false; error: E };\n\nfunction ok<T>(value: T): Result<T, never> {\n  return { ok: true, value };\n}\nfunction err<E>(error: E): Result<never, E> {\n  return { ok: false, error };\n}\n\nfunction safeDivide(a: number, b: number): Result<number, string> {\n  if (b === 0) return err("Division by zero");\n  return ok(a / b);\n}\n\n// 安全な JSON パース（失敗時のエラーは "Invalid JSON"）\nfunction safeJsonParse(text: string): Result<unknown, string> {\n  try {\n    return ok(JSON.parse(text));\n  } catch {\n    return err("Invalid JSON");\n  }\n}\n\nconst r1 = safeDivide(10, 3);\nif (r1.ok) console.log(r1.value.toFixed(2));\n\nconst r2 = safeDivide(10, 0);\nif (!r2.ok) console.log(r2.error);\n\nconst r3 = safeJsonParse(\'{"lang":"TypeScript"}\');\nif (r3.ok) console.log(JSON.stringify(r3.value));\n\nconst r4 = safeJsonParse("{ invalid }");\nif (!r4.ok) console.log(r4.error);',
+      expectedOutput: '3.33\nDivision by zero\n{"lang":"TypeScript"}\nInvalid JSON',
       hints: [
         'ok() は { ok: true, value } を返すヘルパー',
         'err() は { ok: false, error } を返すヘルパー',
@@ -560,7 +703,7 @@ const course: LangCourse = {
         'throw/catch と違い、エラーが型に含まれるため無視できない',
       ],
       explanation:
-        'Result 型は関数型プログラミングの Either モナドに由来し、Rust の Result<T, E> と同じ概念です。throw/catch との違い: throw はエラーが型に現れないため「無視」が可能ですが、Result はエラーが戻り値の型に含まれるため、呼び出し側が必ず ok/err をチェックする必要があります。Discriminated Union なので、ok ブランチでは value、err ブランチでは error のみアクセス可能（型安全）。neverthrow, ts-results ライブラリは .map(), .flatMap(), .unwrapOr() などのメソッドチェーン API も提供しています。Error Boundaries（React）やグローバルエラーハンドラとの組み合わせも考慮すべきです。',
+        'Result 型は関数型プログラミングの Either モナドに由来し、Rust の Result<T, E> と同じ概念です。throw/catch との違い: throw はエラーが型に現れないため「無視」が可能ですが、Result はエラーが戻り値の型に含まれるため、呼び出し側が必ず ok/err をチェックする必要があります。Discriminated Union なので、ok ブランチでは value、err ブランチでは error のみアクセス可能（型安全）。neverthrow, ts-results ライブラリは .map(), .andThen(), .unwrapOr() などのメソッドチェーン API も提供しています。Error Boundaries（React）やグローバルエラーハンドラとの組み合わせも考慮すべきです。',
     },
     {
       id: 30,
@@ -579,7 +722,7 @@ const course: LangCourse = {
         'config.db.host = "x" はコンパイルエラー（readonly）',
       ],
       explanation:
-        'DeepReadonly は Mapped Types, Conditional Types, 再帰型の集大成です。ポイント: Function も object を extends するため、T[K] extends Function で除外しないとメソッドが壊れます。配列も考慮する場合: T[K] extends ReadonlyArray<infer U> ? ReadonlyArray<DeepReadonly<U>> : ... とします。実務では ts-essentials や type-fest が DeepReadonly, DeepPartial, DeepRequired などを提供しています。イミュータビリティは React の props や Redux の state でバグを防ぐための基本原則で、Immer ライブラリは DeepReadonly + producer パターンで安全な状態更新を提供しています。TypeScript の型システムはチューリング完全であり、理論上はどんな計算も型レベルで表現可能です。',
+        'DeepReadonly は Mapped Types, Conditional Types, 再帰型の集大成です。ポイント: Function も object を extends するため、T[K] extends Function で除外しないとメソッドが壊れます。配列も考慮する場合: T[K] extends ReadonlyArray<infer U> ? ReadonlyArray<DeepReadonly<U>> : ... とします。実務では ts-essentials が DeepReadonly, DeepPartial, DeepRequired を、type-fest が ReadonlyDeep, PartialDeep, RequiredDeep を提供しています。イミュータビリティは React の props や Redux の state でバグを防ぐための基本原則で、Immer ライブラリは、produce 関数の中で下書き（draft）を書き換えると新しい不変オブジェクトを返し、入れ子まで読み取り専用にする Immutable<T> 型も提供しています。TypeScript の型システムはチューリング完全であり、理論上はどんな計算も型レベルで表現可能です。',
     },
   ],
 };

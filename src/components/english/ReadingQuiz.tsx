@@ -6,6 +6,7 @@ import { readingPassages650 } from '@/data/english/reading-650';
 import { readingPassages800 } from '@/data/english/reading-800';
 import { readingPassages950 } from '@/data/english/reading-950';
 import { useEnglishProgress } from '@/hooks/useEnglishProgress';
+import { shuffleChoices } from '@/lib/shuffle-choices';
 import type { ReadingPassage, ToeicLevel } from '@/data/english/types';
 
 type ViewMode = 'list' | 'reading' | 'result';
@@ -27,16 +28,18 @@ export default function ReadingQuiz({ onBack }: { onBack: () => void }) {
   }), []);
 
   const passages = allPassages[level];
-  const passage = passages[passageIdx];
+  const [passage, setPassage] = useState<ReadingPassage>(passages[0]);
 
   const startPassage = useCallback((idx: number) => {
+    const next = passages[idx];
     setPassageIdx(idx);
+    setPassage({ ...next, questions: next.questions.map(q => shuffleChoices(q)) });
     setCurrentQ(0);
     setSelected(null);
     setShowAnswer(false);
     setAnswers([]);
     setViewMode('reading');
-  }, []);
+  }, [passages]);
 
   const handleSelect = useCallback((idx: number) => {
     if (showAnswer) return;
@@ -72,7 +75,7 @@ export default function ReadingQuiz({ onBack }: { onBack: () => void }) {
               </span>
               長文読解
             </h1>
-            <p className="text-slate-400 mb-6">レベル別50本の長文、各4〜5問付き</p>
+            <p className="text-slate-400 mb-6">3レベル合計50本の長文、各4〜5問付き</p>
 
             <div className="flex gap-2 mb-6">
               {([650, 800, 950] as ToeicLevel[]).map(lv => (

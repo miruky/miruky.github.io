@@ -99,6 +99,7 @@ export default function CertificationsSection() {
                 {style.label && (
                   <div className={`text-[10px] mt-1 ${style.text} opacity-70`}>
                     {style.label}
+                    {cert.note && `（${cert.note}）`}
                   </div>
                 )}
               </div>

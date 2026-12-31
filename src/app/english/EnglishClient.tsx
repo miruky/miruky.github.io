@@ -21,7 +21,7 @@ const sections = [
     id: 'vocab' as Mode,
     title: '単語マスター',
     sub: 'Vocabulary',
-    desc: 'TOEIC頻出1000単語を4択で学習',
+    desc: 'TOEIC頻出609語を4択で学習',
     color: 'from-cyan-500 to-blue-600',
     border: 'border-cyan-500/30',
     iconBg: 'from-accent-cyan/20 to-blue-500/20',
@@ -54,7 +54,7 @@ const sections = [
     id: 'reading' as Mode,
     title: '長文読解',
     sub: 'Reading Comprehension',
-    desc: '3レベル×50本の長文 + 各4〜5問',
+    desc: '3レベル合計50本の長文 + 各4〜5問',
     color: 'from-emerald-500 to-teal-600',
     border: 'border-emerald-500/30',
     iconBg: 'from-emerald-400/20 to-teal-500/20',
@@ -64,7 +64,7 @@ const sections = [
         <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z" /><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" />
       </svg>
     ),
-    questions: 50,
+    questions: 249,
   },
   {
     id: 'toeic-part5' as Mode,
@@ -87,7 +87,7 @@ const sections = [
     id: 'toeic-part6' as Mode,
     title: 'TOEIC Part 6',
     sub: 'Text Completion',
-    desc: '長文穴埋め問題 25セット',
+    desc: '長文穴埋め問題 25セット・各4問',
     color: 'from-rose-500 to-pink-600',
     border: 'border-rose-500/30',
     iconBg: 'from-rose-500/20 to-pink-500/20',
@@ -98,13 +98,13 @@ const sections = [
         <polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" />
       </svg>
     ),
-    questions: 25,
+    questions: 100,
   },
   {
     id: 'toeic-part7' as Mode,
     title: 'TOEIC Part 7',
     sub: 'Reading Comprehension',
-    desc: 'シングル・ダブル・トリプルパッセージ',
+    desc: 'シングル・ダブル・トリプルパッセージ 20セット',
     color: 'from-amber-500 to-yellow-600',
     border: 'border-amber-500/30',
     iconBg: 'from-amber-500/20 to-yellow-500/20',
@@ -114,7 +114,7 @@ const sections = [
         <rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />
       </svg>
     ),
-    questions: 20,
+    questions: 100,
   },
   {
     id: 'daily-challenge' as Mode,
@@ -226,8 +226,8 @@ export default function EnglishClient() {
                   <svg className="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
                 </div>
                 <div>
-                  <p className="text-white font-bold">{progress.vocab.mastered.length}語マスター</p>
-                  <p className="text-slate-500 text-xs">単語 / 1000</p>
+                  <p className="text-white font-bold">{progress.vocab.mastered.length}問マスター</p>
+                  <p className="text-slate-500 text-xs">単語問題 / 全1000問</p>
                 </div>
               </div>
               {progress.vocab.weak.length > 0 && (
@@ -238,7 +238,7 @@ export default function EnglishClient() {
                       <svg className="w-5 h-5 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
                     </div>
                     <div>
-                      <p className="text-orange-400 font-bold">{progress.vocab.weak.length}語</p>
+                      <p className="text-orange-400 font-bold">{progress.vocab.weak.length}問</p>
                       <p className="text-slate-500 text-xs">要復習</p>
                     </div>
                   </div>
@@ -309,12 +309,11 @@ export default function EnglishClient() {
               <p className="text-5xl font-black text-white">
                 {(() => {
                   const rate = totalCorrect / totalAnswered;
-                  const score = Math.round(50 + rate * 445);
-                  return Math.min(495, Math.max(50, score));
+                  return Math.round((5 + rate * 490) / 5) * 5;
                 })()}
                 <span className="text-lg text-slate-500 ml-1">/ 495</span>
               </p>
-              <p className="text-xs text-slate-500 mt-2">※ 回答数が増えるほど精度が上がります</p>
+              <p className="text-xs text-slate-500 mt-2">※ このサイトの正答率から出した目安です。TOEICの公式な換算とは異なります</p>
             </div>
           </motion.div>
         )}

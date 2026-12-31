@@ -23,7 +23,7 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 3,
         blankNumber: 3,
-        choices: ['provided', 'offering', 'catered', 'given'],
+        choices: ['provided', 'offering', 'attended', 'given'],
         answer: 0,
         explanation: '「Lunch will be provided」で「昼食が提供される」。受動態の文脈に合う。'
       },
@@ -173,7 +173,7 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 17,
         blankNumber: 1,
-        choices: ['discussing', 'to discuss', 'discussed', 'discuss'],
+        choices: ['discussing', 'discussion', 'discussed', 'discuss'],
         answer: 0,
         explanation: '「It was a pleasure + 動名詞」の形。「～することは喜びでした」。'
       },
@@ -214,7 +214,7 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 21,
         blankNumber: 1,
-        choices: ['unavailable', 'inaccessible', 'unresponsive', 'disconnected'],
+        choices: ['unavailable', 'unnecessary', 'unfamiliar', 'undecided'],
         answer: 0,
         explanation: '「servers will be unavailable」で「サーバーが利用不可になる」。ITの文脈で一般的。'
       },
@@ -240,7 +240,7 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 24,
         blankNumber: 4,
-        choices: ['complete', 'completed', 'completing', 'completion'],
+        choices: ['complete', 'completely', 'completing', 'completion'],
         answer: 0,
         explanation: '「after the upgrade is complete」で「アップグレードが完了した後」。補語として形容詞。'
       }
@@ -281,7 +281,7 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 28,
         blankNumber: 4,
-        choices: ['purchased', 'buying', 'sold', 'ordered'],
+        choices: ['purchased', 'buying', 'spent', 'ordering'],
         answer: 0,
         explanation: '「Tickets can be purchased online」で「チケットはオンラインで購入可能」。'
       }
@@ -303,9 +303,9 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 30,
         blankNumber: 2,
-        choices: ['participate', 'participating', 'participated', 'will have participated'],
+        choices: ['participate', 'participating', 'participates', 'to participate'],
         answer: 0,
-        explanation: '関係代名詞 who の後に動詞の原形が必要。主語は Employees（複数形）。'
+        explanation: '関係代名詞 who に続く動詞は先行詞 Employees（複数形）に合わせるため、現在形の participate が正解。'
       },
       {
         id: 31,
@@ -322,7 +322,7 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 32,
         blankNumber: 4,
-        choices: ['opens', 'will open', 'opened', 'has opened'],
+        choices: ['opens', 'opening', 'opened', 'has opened'],
         answer: 0,
         explanation: '未来の特定日を示すので現在形（確定した予定）が適切。'
       }
@@ -337,7 +337,7 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 33,
         blankNumber: 1,
-        choices: ['expire', 'end', 'terminate', 'close'],
+        choices: ['expire', 'expel', 'exceed', 'extend'],
         answer: 0,
         explanation: '「lease will expire」で「リースが期限切れになる」。契約の文脈で一般的。'
       },
@@ -404,7 +404,7 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 40,
         blankNumber: 4,
-        choices: ['encouraged', 'required', 'demanded', 'insisted'],
+        choices: ['encouraged', 'discouraged', 'demanded', 'insisted'],
         answer: 0,
         explanation: '「early registration is encouraged」で「早めの登録をお勧めします」。'
       }
@@ -467,7 +467,7 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 46,
         blankNumber: 2,
-        choices: ['arrive', 'be arriving', 'have arrived', 'be arrived'],
+        choices: ['arrive', 'arriving', 'have arrived', 'be arrived'],
         answer: 0,
         explanation: '「should arrive」で「届くはずです」。should + 原形。'
       },
@@ -475,13 +475,13 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
         id: 47,
         blankNumber: 3,
         choices: [
-          'A prepaid return label has been included in case you wish to send back the original packaging.',
+          'To apologize for the mistake, we have also added a $20 credit to your account.',
           'NovaTech has been in business since 2012.',
           'Express delivery is our fastest shipping option.',
           'Ms. Parker is a loyal customer.'
         ],
         answer: 0,
-        explanation: '返品手続きに関する追加情報を提供する文が文脈に合う。'
+        explanation: '発送ミスのお詫びとして追加の対応を伝える文が文脈に合う。'
       },
       {
         id: 48,
@@ -583,14 +583,14 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 57,
         blankNumber: 1,
-        choices: ['Keynote', 'Primary', 'Chief', 'Main'],
+        choices: ['Keynote', 'Primarily', 'Chiefly', 'Mainly'],
         answer: 0,
         explanation: '「Keynote speakers」で「基調講演者」。カンファレンスの文脈で標準的。'
       },
       {
         id: 58,
         blankNumber: 2,
-        choices: ['discounted', 'discount', 'discounting', 'discounts'],
+        choices: ['discounted', 'discountable', 'discounting', 'discounts'],
         answer: 0,
         explanation: '名詞 rate を修飾する形容詞（過去分詞）。「discounted rate」で「割引料金」。'
       },
@@ -706,7 +706,7 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 69,
         blankNumber: 1,
-        choices: ['operating', 'operation', 'operate', 'operated'],
+        choices: ['operating', 'operates', 'operate', 'operated'],
         answer: 0,
         explanation: '名詞 procedures を修飾する形容詞的な現在分詞。「operating procedures」で「作業手順」。'
       },
@@ -773,7 +773,7 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 76,
         blankNumber: 4,
-        choices: ['thank', 'appreciate', 'congratulate', 'praise'],
+        choices: ['thank', 'appreciate', 'express', 'apologize'],
         answer: 0,
         explanation: '「thank David for his contributions」で「貢献に感謝する」。'
       }
@@ -788,14 +788,14 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 77,
         blankNumber: 1,
-        choices: ['close', 'end', 'finish', 'completion'],
+        choices: ['close', 'stop', 'finish', 'completion'],
         answer: 0,
         explanation: '「by close of business」で「営業終了時までに」。ビジネスの定型表現。'
       },
       {
         id: 78,
         blankNumber: 2,
-        choices: ['efficiency', 'efficient', 'efficiently', 'efficiencies'],
+        choices: ['efficiency', 'efficient', 'efficiently', 'more efficient'],
         answer: 0,
         explanation: '動詞 improve の目的語として名詞が必要。「improve efficiency」で「効率を向上させる」。'
       },
@@ -814,7 +814,7 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 80,
         blankNumber: 4,
-        choices: ['difficulties', 'hardships', 'obstacles', 'barriers'],
+        choices: ['difficulties', 'facilities', 'varieties', 'quantities'],
         answer: 0,
         explanation: '「encounter difficulties」で「困難に遭遇する」。技術サポートの文脈で適切。'
       }
@@ -877,7 +877,7 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 86,
         blankNumber: 2,
-        choices: ['destinations', 'directions', 'locations', 'positions'],
+        choices: ['destinations', 'directions', 'expeditions', 'positions'],
         answer: 0,
         explanation: '配送先を表す「destinations」。shipping の文脈で適切。'
       },
@@ -896,7 +896,7 @@ export const toeicPart6Questions: ToeicPart6Set[] = [
       {
         id: 88,
         blankNumber: 4,
-        choices: ['FAQ', 'news', 'contact', 'about'],
+        choices: ['FAQ', 'careers', 'login', 'photo gallery'],
         answer: 0,
         explanation: '配送ポリシーの詳細は FAQ（よくある質問）セクションに掲載されるのが一般的。'
       }

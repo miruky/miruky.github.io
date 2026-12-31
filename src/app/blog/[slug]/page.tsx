@@ -16,10 +16,10 @@ export async function generateMetadata({
 }) {
   const post = await getPostData(params.slug);
   if (!post) {
-    return { title: 'Not Found | mirukyのIT備忘録' };
+    return { title: 'Not Found' };
   }
   return {
-    title: `${post.title} | mirukyのIT備忘録`,
+    title: post.title,
     description: post.description || post.excerpt || '',
     openGraph: {
       title: post.title,

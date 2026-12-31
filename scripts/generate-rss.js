@@ -30,7 +30,7 @@ function generateRss() {
         slug,
         title: data.title || slug,
         date: data.date || '',
-        description: data.description || '',
+        description: data.description || data.excerpt || '',
         tags: data.tags || [],
         content: content.slice(0, 500), // excerpt
       };

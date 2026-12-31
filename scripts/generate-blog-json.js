@@ -21,7 +21,7 @@ if (fs.existsSync(postsDir)) {
       title: data.title || slug,
       date: data.date || '',
       tags: data.tags || [],
-      description: data.description || '',
+      description: data.description || data.excerpt || '',
     };
   });
   posts.sort((a, b) => (a.date < b.date ? 1 : -1));

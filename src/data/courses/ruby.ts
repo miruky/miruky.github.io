@@ -49,7 +49,7 @@ const course: LangCourse = {
         '変数名はスネークケース（is_valid, user_name）が慣例です',
       ],
       explanation:
-        'Ruby の文字列補間は + による文字列結合よりも読みやすく効率的です。シングルクォートの文字列ではエスケープシーケンス（\\n など一部を除く）と文字列補間が無効になるため、使い分けが重要です。Ruby の変数にはローカル変数（小文字始まり）、インスタンス変数（@name）、クラス変数（@@count）、グローバル変数（$debug）の4種類があり、スコープが異なります。定数は大文字始まり（MAX_SIZE, PI）で、再代入すると警告が出ますがエラーにはなりません。freeze メソッドでオブジェクトを凍結すると変更不可になります。Ruby 3.0 以降、# frozen_string_literal: true マジックコメントでファイル内の全文字列を自動的に freeze できます。',
+        'Ruby の文字列補間は + による文字列結合よりも読みやすく効率的です。シングルクォートの文字列ではエスケープシーケンス（\\n など一部を除く）と文字列補間が無効になるため、使い分けが重要です。Ruby の変数にはローカル変数（小文字始まり）、インスタンス変数（@name）、クラス変数（@@count）、グローバル変数（$debug）の4種類があり、スコープが異なります。定数は大文字始まり（MAX_SIZE, PI）で、再代入すると警告が出ますがエラーにはなりません。freeze メソッドでオブジェクトを凍結すると変更不可になります。Ruby 2.3 以降、# frozen_string_literal: true マジックコメントでファイル内の文字列リテラルを自動的に freeze できます。',
     },
     {
       id: 3,
@@ -239,7 +239,7 @@ const course: LangCourse = {
         'attr_reader は読み取り専用、attr_writer は書き込み専用です',
       ],
       explanation:
-        'Ruby のクラスは Class クラスのインスタンスであり、クラス自体もオブジェクトです。@name はインスタンス変数で、オブジェクトごとに異なる値を持ちます。@@count はクラス変数でクラスとそのサブクラスで共有されますが、予期しない動作が起きやすいため使用は推奨されません。attr_accessor :name は def name; @name; end と def name=(val); @name = val; end の2つのメソッドを自動生成します。Ruby では private はキーワードであり、以降に定義されるメソッドがすべて private になります。メソッドの可視性は private, protected, public の3段階で、protected は同じクラスのインスタンス間でアクセス可能です。self は現在のオブジェクトを参照し、クラスメソッドは def self.method_name で定義します。',
+        'Ruby のクラスは Class クラスのインスタンスであり、クラス自体もオブジェクトです。@name はインスタンス変数で、オブジェクトごとに異なる値を持ちます。@@count はクラス変数でクラスとそのサブクラスで共有されますが、予期しない動作が起きやすいため使用は推奨されません。attr_accessor :name は def name; @name; end と def name=(val); @name = val; end の2つのメソッドを自動生成します。Ruby の private はキーワードに見えますが Module のメソッドで、引数なしで呼ぶと以降に定義されるメソッドがすべて private になります。メソッドの可視性は private, protected, public の3段階で、protected は同じクラスのインスタンス間でアクセス可能です。self は現在のオブジェクトを参照し、クラスメソッドは def self.method_name で定義します。',
     },
     {
       id: 12,
@@ -341,10 +341,10 @@ const course: LangCourse = {
         'Point = Struct.new(:x, :y) で属性付きクラスを自動生成します',
         'point.x, point.y でアクセサ経由のアクセスが可能です',
         'Struct は ==, to_s, each, [] がすべて自動定義されます',
-        'keyword_init: true で Point.new(x: 3, y: 4) のように呼べます',
+        'Ruby 3.2 以降は Point.new(x: 3, y: 4) のようにキーワード引数でも呼べます',
       ],
       explanation:
-        'Struct は内部的にクラスを動的に生成するファクトリメソッドです。生成されたクラスは Class のサブクラスで、attr_accessor, ==, eql?, hash, to_s, inspect, each, [], []= が自動的に定義されます。Struct.new(:x, :y, keyword_init: true) とすると Point.new(x: 3, y: 4) のようにキーワード引数で初期化できます。ブロックで追加メソッドも定義可能: Point = Struct.new(:x, :y) { def distance; Math.sqrt(x**2 + y**2); end }。Ruby 3.2 の Data クラスは Struct と似ていますがイミュータブル（setter なし）で、値オブジェクトとしての使用に特化しています。Struct は一時的なデータ構造やテスト用のスタブオブジェクトにも便利です。',
+        'Struct.new は内部的にクラスを動的に生成するファクトリメソッドです。生成されたクラスは Struct のサブクラスで、attr_accessor, ==, eql?, hash, to_s, inspect, each, [], []= が自動的に定義されます。Ruby 3.2 以降は、そのまま Point.new(x: 3, y: 4) のようにキーワード引数でも初期化できます。Struct.new(:x, :y, keyword_init: true) とすると、キーワード引数だけを受け付けるクラスになります。ブロックで追加メソッドも定義可能: Point = Struct.new(:x, :y) { def distance; Math.sqrt(x**2 + y**2); end }。Ruby 3.2 の Data クラスは Struct と似ていますがイミュータブル（setter なし）で、値オブジェクトとしての使用に特化しています。Struct は一時的なデータ構造やテスト用のスタブオブジェクトにも便利です。',
     },
     {
       id: 17,
@@ -481,25 +481,25 @@ const course: LangCourse = {
         'Ractor は Ruby 3.0 で導入された並行処理の新しいプリミティブで、GVL（Global VM Lock）を超えた真の並列実行を実現します。各 Ractor は独立したメモリ空間を持ち、メッセージパッシングでデータを共有します。Erlang/Elixir の Actor モデルに影響を受けており、共有メモリの問題（レースコンディション、デッドロック）を設計レベルで回避します。freeze 済みの不変オブジェクトのみが Ractor 間で直接共有可能です。',
       task: 'Ractor のコンセプトを Thread で代替しシミュレーションしてください。',
       initialCode:
-        '# Ractor のシミュレーション（Thread で代替）\n# 実際の Ractor: r = Ractor.new { 2 + 3 }; puts r.take\n\nresult = nil\nt = Thread.new { result = 2 + 3 }\nt.join\nputs result',
+        '# Ractor のシミュレーション（Thread で代替）\n# 実際の Ractor: r = Ractor.new { 2 + 3 }; puts r.value\n\nresult = nil\nt = Thread.new { result = 2 + 3 }\nt.join\nputs result',
       solutionCode:
         '# Ractor は Actor モデルベースの並行処理\n# Thread でシミュレーション\nresult = nil\nt = Thread.new { result = 2 + 3 }\nt.join  # スレッドの完了を待機\nputs result',
       expectedOutput: '5',
       hints: [
         'Thread.new { ... } で新しいスレッドを作成します',
         '.join でスレッドの完了を待ちます',
-        '実際の Ractor: r = Ractor.new { 2 + 3 }; r.take で結果取得',
-        'Ractor はメッセージパッシング: r.send(value) / Ractor.receive',
+        '実際の Ractor: r = Ractor.new { 2 + 3 }; r.value で結果取得（Ruby 4.0 以降）',
+        'Ractor はメッセージパッシング: r.send(value) / Ractor.receive（Ruby 4.0 以降は Ractor::Port も使えます）',
       ],
       explanation:
-        'Ractor は Erlang/Elixir の Actor モデルに影響を受けた並行処理の仕組みです。各 Ractor は独立したメモリ空間を持ち、send/take でメッセージをやり取りします。共有可能な（shareable）オブジェクトは freeze 済みの不変オブジェクト、Ractor, Integer, Symbol などに限定されます。MRI Ruby の GVL により Thread は CPU バウンドな処理では並列実行されませんが、Ractor は各 Ractor が独自の GVL を持つため真の並列実行が可能です。ただし Ruby 3.x 時点ではまだ実験的な機能であり、一部の制限があります。大量のデータ処理やCPU集約的な計算で Ractor を使うとマルチコアの恩恵を受けられます。将来的に Ruby の並行処理モデルの中心になることが期待されています。',
+        'Ractor は Erlang/Elixir の Actor モデルに影響を受けた並行処理の仕組みです。各 Ractor は独立したメモリ空間を持ち、send と receive でメッセージをやり取りします。Ruby 4.0 以降は、ブロックの戻り値を r.value で受け取り、途中の値は Ractor::Port で送ります。共有可能な（shareable）オブジェクトは freeze 済みの不変オブジェクト、Ractor, Integer, Symbol などに限定されます。MRI Ruby の GVL により Thread は CPU バウンドな処理では並列実行されませんが、Ractor は各 Ractor が独自の GVL を持つため真の並列実行が可能です。ただし Ruby 4.1 時点でも実験的な機能であり、一部の制限があります。大量のデータ処理やCPU集約的な計算で Ractor を使うとマルチコアの恩恵を受けられます。将来的に Ruby の並行処理モデルの中心になることが期待されています。',
     },
     {
       id: 24,
       title: 'define_method による動的メソッド定義',
       difficulty: 'advanced',
       description:
-        'define_method はプログラム実行時にメソッドを動的に定義できるメタプログラミングの核心メソッドです。method_missing よりもデメリットが少なく、定義されたメソッドは respond_to? に応答し、method(:name) で取得でき、通常のメソッドと同じようにデバッグ可能です。ActiveRecord の動的ファインダー（find_by_name 等）や attr_accessor の内部実装はこの仕組みを使っています。ブロック内からクロージャとして外側の変数にアクセスできる点も重要な特徴です。',
+        'define_method はプログラム実行時にメソッドを動的に定義できるメタプログラミングの核心メソッドです。method_missing よりもデメリットが少なく、定義されたメソッドは respond_to? に応答し、method(:name) で取得でき、通常のメソッドと同じようにデバッグ可能です。ActiveRecord の scope や enum が用意するメソッドは、この仕組みで定義されています。ブロック内からクロージャとして外側の変数にアクセスできる点も重要な特徴です。',
       task: '[:hello, :bye] から say_hello, say_bye メソッドを動的に定義してください。',
       initialCode:
         'class Greeter\n  # 配列の各要素からメソッドを動的に定義\n  [:hello, :bye].each do |word|\n    # define_method で "say_#{word}" メソッドを定義\n    \n  end\nend\n\ng = Greeter.new\ng.say_hello\ng.say_bye',
@@ -513,7 +513,7 @@ const course: LangCourse = {
         'define_method はクラス定義内（クラスのコンテキスト）で使えます',
       ],
       explanation:
-        'define_method は Class や Module のプライベートメソッドで、クラス本体またはclass_eval/module_eval内で使用します。ブロックが Proc として保存されるため、外側の変数（ここでは word）をクロージャでキャプチャできます。ActiveRecord の動的ファインダー、Rails の has_many マクロ、attr_accessor の内部実装はすべて define_method を活用しています。method_missing と比較して、定義されたメソッドは methods, respond_to?, method(:name) で正常に認識されるため、デバッグやイントロスペクションが容易です。send(:say_hello) で動的にメソッドを呼び出すことも可能です。大量のメソッドを define_method で定義する場合、method_missing + define_method のキャッシュパターンも使われます。',
+        'define_method は Module のメソッドで、クラス本体またはclass_eval/module_eval内で使用します。Ruby 2.5 以降は public なので、Greeter.define_method(:name) { ... } のようにクラスの外からも呼べます。ブロックが Proc として保存されるため、外側の変数（ここでは word）をクロージャでキャプチャできます。ActiveRecord の scope や enum が用意するメソッドは define_method で定義されています。attr_accessor も実行時にメソッドを作りますが、こちらは Ruby 本体に組み込まれた専用の実装です。method_missing と比較して、定義されたメソッドは methods, respond_to?, method(:name) で正常に認識されるため、デバッグやイントロスペクションが容易です。send(:say_hello) で動的にメソッドを呼び出すことも可能です。大量のメソッドを define_method で定義する場合、method_missing + define_method のキャッシュパターンも使われます。',
     },
     {
       id: 25,
@@ -576,7 +576,7 @@ const course: LangCourse = {
         'RSpec スタイル: expect(calc.add(2, 3)).to eq(5)',
       ],
       explanation:
-        'TDD は ① Red（失敗するテストを書く）→ ② Green（テストを通す最小限のコードを書く）→ ③ Refactor（リファクタリング）のサイクルを繰り返す開発手法です。Minitest はRuby標準で、require "minitest/autorun" だけで使えます。assert_equal(expected, actual) で値の一致、assert_nil で nil チェック、assert_raises(ErrorClass) で例外の発生を検証します。RSpec はBDD（Behavior Driven Development）スタイルのフレームワークで、describe/context/it/expect のDSL が読みやすいテストを実現します。テストカバレッジの測定には SimpleCov、モックには Minitest::Mock や RSpec Mocks が使えます。CI/CD パイプラインでの自動テスト実行が現代の開発では必須です。',
+        'TDD は ① Red（失敗するテストを書く）→ ② Green（テストを通す最小限のコードを書く）→ ③ Refactor（リファクタリング）のサイクルを繰り返す開発手法です。Minitest はRuby標準で、require "minitest/autorun" だけで使えます。assert_equal(expected, actual) で値の一致、assert_nil で nil チェック、assert_raises(ErrorClass) で例外の発生を検証します。RSpec はBDD（Behavior Driven Development）スタイルのフレームワークで、describe/context/it/expect のDSL が読みやすいテストを実現します。テストカバレッジの測定には SimpleCov、モックには Minitest::Mock（Minitest 6 からは minitest-mock gem の追加が必要）や RSpec Mocks が使えます。CI/CD パイプラインでの自動テスト実行が現代の開発では必須です。',
     },
     {
       id: 28,
@@ -604,7 +604,7 @@ const course: LangCourse = {
       title: 'Frozen String リテラル',
       difficulty: 'advanced',
       description:
-        '# frozen_string_literal: true マジックコメントをファイルの先頭に書くと、そのファイル内の全ての文字列リテラルが自動的に freeze されます。freeze された文字列は変更不可（immutable）になり、同じ内容の文字列が共有されるためメモリ効率が向上します。変更しようとすると FrozenError（Ruby 2.5 以前は RuntimeError）が発生します。Ruby 3.x 以降はデフォルト freeze 化が段階的に導入されており、将来的には全文字列がデフォルトで frozen になる方向です。',
+        '# frozen_string_literal: true マジックコメントをファイルの先頭に書くと、そのファイル内の全ての文字列リテラルが自動的に freeze されます。freeze された文字列は変更不可（immutable）になり、同じ内容の文字列が共有されるためメモリ効率が向上します。変更しようとすると FrozenError（Ruby 2.4 以前は RuntimeError）が発生します。マジックコメントのないファイルの文字列リテラルは今も変更できますが、Ruby 3.4 からは変更時に非推奨の警告を出せるようになりました（-W:deprecated で表示）。将来のバージョンでは、文字列リテラルがデフォルトで frozen になる方向です。',
       task: '凍結された文字列に対して変更を試み、例外を rescue してください。',
       initialCode:
         '# freeze で文字列を凍結\n# 実際のプロジェクトでは # frozen_string_literal: true を使用\nstr = "hello".freeze\n\nbegin\n  # str に " world" を追加しようとする\n  # → FrozenError が発生する\n  \nrescue => e\n  puts e.class\nend',
@@ -618,7 +618,7 @@ const course: LangCourse = {
         '.frozen? で凍結状態を確認できます',
       ],
       explanation:
-        '# frozen_string_literal: true はパフォーマンスとメモリ効率の両方を改善します。同じ内容のフリーズ済み文字列はメモリ上で共有されるため、ガベージコレクションの負荷が軽減されます。RuboCop（Ruby の静的解析ツール）もこのマジックコメントの使用を推奨しています。凍結された文字列から新しい文字列を作りたい場合は str.dup（浅いコピー）や +str（Ruby 3.0+）で解凍コピーを取得できます。freeze は String だけでなく Array, Hash など全てのオブジェクトに使えます。Integer, Symbol, true, false, nil は元々イミュータブルなので freeze しても変わりません。Ruby のコアチームは将来的にデフォルト frozen string にすることを目指しており、早めに # frozen_string_literal: true を導入するのがベストプラクティスです。',
+        '# frozen_string_literal: true はパフォーマンスとメモリ効率の両方を改善します。同じ内容のフリーズ済み文字列はメモリ上で共有されるため、ガベージコレクションの負荷が軽減されます。RuboCop（Ruby の静的解析ツール）もこのマジックコメントの使用を推奨しています。凍結された文字列から新しい文字列を作りたい場合は str.dup（浅いコピー）や +str（Ruby 2.3+）で解凍コピーを取得できます。freeze は String だけでなく Array, Hash など全てのオブジェクトに使えます。Integer, Symbol, true, false, nil は元々イミュータブルなので freeze しても変わりません。Ruby のコアチームは将来的にデフォルト frozen string にすることを目指しており、早めに # frozen_string_literal: true を導入するのがベストプラクティスです。',
     },
     {
       id: 30,
@@ -626,20 +626,20 @@ const course: LangCourse = {
       difficulty: 'advanced',
       description:
         'Ruby は Mark-and-Sweep 方式のガベージコレクション（GC）を採用しており、世代別GC（Generational GC）と インクリメンタルGC で効率を向上させています。ObjectSpace モジュールで現在のオブジェクトの統計情報を取得でき、パフォーマンスチューニングに役立ちます。GC.stat で詳細なGC統計、GC.compact（Ruby 2.7+）でメモリコンパクションが可能です。大規模 Rails アプリケーションではGCチューニングが応答性能の鍵になることがあります。',
-      task: 'ObjectSpace.count_objects を使って、現在のオブジェクト数の情報を出力してください。',
+      task: 'ObjectSpace.count_objects を使って、現在のスロット数の情報を出力してください。数値は環境と実行のたびに変わるため、見本の出力は一例です。',
       initialCode:
-        '# ObjectSpace でオブジェクト統計を取得\n# count_objects はオブジェクト種別ごとのカウントを返すハッシュ\ncounts = ObjectSpace.count_objects\n\n# :TOTAL — 全オブジェクト数\n# :FREE — 解放済みスロット数\nputs counts[:TOTAL]\nputs counts[:FREE]',
+        '# ObjectSpace でオブジェクト統計を取得\n# count_objects はオブジェクト種別ごとのカウントを返すハッシュ\ncounts = ObjectSpace.count_objects\n\n# :TOTAL — 全スロット数（空きを含む）\n# :FREE — 空きスロット数\nputs counts[:TOTAL]\nputs counts[:FREE]',
       solutionCode:
-        '# ObjectSpace でオブジェクト統計を取得\ncounts = ObjectSpace.count_objects\n\n# オブジェクトの全体数と空きスロット数\nputs counts[:TOTAL]\nputs counts[:FREE]',
-      expectedOutput: '0\n0',
+        '# ObjectSpace でオブジェクト統計を取得\ncounts = ObjectSpace.count_objects\n\n# 全スロット数と空きスロット数\nputs counts[:TOTAL]\nputs counts[:FREE]',
+      expectedOutput: '21603\n331',
       hints: [
         'ObjectSpace.count_objects はハッシュを返します',
-        ':TOTAL で全オブジェクト数、:FREE で空きスロット数にアクセスします',
+        ':TOTAL で全スロット数、:FREE で空きスロット数にアクセスします（値は実行のたびに変わります）',
         'GC.stat で詳細なGC統計情報を取得できます',
         'ObjectSpace.each_object(String) で全ての String オブジェクトを列挙できます',
       ],
       explanation:
-        'Ruby のGCは Mark-and-Sweep を基本とし、世代別GC（若い世代 / 古い世代）で効率を改善しています。若い世代のオブジェクト（直近で作成されたもの）は頻繁にGCが行われ、古い世代は頻度を下げることでパフォーマンスを最適化します。GC.stat は major_gc_count（Full GC回数）, minor_gc_count（若い世代のGC回数）, heap_allocated_pages などの詳細統計を返します。GC.compact（Ruby 2.7+）はヒープのフラグメンテーションを解消し、メモリ使用効率を向上させます。RUBY_GC_HEAP_INIT_SLOTS などの環境変数でGCパラメータを調整でき、Unicorn/Puma の worker プロセスの立ち上げ時にGC.compact を呼ぶことでCopy-on-Write の効率を最大化するテクニックもあります。大規模アプリケーションではGCの影響がレスポンスタイムに直結するため、モニタリングとチューニングが重要です。',
+        'Ruby のGCは Mark-and-Sweep を基本とし、世代別GC（若い世代 / 古い世代）で効率を改善しています。若い世代のオブジェクト（直近で作成されたもの）は頻繁にGCが行われ、古い世代は頻度を下げることでパフォーマンスを最適化します。GC.stat は major_gc_count（Full GC回数）, minor_gc_count（若い世代のGC回数）, heap_allocated_pages などの詳細統計を返します。GC.compact（Ruby 2.7+）はヒープのフラグメンテーションを解消し、メモリ使用効率を向上させます。RUBY_GC_HEAP_INIT_BYTES（Ruby 4.1 以降）や RUBY_GC_HEAP_GROWTH_FACTOR などの環境変数でGCパラメータを調整でき、Unicorn/Puma の worker プロセスの立ち上げ時にGC.compact を呼ぶことでCopy-on-Write の効率を最大化するテクニックもあります。大規模アプリケーションではGCの影響がレスポンスタイムに直結するため、モニタリングとチューニングが重要です。',
     },
   ],
 };

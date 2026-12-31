@@ -248,7 +248,7 @@ Requirements:
 - Bachelor's degree in Marketing, Communications, or a related field
 - Minimum 2 years of experience in a marketing role
 - Strong written and verbal communication skills
-- Proficiency in Adobe Creative Suite and social media platforms
+- Proficiency in Adobe Creative Cloud and social media platforms
 - Ability to work independently and meet tight deadlines
 
 We offer a competitive salary ranging from $50,000 to $60,000 per year, comprehensive health insurance, 15 days of paid vacation, and professional development opportunities. The position is based at our downtown headquarters, with the option to work remotely two days per week.
@@ -303,7 +303,7 @@ To apply, please submit your resume and cover letter to careers@greenfield.com b
           'Interest'
         ],
         answer: 1,
-        explanation: '「proficiency」は「習熟・高い技能」を意味し、Adobe Creative Suiteに精通していることが求められています。'
+        explanation: '「proficiency」は「習熟・高い技能」を意味し、Adobe Creative Cloudに精通していることが求められています。'
       },
       {
         id: 5,
@@ -641,7 +641,7 @@ Standard Membership: $39/month
 
 Premium Membership: $59/month
 - All Standard Membership benefits
-- Unlimited personal training sessions (twice per week)
+- Personal training sessions (twice per week)
 - Access to the indoor swimming pool and sauna
 - Free protein shakes at the juice bar
 

@@ -8,9 +8,13 @@ import { grammar800 } from '@/data/english/grammar-800';
 import { grammar950 } from '@/data/english/grammar-950';
 import { toeicPart5Questions } from '@/data/english/toeic-part5';
 import { useEnglishProgress } from '@/hooks/useEnglishProgress';
+import type { ToeicLevel } from '@/data/english/types';
+import { shuffleChoices } from '@/lib/shuffle-choices';
 
 type QuestionItem = {
   type: 'vocab' | 'grammar' | 'toeic';
+  id: number;
+  level?: ToeicLevel;
   sentence: string;
   choices: string[];
   answer: number;
@@ -40,6 +44,7 @@ export default function DailyChallenge({ onBack }: { onBack: () => void }) {
     const pool: QuestionItem[] = [
       ...allVocabQuestions.map(q => ({
         type: 'vocab' as const,
+        id: q.id,
         sentence: `"${q.word}" の意味は？`,
         choices: q.choices,
         answer: q.answer,
@@ -47,6 +52,8 @@ export default function DailyChallenge({ onBack }: { onBack: () => void }) {
       })),
       ...allGrammar.map(q => ({
         type: 'grammar' as const,
+        id: q.id,
+        level: q.level,
         sentence: q.sentence,
         choices: q.choices,
         answer: q.answer,
@@ -54,6 +61,7 @@ export default function DailyChallenge({ onBack }: { onBack: () => void }) {
       })),
       ...toeicPart5Questions.map(q => ({
         type: 'toeic' as const,
+        id: q.id,
         sentence: q.sentence,
         choices: q.choices,
         answer: q.answer,
@@ -62,7 +70,7 @@ export default function DailyChallenge({ onBack }: { onBack: () => void }) {
     ];
     // Shuffle with daily seed and pick 5
     const shuffled = [...pool].sort(() => rng() - 0.5);
-    return shuffled.slice(0, 5);
+    return shuffled.slice(0, 5).map(q => shuffleChoices(q, rng));
   }, [rng]);
 
   const [current, setCurrent] = useState(0);
@@ -78,8 +86,8 @@ export default function DailyChallenge({ onBack }: { onBack: () => void }) {
     const q = questions[current];
     const isCorrect = idx === q.answer;
     if (isCorrect) setScore(prev => prev + 1);
-    if (q.type === 'vocab') recordVocab(current, isCorrect);
-    else if (q.type === 'grammar') recordGrammar(650, isCorrect);
+    if (q.type === 'vocab') recordVocab(q.id, isCorrect);
+    else if (q.type === 'grammar') recordGrammar(q.level ?? 650, isCorrect);
     else recordToeic('toeicPart5', isCorrect);
   }, [showAnswer, questions, current, recordVocab, recordGrammar, recordToeic]);
 

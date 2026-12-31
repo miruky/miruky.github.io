@@ -45,7 +45,7 @@ const course: LangCourse = {
         'var はスコープの問題があるため使いません',
       ],
       explanation:
-        'const は定数（再代入不可）、let は変数（再代入可能）です。重要: const はオブジェクトの再代入を禁止しますが、プロパティの変更は可能です（const obj = {}; obj.name = "OK"）。完全な不変性には Object.freeze() が必要です。var は関数スコープでホイスティング（宣言が先頭に巻き上げ）されるため、意図しないバグの原因になります。Temporal Dead Zone (TDZ): let/const は宣言前にアクセスするとReferenceErrorが発生します（var はundefined）。ESLint の no-var ルールで var の使用を禁止できます。',
+        'const は定数（再代入不可）、let は変数（再代入可能）です。重要: const はオブジェクトの再代入を禁止しますが、プロパティの変更は可能です（const obj = {}; obj.name = "OK"）。プロパティの変更も防ぐには Object.freeze() を使います（凍結されるのは1階層目だけで、入れ子のオブジェクトは変更できます）。var は関数スコープでホイスティング（宣言が先頭に巻き上げ）されるため、意図しないバグの原因になります。Temporal Dead Zone (TDZ): let/const は宣言前にアクセスするとReferenceErrorが発生します（var はundefined）。ESLint の no-var ルールで var の使用を禁止できます。',
     },
     {
       id: 3,
@@ -102,7 +102,7 @@ const course: LangCourse = {
         'Array.isArray(fruits) で配列判定できます',
       ],
       explanation:
-        '配列のインデックスは0から始まります（0-indexed）。.length プロパティで要素数を取得できます。破壊的メソッド: push/pop（末尾追加/削除）、unshift/shift（先頭追加/削除）、splice（任意位置の操作）は元の配列を変更します。非破壊的メソッド: map, filter, concat, slice は新しい配列を返します。const で宣言した配列は再代入できませんが、中身（push等）の変更は可能です。完全な不変性には Object.freeze() や structuredClone() が必要です。',
+        '配列のインデックスは0から始まります（0-indexed）。.length プロパティで要素数を取得できます。破壊的メソッド: push/pop（末尾追加/削除）、unshift/shift（先頭追加/削除）、splice（任意位置の操作）は元の配列を変更します。非破壊的メソッド: map, filter, concat, slice は新しい配列を返します。const で宣言した配列は再代入できませんが、中身（push等）の変更は可能です。中身の変更も防ぐには Object.freeze() を使います（凍結されるのは1階層目だけ）。structuredClone() は深いコピーを作る関数で、コピーした配列は変更できます。',
     },
     {
       id: 6,
@@ -217,7 +217,7 @@ const course: LangCourse = {
         'デフォルト値: const { name = "unknown" } = user;',
       ],
       explanation:
-        '分割代入はES2015(ES6)の革新的な機能で、コードの可読性を大幅に向上させます。オブジェクト: const { a, b } = obj、配列: const [x, y] = arr。リネーム: const { name: userName } = user で name を userName として取り出せます。デフォルト値: const { name = "unknown" } = {} でプロパティがない場合の初期値。ネスト: const { address: { city } } = user で深い階層も取得可能。関数の引数: function greet({ name, age }) { ... }。React でよく使うパターン: const { useState, useEffect } = React。配列の分割代入では要素のスキップも可能: const [, second] = arr。',
+        '分割代入はES2015(ES6)の革新的な機能で、コードの可読性を大幅に向上させます。オブジェクト: const { a, b } = obj、配列: const [x, y] = arr。リネーム: const { name: userName } = user で name を userName として取り出せます。デフォルト値: const { name = "unknown" } = {} でプロパティがない場合の初期値。ネスト: const { address: { city } } = user で深い階層も取得可能。関数の引数: function greet({ name, age }) { ... }。React でよく使うパターン: import { useState } from "react" で読み込み、const [count, setCount] = useState(0) のように配列の分割代入で受け取ります。配列の分割代入では要素のスキップも可能: const [, second] = arr。',
     },
     {
       id: 12,
@@ -255,7 +255,7 @@ const course: LangCourse = {
         'Promise.resolve("Done!") は短縮形で同じ結果',
       ],
       explanation:
-        'Promise は非同期処理の結果を表すオブジェクトで、ES2015(ES6)で導入されました。状態遷移: pending → fulfilled（resolve時）or rejected（reject時）。状態は一度確定すると変更できません。.then(onFulfilled, onRejected) でコールバックを登録し、Promise チェーンで複数の非内容処理を連結できます。エラーハンドリング: .catch(err => ...) で rejected をキャッチ。.finally(() => ...) は成功/失敗に関わらず実行（クリーンアップ処理など）。Promise.resolve(value) と Promise.reject(reason) は即座に確定した Promise を作る便利メソッドです。',
+        'Promise は非同期処理の結果を表すオブジェクトで、ES2015(ES6)で導入されました。状態遷移: pending → fulfilled（resolve時）or rejected（reject時）。状態は一度確定すると変更できません。.then(onFulfilled, onRejected) でコールバックを登録し、Promise チェーンで複数の非同期処理を連結できます。エラーハンドリング: .catch(err => ...) で rejected をキャッチ。.finally(() => ...) は成功/失敗に関わらず実行（クリーンアップ処理など）。Promise.resolve(value) と Promise.reject(reason) は即座に確定した Promise を作る便利メソッドです。',
     },
     {
       id: 14,
@@ -340,7 +340,16 @@ const course: LangCourse = {
       description:
         'Map はキーに任意の型を使えるコレクション、Set は重複のないユニークな値のコレクションです。Object との違いは、キーの型制限がなく（Object は文字列/Symbol のみ）、挿入順序が保証され、size プロパティで要素数を取得できる点です。WeakMap / WeakSet はキーへの弱参照を持ち、GCを妨げません。',
       task: 'const arr = [1, 2, 2, 3, 3, 3] から Set で重複を除去し、ユニークな要素数を出力してください。',
-      initialCode: '// --- Lesson 18: Map と Set ---\n// Set: 重複のないコレクション\n\nconst arr = [1, 2, 2, 3, 3, 3];\n\n// Set で重複を除去\nconst unique = new Set(arr);\n\n// ユニークな要素数を出力\nconsole.log(unique.size);',
+      initialCode: `// --- Lesson 18: Map と Set ---
+// Set: 重複のないコレクション
+
+const arr = [1, 2, 2, 3, 3, 3];
+
+// Set で重複を除去
+
+
+// ユニークな要素数を出力
+`,
       solutionCode: '// --- Lesson 18: Map と Set ---\n// Set: 重複のないコレクション\n\nconst arr = [1, 2, 2, 3, 3, 3];\n\n// Set で重複を除去\nconst unique = new Set(arr);\n\n// ユニークな要素数を出力\nconsole.log(unique.size);',
       expectedOutput: '3',
       hints: [
@@ -378,17 +387,17 @@ const course: LangCourse = {
       description:
         'ES Modules (ESM) でコードを分割・再利用します。export で公開、import で取り込みます。名前付きエクスポート（export { a, b }）は1ファイルに複数、デフォルトエクスポート（export default）は1つだけ定義できます。Tree-Shaking（未使用コードの除去）の観点から名前付きエクスポートが推奨されます。Node.js では CommonJS (require/module.exports) もありますが、ESMに移行が進んでいます。',
       task: 'add と multiply の関数を定義し、それぞれ呼び出して結果を出力してください。',
-      initialCode: '// --- Lesson 20: モジュール ---\n// import / export でコードを分割\n// 実際のプロジェクトでは別ファイルに分割します\n\n// export function add(a, b) { return a + b; }\nfunction add(a, b) {\n  return a + b;\n}\n\n// export function multiply(a, b) { return a * b; }\nfunction multiply(a, b) {\n  return a * b;\n}\n\n// import { add, multiply } from "./math";\nconsole.log(add(2, 3));\nconsole.log(multiply(4, 5));',
+      initialCode: '// --- Lesson 20: モジュール ---\n// import / export でコードを分割\n// 実際のプロジェクトでは別ファイルに分割します\n\n// export function add(a, b) { return a + b; }\nfunction add(a, b) {\n  return a + b;\n}\n\n// export function multiply(a, b) { return a * b; }\nfunction multiply(a, b) {\n  return a * b;\n}\n\n// import { add, multiply } from "./math.js";\nconsole.log(add(2, 3));\nconsole.log(multiply(4, 5));',
       solutionCode: '// --- Lesson 20: モジュール ---\nfunction add(a, b) {\n  return a + b;\n}\n\nfunction multiply(a, b) {\n  return a * b;\n}\n\nconsole.log(add(2, 3));\nconsole.log(multiply(4, 5));',
       expectedOutput: '5\n20',
       hints: [
         'export function add(a, b) で名前付きエクスポート',
-        'import { add } from "./module" でインポート',
+        'import { add } from "./module.js" でインポート',
         'export default は1ファイル1つだけ',
-        'import * as math from "./math" で全てインポート',
+        'import * as math from "./math.js" で全てインポート',
       ],
       explanation:
-        'ES Modules は JavaScript の標準モジュールシステムで、静的インポート（ビルド時に解析可能）が特徴です。名前付きエクスポート: export { add, multiply }、インポート: import { add } from "./math"。デフォルトエクスポート: export default class App { }、インポート: import App from "./App"。動的インポート: const module = await import("./heavy") で遅延読み込み（コード分割）。Re-export: export { default as Button } from "./Button" で barrel ファイルを作成。CommonJS (require) と ESM (import) の互換性には注意が必要で、Node.js では package.json の "type": "module" で ESM を有効にします。',
+        'ES Modules は JavaScript の標準モジュールシステムで、静的インポート（ビルド時に解析可能）が特徴です。名前付きエクスポート: export { add, multiply }、インポート: import { add } from "./math.js"。ブラウザや Node.js で直接動かす場合、相対パスには拡張子が必要です（バンドラーの設定によっては省略できます）。デフォルトエクスポート: export default class App { }、インポート: import App from "./App.js"。動的インポート: const module = await import("./heavy.js") で遅延読み込み（コード分割）。Re-export: export { default as Button } from "./Button.js" で barrel ファイルを作成。CommonJS (require) と ESM (import) の互換性には注意が必要で、Node.js は package.json に "type" の指定がなければ、import / export の有無から ESM かどうかを自動判定します。公式には "type": "module" のように明示することが推奨されています。',
     },
     // ==================== 上級 (21-30) ====================
     {
@@ -434,7 +443,7 @@ const course: LangCourse = {
       title: 'WeakMap とプライベートデータ',
       difficulty: 'advanced',
       description:
-        'WeakMap はキーがGC対象になれる弱参照のMapです。キーはオブジェクトのみで、列挙不可能です。オブジェクトにメタデータを紐付けつつ、メモリリークを防ぐのに最適です。クラスのプライベートデータ管理、DOMノードへのデータ紐付け、キャッシュの実装に使われます。ES2022 の # プライベートフィールドが使える環境では代替手段もあります。',
+        'WeakMap はキーがGC対象になれる弱参照のMapです。キーに使えるのはオブジェクトと未登録の Symbol（Symbol.for() で作ったもの以外）で、列挙不可能です。オブジェクトにメタデータを紐付けつつ、メモリリークを防ぐのに最適です。クラスのプライベートデータ管理、DOMノードへのデータ紐付け、キャッシュの実装に使われます。ES2022 の # プライベートフィールドが使える環境では代替手段もあります。',
       task: 'WeakMap を使ってオブジェクトにプライベートデータ(count: 0)を紐付け、カウントを1に更新して出力してください。',
       initialCode: '// --- Lesson 23: WeakMap ---\n// オブジェクトをキーにした弱参照マップ\n\nconst privateData = new WeakMap();\n\nconst obj = {};\n\n// obj にプライベートデータ {count: 0} を紐付け\nprivateData.set(obj, { count: 0 });\n\n// count を 1 に更新して出力\nprivateData.get(obj).count = 1;\nconsole.log(privateData.get(obj).count);',
       solutionCode: '// --- Lesson 23: WeakMap ---\n// オブジェクトをキーにした弱参照マップ\n\nconst privateData = new WeakMap();\n\nconst obj = {};\nprivateData.set(obj, { count: 0 });\nprivateData.get(obj).count = 1;\nconsole.log(privateData.get(obj).count);',
@@ -446,7 +455,7 @@ const course: LangCourse = {
         'WeakMap は列挙不可（size, keys, values がない）',
       ],
       explanation:
-        'WeakMap のキーはオブジェクトのみで、GCの弱参照です。キーとなるオブジェクトへの参照が全てなくなると、エントリは自動的にGCされます。Map との違い: WeakMap は列挙不可（size, keys(), values(), entries() がない）。用途: DOMノードへのメタデータ紐付け、クラスのプライベートデータ管理（ES2022の #field 導入前の手法）、メモ化/キャッシュ。WeakSet も同様で、オブジェクトの「所属」を判定するのに使えます。WeakRef（ES2021）は個別のオブジェクトへの弱参照を保持し、FinalizationRegistry でGC時のコールバックを登録できます。',
+        'WeakMap のキーはオブジェクトか未登録の Symbol で、弱参照として保持されます。キーへの参照が全てなくなると、エントリは自動的にGCされます。Map との違い: WeakMap は列挙不可（size, keys(), values(), entries() がない）。用途: DOMノードへのメタデータ紐付け、クラスのプライベートデータ管理（ES2022の #field 導入前の手法）、メモ化/キャッシュ。WeakSet も同様で、オブジェクトの「所属」を判定するのに使えます。WeakRef（ES2021）は個別のオブジェクトへの弱参照を保持し、FinalizationRegistry でGC時のコールバックを登録できます。',
     },
     {
       id: 24,
@@ -465,7 +474,7 @@ const course: LangCourse = {
         'マイクロタスクはマクロタスクより先に実行される',
       ],
       explanation:
-        'イベントループの実行順序: ①コールスタック上の同期コードを全て実行 → ②マイクロタスクキュー（Promise.then, queueMicrotask, MutationObserver）を空になるまで全て実行 → ③マクロタスクキュー（setTimeout, setInterval, requestAnimationFrame, I/O）を1つ実行 → ②に戻る。setTimeout(fn, 0) でも、マイクロタスクの後になります。注意: マイクロタスクの無限ループはUIをブロックします。Node.js では process.nextTick がマイクロタスクより先に実行されます。requestAnimationFrame は描画前に実行されるため、アニメーションに適しています。',
+        'イベントループの実行順序: ①コールスタック上の同期コードを全て実行 → ②マイクロタスクキュー（Promise.then, queueMicrotask, MutationObserver）を空になるまで全て実行 → ③マクロタスクキュー（setTimeout, setInterval, I/O）を1つ実行 → ②に戻る。setTimeout(fn, 0) でも、マイクロタスクの後になります。注意: マイクロタスクの無限ループはUIをブロックします。Node.js では process.nextTick がマイクロタスクより先に実行されます。requestAnimationFrame のコールバックはマクロタスクキューには入らず、次の描画の直前に実行されるため、アニメーションに適しています。',
     },
     {
       id: 25,
@@ -541,7 +550,7 @@ const course: LangCourse = {
         'Promise.all は1つでも失敗すると即 reject',
       ],
       explanation:
-        'Promise.allSettled は全ての Promise が確定（fulfilled or rejected）するまで待ちます。結果は { status, value/reason } の配列で、成功/失敗を個別に処理できます。Promise.all: 1つでも失敗すると即 reject。全成功が前提の場合に使用（例: 必須データの並列取得）。Promise.race: 最初に決着したもの（タイムアウト実装: Promise.race([fetch(url), timeout(5000)])）。Promise.any: 最初に成功したもの（フォールバック: ミラーサーバー等）。全失敗で AggregateError。実務では並列API呼び出しの制御に頻繁に使われます。',
+        'Promise.allSettled は全ての Promise が確定（fulfilled or rejected）するまで待ちます。結果は { status, value/reason } の配列で、成功/失敗を個別に処理できます。Promise.all: 1つでも失敗すると即 reject。全成功が前提の場合に使用（例: 必須データの並列取得）。Promise.race: 最初に決着したもの（例: 複数の処理のうち最初の結果だけを使う）。fetch のタイムアウトは、通信も中断できる fetch(url, { signal: AbortSignal.timeout(5000) }) を使います。Promise.any: 最初に成功したもの（フォールバック: ミラーサーバー等）。全失敗で AggregateError。実務では並列API呼び出しの制御に頻繁に使われます。',
     },
     {
       id: 29,
@@ -579,7 +588,7 @@ const course: LangCourse = {
         'compose は右から適用: (...fns) => (x) => fns.reduceRight((v, fn) => fn(v), x)',
       ],
       explanation:
-        'pipe は関数合成の基本パターンで、データを左から右に変換します。5 → double(5)=10 → addThree(10)=13 → toString(13)="Result: 13"。compose は逆順（右から左）で、数学の関数合成 f∘g に対応します。単一責任の小さな関数を組み合わせることで、テストしやすく可読性の高いコードが書けます（SRP: Single Responsibility Principle）。TC39 Pipeline Operator 提案: x |> double |> addThree |> toString という記法が検討中。ramda の R.pipe, R.compose、lodash/fp の _.flow が代表的な実装。関数型リアクティブプログラミング（FRP）の RxJS でも pipe が核心的なAPIです。',
+        'pipe は関数合成の基本パターンで、データを左から右に変換します。5 → double(5)=10 → addThree(10)=13 → toString(13)="Result: 13"。compose は逆順（右から左）で、数学の関数合成 f∘g に対応します。単一責任の小さな関数を組み合わせることで、テストしやすく可読性の高いコードが書けます（SRP: Single Responsibility Principle）。TC39 Pipeline Operator 提案: x |> double(%) |> addThree(%) |> toString(%) のように、前の結果を % で受け取る記法（Hack 方式）が検討中（Stage 2、% は仮の記号）。ramda の R.pipe, R.compose、lodash/fp の _.flow が代表的な実装。関数型リアクティブプログラミング（FRP）の RxJS でも pipe が核心的なAPIです。',
     },
   ],
 };

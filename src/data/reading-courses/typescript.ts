@@ -64,7 +64,7 @@ const isDarkMode = getFeatureFlag('darkMode');    // OK
       difficulty: 'beginner',
       category: 'Clean Code',
       description: 'タグ付きユニオン型で状態を安全に管理し、switch文で網羅的チェックを行います。',
-      bookReference: 'Effective TypeScript 第32項',
+      bookReference: 'Effective TypeScript 第2版 第34項',
       code: `// 判別共用体（Discriminated Unions）
 // typeプロパティで状態を区別し、型安全に分岐する
 
@@ -204,7 +204,7 @@ const name = getProperty(users[0], 'name');
       difficulty: 'beginner',
       category: 'Clean Code',
       description: '例外の代わりにResult型を使い、エラーを型レベルで表現して安全に処理します。',
-      bookReference: 'Effective TypeScript 第49項',
+      bookReference: 'Effective TypeScript 第2版 第29項',
       code: `// Result型パターン
 // 例外を投げずにエラーを値として返す
 
@@ -653,7 +653,7 @@ function interact(animal: Animal): string {
       difficulty: 'beginner',
       category: 'Clean Code',
       description: 'ReadonlyとDeepReadonly型で不変性を保証し、予期しない変更を防ぎます。',
-      bookReference: 'Effective TypeScript 第17項',
+      bookReference: 'Effective TypeScript 第2版 第14項',
       code: `// 不変（Immutable）パターン
 // Readonlyで意図しないミューテーションを防ぐ
 
@@ -810,7 +810,7 @@ interface SortStrategy<T> {
 // バブルソート戦略
 class BubbleSort<T> implements SortStrategy<T> {
   readonly name = 'BubbleSort';
-  sort(items: T[], compareFn: (a: T, b: T) => number = (a, b) => (a > b ? 1 : -1)): T[] {
+  sort(items: T[], compareFn: (a: T, b: T) => number = (a, b) => (a > b ? 1 : a < b ? -1 : 0)): T[] {
     const arr = [...items];
     for (let i = 0; i < arr.length; i++) {
       for (let j = 0; j < arr.length - i - 1; j++) {
@@ -826,7 +826,7 @@ class BubbleSort<T> implements SortStrategy<T> {
 // クイックソート戦略
 class QuickSort<T> implements SortStrategy<T> {
   readonly name = 'QuickSort';
-  sort(items: T[], compareFn: (a: T, b: T) => number = (a, b) => (a > b ? 1 : -1)): T[] {
+  sort(items: T[], compareFn: (a: T, b: T) => number = (a, b) => (a > b ? 1 : a < b ? -1 : 0)): T[] {
     if (items.length <= 1) return [...items];
     const pivot = items[Math.floor(items.length / 2)];
     const left = items.filter(x => compareFn(x, pivot) < 0);
@@ -947,13 +947,13 @@ class TypedEventEmitter<Events extends EventMap> {
   }
 }
 
-// イベント型の定義
-interface AppEvents extends EventMap {
+// イベント型の定義（interfaceでEventMapを継承すると、どの文字列もイベント名として通ってしまう）
+type AppEvents = {
   userLogin: [userId: string, timestamp: Date];
   userLogout: [userId: string];
   error: [error: Error, context: string];
   dataUpdate: [table: string, id: number, changes: Record<string, unknown>];
-}
+};
 
 // 使用例
 const emitter = new TypedEventEmitter<AppEvents>();
@@ -978,7 +978,7 @@ unsub();`,
         { startLine: 6, endLine: 7, color: '#a855f7', label: 'TypedEventEmitter', explanation: 'ジェネリクスでイベント型を受け取る汎用エミッター' },
         { startLine: 9, endLine: 22, color: '#22c55e', label: 'onメソッド', explanation: '型安全なリスナー登録。unsubscribe関数を返す' },
         { startLine: 24, endLine: 29, color: '#3b82f6', label: 'emitメソッド', explanation: 'イベント名に対応する引数型を強制' },
-        { startLine: 52, endLine: 57, color: '#f59e0b', label: 'イベント型定義', explanation: 'ラベル付きタプルで引数名と型を明示' },
+        { startLine: 52, endLine: 57, color: '#f59e0b', label: 'イベント型定義', explanation: 'ラベル付きタプルで引数名と型を明示。typeで定義するとキーが4つに限られ、イベント名の打ち間違いも検出できる' },
       ],
       keyPoints: [
         'EventMapジェネリクスでイベント名と引数型を紐付ける',
@@ -1579,7 +1579,7 @@ class RetryHttpClient implements HttpClient {
       } catch (err) {
         lastError = err as Error;
         if (i < this.maxRetries) {
-          await new Promise(r => setTimeout(r, this.delayMs * (i + 1)));
+          await new Promise(r => setTimeout(r, this.delayMs * 2 ** i));
         }
       }
     }
@@ -2799,7 +2799,7 @@ main();`,
       difficulty: 'advanced',
       category: 'Architecture',
       description: 'コア機能を変更せずに機能拡張できるプラグインシステムを型安全に設計します。',
-      bookReference: '達人プログラマー 第17節',
+      bookReference: '達人プログラマー 第28節',
       code: `// プラグインアーキテクチャ
 // コアシステムを変更せずに機能を動的に拡張
 

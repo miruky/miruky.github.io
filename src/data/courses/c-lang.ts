@@ -45,7 +45,7 @@ const course: LangCourse = {
         'sizeof(int) でバイト数を確認できます（通常 4）',
       ],
       explanation:
-        '書式指定子一覧: %d(int), %f(float/double), %c(char), %s(文字列), %p(ポインタアドレス), %ld(long), %lld(long long), %u(unsigned int), %x(16進数), %o(8進数)。%.2f のように幅と精度も指定可能です。C99以降は変数宣言をブロック内のどこでも行えますが、C89では関数の先頭に限られていました。初期化せずに使うと未定義動作(Undefined Behavior)になるため、常に初期化する習慣を付けましょう。',
+        '書式指定子一覧: %d(int), %f(float/double), %c(char), %s(文字列), %p(ポインタアドレス), %ld(long), %lld(long long), %u(unsigned int), %x(16進数), %o(8進数)。%.2f のように幅と精度も指定可能です。C99以降は変数宣言をブロック内のどこでも行えますが、C89ではブロックの先頭に限られていました。初期化せずに使うと未定義動作(Undefined Behavior)になるため、常に初期化する習慣を付けましょう。',
     },
     {
       id: 3,
@@ -64,7 +64,7 @@ const course: LangCourse = {
         '一方が double なら結果も double になります（型昇格）',
       ],
       explanation:
-        '暗黙の型変換ルール: char/short → int → unsigned int → long → unsigned long → float → double。小さい型から大きい型へ自動変換されます。ただし float → int のような縮小変換は値が失われる可能性があり、コンパイラがwarningを出します。C言語の整数オーバーフローは符号付きの場合は未定義動作、符号なしの場合はラップアラウンド（モジュロ演算）が規格で定義されています。安全な計算には事前チェックが必要です。',
+        '暗黙の型変換ルール: char/short → int → unsigned int → long → unsigned long → float → double。小さい型から大きい型へ自動変換されます。ただし float → int のような縮小変換は値が失われる可能性があります。-Wall だけでは警告されないため、-Wconversion を付けて確認します。C言語の整数オーバーフローは符号付きの場合は未定義動作、符号なしの場合はラップアラウンド（モジュロ演算）が規格で定義されています。安全な計算には事前チェックが必要です。',
     },
     {
       id: 4,
@@ -109,7 +109,7 @@ const course: LangCourse = {
       title: '配列',
       difficulty: 'beginner',
       description:
-        '配列は同じ型のデータを連続したメモリ領域に格納するデータ構造です。インデックスは0から始まります。C言語の配列は長さ情報を保持せず、境界チェックも行いません。そのため配列外アクセス（バッファオーバーフロー）はセキュリティ脆弱性の主な原因です。sizeof(arr)/sizeof(arr[0]) で要素数を計算できますが、ポインタに変換された後は使えません。C99以降は可変長配列(VLA)も使えますが、スタック消費の予測が難しいため注意が必要です。',
+        '配列は同じ型のデータを連続したメモリ領域に格納するデータ構造です。インデックスは0から始まります。C言語の配列は長さ情報を保持せず、境界チェックも行いません。そのため配列外アクセス（バッファオーバーフロー）はセキュリティ脆弱性の主な原因です。sizeof(arr)/sizeof(arr[0]) で要素数を計算できますが、ポインタに変換された後は使えません。C99で入った可変長配列(VLA)は、C11以降は対応が任意になり使えない処理系もあります。スタック消費の予測も難しいため注意が必要です。',
       task: 'int 型配列に {10, 20, 30, 40, 50} を格納し、ループで全要素を表示してください。',
       initialCode: '#include <stdio.h>\n\nint main(void) {\n    // int 型配列を初期化\n    // sizeof で要素数を計算\n    // for ループで全要素を表示\n    return 0;\n}',
       solutionCode: '#include <stdio.h>\n\nint main(void) {\n    int nums[] = {10, 20, 30, 40, 50};\n    int len = sizeof(nums) / sizeof(nums[0]);\n    for (int i = 0; i < len; i++) {\n        printf("%d\\n", nums[i]);\n    }\n    return 0;\n}',
@@ -128,7 +128,7 @@ const course: LangCourse = {
       title: '文字列 (char 配列)',
       difficulty: 'beginner',
       description:
-        'C言語に組み込みの文字列型はなく、char の配列 + 末尾のNULL文字(\\0)で文字列を表現します。"Hello" は 6バイト必要です。string.h に文字列操作関数（strlen, strcpy, strcat, strcmp 等）がありますが、多くはバッファサイズのチェックを行わないため、strncpy, strncat 等のサイズ指定版を使うのが安全です。文字列リテラルは読み取り専用メモリに配置されることがあり、変更すると未定義動作になります。',
+        'C言語に組み込みの文字列型はなく、char の配列 + 末尾のNULL文字(\\0)で文字列を表現します。"Hello" は 6バイト必要です。string.h に文字列操作関数（strlen, strcpy, strcat, strcmp 等）がありますが、多くはバッファサイズのチェックを行いません。コピーや連結には、書き込み先のサイズを渡せて末尾に必ず \\0 が付く snprintf を使います。strncpy はコピー元が長いと \\0 を付けないため、代わりにはなりません。文字列リテラルは読み取り専用メモリに配置されることがあり、変更すると未定義動作になります。',
       task: 'char配列で "Hello" を定義し、strlen で長さを取得して1文字ずつ表示してください。',
       initialCode: '#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    // char配列で文字列を定義\n    // strlen で長さを取得\n    // ループで1文字ずつ表示\n    return 0;\n}',
       solutionCode: '#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char greeting[] = "Hello";\n    int len = strlen(greeting);\n    for (int i = 0; i < len; i++) {\n        printf("%c\\n", greeting[i]);\n    }\n    return 0;\n}',
@@ -140,7 +140,7 @@ const course: LangCourse = {
         'char *p = "Hello"; はリテラル（書き換え不可）を指すポインタ',
       ],
       explanation:
-        '文字列関数一覧: strlen(長さ), strcpy/strncpy(コピー), strcat/strncat(連結), strcmp/strncmp(比較), strchr(文字検索), strstr(部分文字列検索), strtok(トークン分割), sprintf(文字列フォーマット)。char greeting[] は配列なので変更可能ですが、char *p = "Hello"; はリテラルへのポインタで変更不可です。snprintf はバッファオーバーフローを防ぐ推奨関数です。',
+        '文字列関数一覧: strlen(長さ), strcpy/strncpy(コピー), strcat/strncat(連結), strcmp/strncmp(比較), strchr(文字検索), strstr(部分文字列検索), strtok(トークン分割), sprintf(文字列フォーマット)。char greeting[] は配列なので変更可能ですが、char *p = "Hello"; はリテラルへのポインタで変更不可です。snprintf はバッファオーバーフローを防ぐ推奨関数です。コピーだけなら strlcpy も使えます（glibc は2.38以降）。',
     },
     {
       id: 8,
@@ -331,7 +331,7 @@ const course: LangCourse = {
         'tagged union: enum type + union data の組合せ',
       ],
       explanation:
-        'enum の値は明示指定可能: enum { A = 10, B = 20, C = B + 5 }。C言語の enum は実質 int で型安全性は弱いです（C++ の enum class は厳密）。union は型パンニング（同じビット列を別の型で再解釈）にも使われますが、厳密には未定義動作の場合があります。安全なタグ付き共用体パターン: struct Variant { enum Type type; union { int i; double d; char *s; } data; }; で type フィールドで現在のデータ型を管理します。',
+        'enum の値は明示指定可能: enum { A = 10, B = 20, C = B + 5 }。C言語の enum は実質 int で型安全性は弱いです（C++ の enum class は厳密）。C23では enum Color : unsigned char { RED, GREEN, BLUE }; のように基底型を指定できます。union は型パンニング（同じビット列を別の型で再解釈）にも使われますが、厳密には未定義動作の場合があります。安全なタグ付き共用体パターン: struct Variant { enum Type type; union { int i; double d; char *s; } data; }; で type フィールドで現在のデータ型を管理します。',
     },
     {
       id: 18,
@@ -379,7 +379,7 @@ const course: LangCourse = {
         '大規模なCプログラムは複数のソースファイル(.c)に分割し、ヘッダファイル(.h)でインターフェースを公開します。各 .c ファイルは個別にコンパイルされオブジェクトファイル(.o)になり、リンカが実行ファイルに結合します。#ifndef ... #endif のインクルードガードで二重読み込みを防止します。static 関数/変数はファイルスコープに限定され、extern でグローバル変数を他ファイルから参照します。',
       task: 'ヘッダファイル(math_utils.h)にプロトタイプ宣言、ソースファイルに実装を書く分離構成を示してください。',
       initialCode: '/* == math_utils.h の内容 ==\n   ヘッダガード + プロトタイプ宣言 */\n\n/* == math_utils.c の内容 ==\n   #include "math_utils.h"\n   関数実装 */\n\n/* == main.c の内容 == */\n#include <stdio.h>\n\nint add(int a, int b);\nint multiply(int a, int b);\n\nint main(void) {\n    printf("Add: %d\\n", add(3, 4));\n    printf("Multiply: %d\\n", multiply(3, 4));\n    return 0;\n}',
-      solutionCode: '/* -- math_utils.h -- */\n#ifndef MATH_UTILS_H\n#define MATH_UTILS_H\nint add(int a, int b);\nint multiply(int a, int b);\n#endif\n\n/* -- math_utils.c -- */\n/* #include "math_utils.h" */\n\nint add(int a, int b) { return a + b; }\nint multiply(int a, int b) { return a * b; }\n\n/* -- main.c -- */\n#include <stdio.h>\n/* #include "math_utils.h" */\n\nint add(int a, int b) { return a + b; }\nint multiply(int a, int b) { return a * b; }\n\nint main(void) {\n    printf("Add: %d\\n", add(3, 4));\n    printf("Multiply: %d\\n", multiply(3, 4));\n    return 0;\n}',
+      solutionCode: '/* -- math_utils.h -- */\n#ifndef MATH_UTILS_H\n#define MATH_UTILS_H\nint add(int a, int b);\nint multiply(int a, int b);\n#endif\n\n/* -- math_utils.c -- */\n/* #include "math_utils.h" */\n\nint add(int a, int b) { return a + b; }\nint multiply(int a, int b) { return a * b; }\n\n/* -- main.c -- */\n#include <stdio.h>\n/* #include "math_utils.h" */\n\nint main(void) {\n    printf("Add: %d\\n", add(3, 4));\n    printf("Multiply: %d\\n", multiply(3, 4));\n    return 0;\n}',
       expectedOutput: 'Add: 7\nMultiply: 12',
       hints: [
         '#ifndef MATH_UTILS_H / #define MATH_UTILS_H / #endif でインクルードガード',
@@ -417,9 +417,9 @@ const course: LangCourse = {
       description:
         'void* は型を持たない汎用ポインタで、任意の型のポインタを格納できます。C言語でジェネリック（型に依存しない）プログラミングを実現する中核です。qsort, bsearch, memcpy 等の標準ライブラリ関数が void* を活用しています。void* はデリファレンスやポインタ演算ができないため、使用時は適切な型にキャストする必要があります。size_t パラメータでデータサイズを渡すパターンが定番です。',
       task: 'void* と memcpy を使った汎用 swap 関数を実装して、int と double の両方で動作させてください。',
-      initialCode: '#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n\nvoid generic_swap(void *a, void *b, size_t size) {\n    // memcpy で入れ替え\n}\n\nint main(void) {\n    int x = 10, y = 20;\n    printf("Before: x=%d, y=%d\\n", x, y);\n    generic_swap(&x, &y, sizeof(int));\n    printf("After: x=%d, y=%d\\n", x, y);\n    return 0;\n}',
-      solutionCode: '#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n\nvoid generic_swap(void *a, void *b, size_t size) {\n    void *tmp = malloc(size);\n    if (tmp == NULL) return;\n    memcpy(tmp, a, size);\n    memcpy(a, b, size);\n    memcpy(b, tmp, size);\n    free(tmp);\n}\n\nint main(void) {\n    int x = 10, y = 20;\n    printf("Before: x=%d, y=%d\\n", x, y);\n    generic_swap(&x, &y, sizeof(int));\n    printf("After: x=%d, y=%d\\n", x, y);\n    return 0;\n}',
-      expectedOutput: 'Before: x=10, y=20\nAfter: x=20, y=10',
+      initialCode: '#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n\nvoid generic_swap(void *a, void *b, size_t size) {\n    // memcpy で入れ替え\n}\n\nint main(void) {\n    int x = 10, y = 20;\n    printf("Before: x=%d, y=%d\\n", x, y);\n    generic_swap(&x, &y, sizeof(int));\n    printf("After: x=%d, y=%d\\n", x, y);\n\n    double p = 1.5, q = 2.5;\n    printf("Before: p=%.1f, q=%.1f\\n", p, q);\n    generic_swap(&p, &q, sizeof(double));\n    printf("After: p=%.1f, q=%.1f\\n", p, q);\n    return 0;\n}',
+      solutionCode: '#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n\nvoid generic_swap(void *a, void *b, size_t size) {\n    void *tmp = malloc(size);\n    if (tmp == NULL) return;\n    memcpy(tmp, a, size);\n    memcpy(a, b, size);\n    memcpy(b, tmp, size);\n    free(tmp);\n}\n\nint main(void) {\n    int x = 10, y = 20;\n    printf("Before: x=%d, y=%d\\n", x, y);\n    generic_swap(&x, &y, sizeof(int));\n    printf("After: x=%d, y=%d\\n", x, y);\n\n    double p = 1.5, q = 2.5;\n    printf("Before: p=%.1f, q=%.1f\\n", p, q);\n    generic_swap(&p, &q, sizeof(double));\n    printf("After: p=%.1f, q=%.1f\\n", p, q);\n    return 0;\n}',
+      expectedOutput: 'Before: x=10, y=20\nAfter: x=20, y=10\nBefore: p=1.5, q=2.5\nAfter: p=2.5, q=1.5',
       hints: [
         'void *tmp = malloc(size); で一時バッファ確保',
         'memcpy(dst, src, size) でバイト単位コピー',
@@ -427,7 +427,7 @@ const course: LangCourse = {
         'size_t でデータサイズを受け取り型に依存しない処理を実現',
       ],
       explanation:
-        'void* はC言語唯一のジェネリクス手段です。標準ライブラリでの活用: qsort(arr, n, elem_size, cmp), bsearch(key, arr, n, elem_size, cmp), memcpy(dst, src, n), memset(ptr, value, n)。void* の算術演算は標準Cでは禁止ですが、GCC拡張では1バイト単位で動作します。ポータブルなコードでは (char*)ptr + offset とキャストして使います。',
+        'void* は、データの型を問わない関数をC言語で書くときの基本の手段です。コンパイル時に型で処理を選ぶ場合は、C11の _Generic（レッスン30）を使います。標準ライブラリでの活用: qsort(arr, n, elem_size, cmp), bsearch(key, arr, n, elem_size, cmp), memcpy(dst, src, n), memset(ptr, value, n)。void* の算術演算は標準Cでは禁止ですが、GCC拡張では1バイト単位で動作します。ポータブルなコードでは (char*)ptr + offset とキャストして使います。',
     },
     {
       id: 23,
@@ -457,7 +457,7 @@ const course: LangCourse = {
       task: '__FILE__、__LINE__、__VA_ARGS__ を使ったデバッグ用LOGマクロを作ってください。',
       initialCode: '#include <stdio.h>\n\n// デバッグ用 LOG マクロを定義\n// [ファイル名:行番号] メッセージ の形式\n\nint main(void) {\n    int x = 42;\n    LOG("x = %d", x);\n    LOG("hello %s", "world");\n    return 0;\n}',
       solutionCode: '#include <stdio.h>\n\n#define LOG(fmt, ...) \\\n    printf("[%s:%d] " fmt "\\n", __FILE__, __LINE__, __VA_ARGS__)\n\nint main(void) {\n    int x = 42;\n    LOG("x = %d", x);\n    LOG("hello %s", "world");\n    return 0;\n}',
-      expectedOutput: '[main.c:7] x = 42\n[main.c:8] hello world',
+      expectedOutput: '[main.c:8] x = 42\n[main.c:9] hello world',
       hints: [
         '__FILE__ は現在のソースファイル名の文字列リテラル',
         '__LINE__ は現在の行番号の整数定数',
@@ -491,7 +491,7 @@ const course: LangCourse = {
       title: '二分探索木 (BST)',
       difficulty: 'advanced',
       description:
-        '二分探索木(Binary Search Tree)は各ノードが「左の子 < 自分 < 右の子」の性質を持つ木構造です。平均的な探索・挿入・削除は O(log n) ですが、偏った木では O(n) に退化します。中順走査(in-order)で昇順に要素を列挙できます。バランスを保つには AVL木や赤黒木を使います。LinuxカーネルのCFSスケジューラは赤黒木を使用しています。',
+        '二分探索木(Binary Search Tree)は各ノードが「左の子 < 自分 < 右の子」の性質を持つ木構造です。平均的な探索・挿入・削除は O(log n) ですが、偏った木では O(n) に退化します。中順走査(in-order)で昇順に要素を列挙できます。バランスを保つには AVL木や赤黒木を使います。Linuxカーネルのスケジューラ（6.5まではCFS、6.6以降はEEVDF）も、実行待ちのタスクを赤黒木で管理しています。',
       task: 'BST の挿入(insert)と中順走査(inorder)を再帰で実装してください。',
       initialCode: '#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct TreeNode {\n    int data;\n    struct TreeNode *left, *right;\n} TreeNode;\n\n// createNode, insert, inorder を実装\n\nint main(void) {\n    TreeNode *root = NULL;\n    int values[] = {50, 30, 70, 20, 40, 60, 80};\n    for (int i = 0; i < 7; i++) {\n        root = insert(root, values[i]);\n    }\n    inorder(root);\n    return 0;\n}',
       solutionCode: '#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct TreeNode {\n    int data;\n    struct TreeNode *left, *right;\n} TreeNode;\n\nTreeNode* createNode(int data) {\n    TreeNode *n = (TreeNode *)malloc(sizeof(TreeNode));\n    if (n == NULL) return NULL;\n    n->data = data;\n    n->left = n->right = NULL;\n    return n;\n}\n\nTreeNode* insert(TreeNode *root, int data) {\n    if (root == NULL) return createNode(data);\n    if (data < root->data) root->left = insert(root->left, data);\n    else if (data > root->data) root->right = insert(root->right, data);\n    return root;\n}\n\nvoid inorder(TreeNode *root) {\n    if (root == NULL) return;\n    inorder(root->left);\n    printf("%d ", root->data);\n    inorder(root->right);\n}\n\nint main(void) {\n    TreeNode *root = NULL;\n    int values[] = {50, 30, 70, 20, 40, 60, 80};\n    for (int i = 0; i < 7; i++) {\n        root = insert(root, values[i]);\n    }\n    inorder(root);\n    printf("\\n");\n    return 0;\n}',
@@ -513,13 +513,13 @@ const course: LangCourse = {
         'ハッシュテーブルはキーのハッシュ値でインデックスを決定し、平均 O(1) の探索・挿入・削除を実現するデータ構造です。衝突解決法: チェイン法（各バケットをリンクリストに）とオープンアドレス法（空きスロットを探す）。良いハッシュ関数は均一分布が重要で、負荷率(要素数/テーブルサイズ)が閾値を超えたらリハッシュを行います。',
       task: 'チェイン法による文字列→整数のハッシュテーブルを実装し、put/get 操作を行ってください。',
       initialCode: '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define TABLE_SIZE 10\n\ntypedef struct Entry {\n    char key[64];\n    int value;\n    struct Entry *next;\n} Entry;\n\nEntry *table[TABLE_SIZE] = {NULL};\n\n// hash, put, get を実装\n\nint main(void) {\n    put("apple", 100);\n    put("banana", 200);\n    printf("apple: %d\\n", get("apple"));\n    printf("banana: %d\\n", get("banana"));\n    return 0;\n}',
-      solutionCode: '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define TABLE_SIZE 10\n\ntypedef struct Entry {\n    char key[64];\n    int value;\n    struct Entry *next;\n} Entry;\n\nEntry *table[TABLE_SIZE] = {NULL};\n\nunsigned int hash(const char *key) {\n    unsigned int h = 0;\n    while (*key) h = h * 31 + (unsigned char)*key++;\n    return h % TABLE_SIZE;\n}\n\nvoid put(const char *key, int value) {\n    unsigned int idx = hash(key);\n    Entry *e = (Entry *)malloc(sizeof(Entry));\n    if (e == NULL) return;\n    strncpy(e->key, key, sizeof(e->key) - 1);\n    e->key[sizeof(e->key) - 1] = 0;\n    e->value = value;\n    e->next = table[idx];\n    table[idx] = e;\n}\n\nint get(const char *key) {\n    unsigned int idx = hash(key);\n    Entry *e = table[idx];\n    while (e != NULL) {\n        if (strcmp(e->key, key) == 0) return e->value;\n        e = e->next;\n    }\n    return -1;\n}\n\nint main(void) {\n    put("apple", 100);\n    put("banana", 200);\n    printf("apple: %d\\n", get("apple"));\n    printf("banana: %d\\n", get("banana"));\n    return 0;\n}',
+      solutionCode: '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define TABLE_SIZE 10\n\ntypedef struct Entry {\n    char key[64];\n    int value;\n    struct Entry *next;\n} Entry;\n\nEntry *table[TABLE_SIZE] = {NULL};\n\nunsigned int hash(const char *key) {\n    unsigned int h = 0;\n    while (*key) h = h * 31 + (unsigned char)*key++;\n    return h % TABLE_SIZE;\n}\n\nvoid put(const char *key, int value) {\n    unsigned int idx = hash(key);\n    Entry *e = (Entry *)malloc(sizeof(Entry));\n    if (e == NULL) return;\n    snprintf(e->key, sizeof(e->key), "%s", key);\n    e->value = value;\n    e->next = table[idx];\n    table[idx] = e;\n}\n\nint get(const char *key) {\n    unsigned int idx = hash(key);\n    Entry *e = table[idx];\n    while (e != NULL) {\n        if (strcmp(e->key, key) == 0) return e->value;\n        e = e->next;\n    }\n    return -1;\n}\n\nint main(void) {\n    put("apple", 100);\n    put("banana", 200);\n    printf("apple: %d\\n", get("apple"));\n    printf("banana: %d\\n", get("banana"));\n    return 0;\n}',
       expectedOutput: 'apple: 100\nbanana: 200',
       hints: [
-        'h = h * 31 + c はdjb2系の高速ハッシュ関数',
+        'h = h * 31 + c は Java の String.hashCode と同じ計算（djb2 は乗数が33）',
         '衝突時はリンクリストの先頭に挿入（チェイン法）',
         'get では同じバケットのリストを走査して key を比較',
-        'strncpy で安全な文字列コピー',
+        'snprintf(e->key, sizeof(e->key), "%s", key) なら末尾に必ず \\0 が付く',
       ],
       explanation:
         'ハッシュテーブルの設計要素: ハッシュ関数（djb2, FNV-1a, MurmurHash等）、衝突解決（チェイン法/オープンアドレス法）、負荷率（0.75超でリハッシュ）、最悪計算量（全キーが同一バケットで O(n)）。Java HashMap はバケット内が8要素を超えると赤黒木に変換します。実用では glib のGHashTable や uthash ライブラリが便利です。',
@@ -549,18 +549,18 @@ const course: LangCourse = {
       difficulty: 'advanced',
       description:
         'C言語の4大メモリバグ: 1. バッファオーバーフロー（配列外書き込み）、2. ダングリングポインタ（free後のアクセス）、3. メモリリーク（解放忘れ）、4. 未初期化変数（ゴミ値の使用）。これらは未定義動作(Undefined Behavior)を引き起こし、デバッグが非常に困難です。Valgrind, AddressSanitizer(ASan), UndefinedBehaviorSanitizer(UBSan)が検出ツールとして有効です。Rustが生まれた理由の一つがこれらの安全性問題です。',
-      task: 'safe_strdup（安全なstrdup）と safe_free（NULL化付きfree）を実装してください。',
-      initialCode: '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n// safe_strdup: NULL チェック付き strdup\n// safe_free: free 後に NULL を代入\n\nint main(void) {\n    // safe_strdup で文字列を複製\n    // 表示後に safe_free で解放\n    return 0;\n}',
-      solutionCode: '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nchar* safe_strdup(const char *src) {\n    if (src == NULL) return NULL;\n    size_t len = strlen(src) + 1;\n    char *dst = (char *)malloc(len);\n    if (dst == NULL) return NULL;\n    memcpy(dst, src, len);\n    return dst;\n}\n\nvoid safe_free(void **ptr) {\n    if (ptr != NULL && *ptr != NULL) {\n        free(*ptr);\n        *ptr = NULL;\n    }\n}\n\nint main(void) {\n    char *str = safe_strdup("Hello, Safe C!");\n    if (str != NULL) {\n        printf("%s\\n", str);\n        safe_free((void **)&str);\n        printf("After free: %s\\n", str == NULL ? "NULL" : "NOT NULL");\n    }\n    return 0;\n}',
+      task: 'safe_strdup（安全なstrdup）と safe_free マクロ（NULL化付きfree）を実装してください。',
+      initialCode: '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n// safe_strdup: NULL チェック付き strdup\n// safe_free: free 後に NULL を代入するマクロ\n\nint main(void) {\n    // safe_strdup で文字列を複製\n    // 表示後に safe_free で解放\n    return 0;\n}',
+      solutionCode: '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nchar* safe_strdup(const char *src) {\n    if (src == NULL) return NULL;\n    size_t len = strlen(src) + 1;\n    char *dst = (char *)malloc(len);\n    if (dst == NULL) return NULL;\n    memcpy(dst, src, len);\n    return dst;\n}\n\n#define safe_free(p) do { \\\n    free(p); \\\n    (p) = NULL; \\\n} while (0)\n\nint main(void) {\n    char *str = safe_strdup("Hello, Safe C!");\n    if (str != NULL) {\n        printf("%s\\n", str);\n        safe_free(str);\n        printf("After free: %s\\n", str == NULL ? "NULL" : "NOT NULL");\n    }\n    return 0;\n}',
       expectedOutput: 'Hello, Safe C!\nAfter free: NULL',
       hints: [
         'strlen(src) + 1 で NULL 文字分も含めたサイズを計算',
         'malloc の戻り値 NULL チェックは必須',
-        'safe_free ではダブルポインタで受け取り *ptr = NULL を代入',
+        'safe_free は do { free(p); (p) = NULL; } while (0) の形のマクロにする',
         'memcpy は strcpy より安全（サイズ指定のため）',
       ],
       explanation:
-        'メモリバグの防止策: バッファオーバーフロー→strncpy/snprintf使用。ダングリングポインタ→free後にNULL代入。メモリリーク→malloc/freeを対にする。未初期化→宣言時に必ず初期化。検出ツール: Valgrind(--leak-check=full), gcc -fsanitize=address(ASan), gcc -fsanitize=undefined(UBSan)。これらのメモリ安全性問題がRust言語が生まれた理由の一つです。',
+        'メモリバグの防止策: バッファオーバーフロー→snprintf/strlcpy使用。ダングリングポインタ→free後にNULL代入（void** を受け取る関数にすると char** などを型違いのまま渡すことになるため、マクロで書く）。メモリリーク→malloc/freeを対にする。未初期化→宣言時に必ず初期化。検出ツール: Valgrind(--leak-check=full), gcc -fsanitize=address(ASan), gcc -fsanitize=undefined(UBSan)。これらのメモリ安全性問題がRust言語が生まれた理由の一つです。',
     },
     {
       id: 30,

@@ -14,7 +14,7 @@ const course: LangCourse = {
       title: 'はじめてのHTML — 見出しと段落',
       difficulty: 'beginner',
       description:
-        'HTML (HyperText Markup Language) はWebページの「骨格」を作る言語です。タグ (< >) で要素を囲み、文書の構造を定義します。<h1>〜<h6> は見出し（h1が最大）、<p> は段落を表します。すべてのHTMLドキュメントは <!DOCTYPE html> 宣言から始まり、<html>, <head>, <body> の3層構造を持ちます。ブラウザはHTMLを上から下へ解釈して画面にレンダリングします。HTMLは1993年にティム・バーナーズ＝リーによって公開され、現在のHTML5は2014年にW3Cが勧告しました。',
+        'HTML (HyperText Markup Language) はWebページの「骨格」を作る言語です。タグ (< >) で要素を囲み、文書の構造を定義します。<h1>〜<h6> は見出し（h1が最大）、<p> は段落を表します。すべてのHTMLドキュメントは <!DOCTYPE html> 宣言から始まり、<html>, <head>, <body> の3層構造を持ちます。ブラウザはHTMLを上から下へ解釈して画面にレンダリングします。HTMLは1993年にティム・バーナーズ＝リーによって公開され、2014年にはHTML5がW3C勧告になりました。現在の標準は、WHATWGが更新を続けている HTML Living Standard です。',
       task: '<h1> タグで「Hello HTML」、<p> タグで「HTMLは Web の基礎です。」と表示してください。',
       initialCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n  <meta charset="UTF-8">\n  <title>Lesson 1</title>\n</head>\n<body>\n  <!-- h1 タグで見出しを追加 -->\n\n  <!-- p タグで段落を追加 -->\n\n</body>\n</html>',
       solutionCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n  <meta charset="UTF-8">\n  <title>Lesson 1</title>\n</head>\n<body>\n  <h1>Hello HTML</h1>\n  <p>HTMLは Web の基礎です。</p>\n</body>\n</html>',
@@ -52,7 +52,7 @@ const course: LangCourse = {
       title: 'リスト — 箇条書きと番号付きリスト',
       difficulty: 'beginner',
       description:
-        '<ul>（unordered list）は順序なしリスト（箇条書き）、<ol>（ordered list）は順序付きリストを作ります。各項目は <li>（list item）タグで囲みます。リストはネスト（入れ子）にすることも可能です。<ol> には type 属性（"1","a","A","i","I"）で番号の種類を、start 属性で開始番号を指定できます。<dl>（定義リスト）は <dt>（用語）と <dd>（定義）のペアで辞書的な表現にも使えます。ナビゲーションメニューも <ul> + <li> で構築するのがセマンティックに正しい方法です。',
+        '<ul>（unordered list）は順序なしリスト（箇条書き）、<ol>（ordered list）は順序付きリストを作ります。各項目は <li>（list item）タグで囲みます。リストはネスト（入れ子）にすることも可能です。<ol> には type 属性（"1","a","A","i","I"）で番号の種類を、start 属性で開始番号を指定できます。<dl>（説明リスト）は <dt>（用語）と <dd>（説明）のペアで辞書的な表現にも使えます。ナビゲーションメニューも <ul> + <li> で構築するのがセマンティックに正しい方法です。',
       task: '<ul> で「HTML」「CSS」「JavaScript」の箇条書きリストを作ってください。',
       initialCode: '<!DOCTYPE html>\n<html lang="ja">\n<head><meta charset="UTF-8"><title>Lesson 3</title></head>\n<body>\n  <h2>Web技術一覧</h2>\n  <!-- ul と li でリストを作成 -->\n\n</body>\n</html>',
       solutionCode: '<!DOCTYPE html>\n<html lang="ja">\n<head><meta charset="UTF-8"><title>Lesson 3</title></head>\n<body>\n  <h2>Web技術一覧</h2>\n  <ul>\n    <li>HTML</li>\n    <li>CSS</li>\n    <li>JavaScript</li>\n  </ul>\n</body>\n</html>',
@@ -61,7 +61,7 @@ const course: LangCourse = {
         '<ul> の中に <li>項目</li> を並べます',
         '<ol> に変えると番号付きリストになります',
         'リストの中にリストを入れるとネスト(入れ子)になります',
-        '<dl><dt>用語</dt><dd>定義</dd></dl> で定義リストが作れます',
+        '<dl><dt>用語</dt><dd>説明</dd></dl> で説明リストが作れます',
       ],
       explanation:
         'リスト要素はWebページで頻繁に使われる基本構造です。ナビゲーションメニューは <nav><ul><li><a>...</a></li></ul></nav> の構造が標準的です。CSSの list-style-type でマーカーの種類（disc, circle, square, decimal 等）を変更でき、list-style: none; でマーカーを非表示にできます。<ol> は reversed 属性で逆順にもできます。アクセシビリティ上、リスト構造を使うことでスクリーンリーダーが「3項目のリスト」と読み上げてくれます。',
@@ -83,7 +83,7 @@ const course: LangCourse = {
         'alt 属性はアクセシビリティとSEOに重要です',
       ],
       explanation:
-        '<a> タグの href にはURL、メールアドレス（mailto:）、電話番号（tel:）、ページ内リンク（#id）が指定できます。target="_blank" を使う場合、セキュリティ上 rel="noopener noreferrer" を付けることが推奨されます（window.opener を悪用したフィッシング攻撃を防止）。<img> の alt 属性は空にしても良いですが（装飾画像の場合 alt=""）、省略は不可です。loading="lazy" 属性で遅延読み込みを有効にすると、ページの初期読み込み速度が向上します。width/height 属性を指定するとCLS（Cumulative Layout Shift）を防げます。',
+        '<a> タグの href にはURL、メールアドレス（mailto:）、電話番号（tel:）、ページ内リンク（#id）が指定できます。現在の主要ブラウザは target="_blank" を指定するだけで rel="noopener" と同じ扱いになり、window.opener を悪用したフィッシング攻撃を防ぎます。リンク先に参照元のURLも送りたくない場合は rel="noreferrer" を付けます。<img> の alt 属性は空にしても良いですが（装飾画像の場合 alt=""）、省略は不可です。loading="lazy" 属性で遅延読み込みを有効にすると、ページの初期読み込み速度が向上します。width/height 属性を指定するとCLS（Cumulative Layout Shift）を防げます。',
     },
     {
       id: 5,
@@ -207,13 +207,13 @@ const course: LangCourse = {
       description:
         'Flexbox（Flexible Box Layout）は1次元レイアウトの強力なツールです。親要素に display: flex を指定するだけで、子要素が柔軟に配置されます。主軸(main axis)方向を flex-direction で、主軸上の配置を justify-content で、交差軸上の配置を align-items で制御します。flex-wrap: wrap で折り返しが可能で、flex-grow / flex-shrink / flex-basis で子要素の伸縮比率を細かく調整できます。ナビゲーション、カードレイアウト、中央寄せなど、多くのUI パターンに対応できます。',
       task: 'Flexbox で3つのカードを横並びにし、justify-content: space-between で均等配置してください。',
-      initialCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .container {\n    /* Flexbox で横並び、均等配置 */\n\n    gap: 16px;\n  }\n  .card {\n    flex: 1;\n    padding: 20px;\n    background: #f8f9fa;\n    border: 1px solid #dee2e6;\n    border-radius: 8px;\n    text-align: center;\n  }\n</style>\n</head>\n<body>\n  <div class="container">\n    <div class="card">Card 1</div>\n    <div class="card">Card 2</div>\n    <div class="card">Card 3</div>\n  </div>\n</body>\n</html>',
-      solutionCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .container {\n    display: flex;\n    justify-content: space-between;\n    gap: 16px;\n  }\n  .card {\n    flex: 1;\n    padding: 20px;\n    background: #f8f9fa;\n    border: 1px solid #dee2e6;\n    border-radius: 8px;\n    text-align: center;\n  }\n</style>\n</head>\n<body>\n  <div class="container">\n    <div class="card">Card 1</div>\n    <div class="card">Card 2</div>\n    <div class="card">Card 3</div>\n  </div>\n</body>\n</html>',
+      initialCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .container {\n    /* Flexbox で横並び、均等配置 */\n\n    gap: 16px;\n  }\n  .card {\n    width: 80px;\n    padding: 20px;\n    background: #f8f9fa;\n    border: 1px solid #dee2e6;\n    border-radius: 8px;\n    text-align: center;\n  }\n</style>\n</head>\n<body>\n  <div class="container">\n    <div class="card">Card 1</div>\n    <div class="card">Card 2</div>\n    <div class="card">Card 3</div>\n  </div>\n</body>\n</html>',
+      solutionCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .container {\n    display: flex;\n    justify-content: space-between;\n    gap: 16px;\n  }\n  .card {\n    width: 80px;\n    padding: 20px;\n    background: #f8f9fa;\n    border: 1px solid #dee2e6;\n    border-radius: 8px;\n    text-align: center;\n  }\n</style>\n</head>\n<body>\n  <div class="container">\n    <div class="card">Card 1</div>\n    <div class="card">Card 2</div>\n    <div class="card">Card 3</div>\n  </div>\n</body>\n</html>',
       expectedOutput: '[Card 1]    [Card 2]    [Card 3]',
       hints: [
         'display: flex; を親要素に指定',
-        'justify-content: space-between で左右に余白を分散',
-        'flex: 1 は子要素を均等幅に伸縮',
+        'justify-content: space-between は両端のカードを端に置き、余った幅をカードの間に均等に配る',
+        '子要素に flex: 1 を付けると、カードが余った幅を使い切るため space-between の効果は見えなくなる',
         'gap: 16px; でアイテム間のスペースを指定（marginの代替）',
       ],
       explanation:
@@ -255,7 +255,7 @@ const course: LangCourse = {
         'モバイルファースト: 基本を縦並びにし min-width で横並びにする手法もある',
       ],
       explanation:
-        'レスポンシブデザインの3本柱: 1.メディアクエリ(@media) 2.相対単位(%, vw, vh, rem, em) 3.柔軟な画像(max-width: 100%)。モバイルファースト: 基本スタイルはモバイル向け、@media (min-width: 768px) で拡張。@media は画面幅以外にも prefers-color-scheme (ダークモード)、prefers-reduced-motion (アニメーション制御)、print (印刷用) など多様な条件に対応しています。Container Queries (@container) はCSS最新機能で、親コンテナのサイズに基づくレスポンシブ設計が可能になります。',
+        'レスポンシブデザインの3本柱: 1.メディアクエリ(@media) 2.相対単位(%, vw, vh, rem, em) 3.柔軟な画像(max-width: 100%)。モバイルファースト: 基本スタイルはモバイル向け、@media (min-width: 768px) で拡張。@media は画面幅以外にも prefers-color-scheme (ダークモード)、prefers-reduced-motion (アニメーション制御)、print (印刷用) など多様な条件に対応しています。Container Queries (@container) を使うと、親コンテナのサイズに基づくレスポンシブ設計ができます（主要ブラウザすべてで利用可能）。',
     },
     {
       id: 14,
@@ -293,7 +293,7 @@ const course: LangCourse = {
         'animation: 名前 時間 イージング 繰り返し;',
       ],
       explanation:
-        'パフォーマンスの良いアニメーション: transform と opacity の変更は「コンポジターレイヤー」で処理されGPUアクセラレーションが効きます。一方、width, height, top, left の変更はレイアウト再計算（リフロー）を引き起こし重くなります。will-change: transform; でブラウザにアニメーション予定を伝えるとさらに最適化されます。Web Animations API (element.animate()) を使うとJSからもアニメーションを宣言的に制御でき、Intersection Observer と組み合わせてスクロール連動アニメーションも実装できます。prefers-reduced-motion メディアクエリでアニメーション無効化への対応も忘れずに。',
+        'パフォーマンスの良いアニメーション: transform と opacity の変更は「コンポジターレイヤー」で処理されGPUアクセラレーションが効きます。一方、width, height, top, left の変更はレイアウト再計算（リフロー）を引き起こし重くなります。will-change: transform; でブラウザにアニメーション予定を伝えるとさらに最適化されます。Web Animations API (element.animate()) を使うとJSからもアニメーションを宣言的に制御でき、Intersection Observer と組み合わせてスクロール連動アニメーションも実装できます。CSS の animation-timeline: scroll() / view() を使えば、JSなしでスクロールに連動させられます。prefers-reduced-motion メディアクエリでアニメーション無効化への対応も忘れずに。',
     },
     {
       id: 16,
@@ -312,14 +312,14 @@ const course: LangCourse = {
         ':not(.special) で除外条件を指定',
       ],
       explanation:
-        '便利な擬似クラス: :first-child / :last-child (最初/最後の子), :nth-child(an+b) (n番目), :nth-of-type() (同タイプのn番目), :focus-visible (キーボードフォーカスのみ), :empty (空要素), :is() / :where() (セレクタリストの簡略化), :has() (親セレクタ — CSS4最新機能)。::before と ::after は装飾目的に限定し、重要なコンテンツはHTMLに書くべきです。::selection でテキスト選択時のスタイル、::marker でリストマーカーをカスタマイズできます。',
+        '便利な擬似クラス: :first-child / :last-child (最初/最後の子), :nth-child(an+b) (n番目), :nth-of-type() (同タイプのn番目), :focus-visible (キーボードフォーカスのみ), :empty (空要素), :is() / :where() (セレクタリストの簡略化), :has() (特定の子孫を持つ要素を選ぶ親セレクタ)。::before と ::after は装飾目的に限定し、重要なコンテンツはHTMLに書くべきです。::selection でテキスト選択時のスタイル、::marker でリストマーカーをカスタマイズできます。',
     },
     {
       id: 17,
       title: 'positioning — 要素の配置制御',
       difficulty: 'intermediate',
       description:
-        'position プロパティで要素の配置方法を制御します。static(デフォルト: 通常フロー)、relative(自身の元位置からのオフセット)、absolute(最寄りの positioned 祖先からの絶対位置)、fixed(ビューポート基準の固定位置)、sticky(スクロールで固定化)。z-index は位置指定された要素の重なり順序を制御します。スタッキングコンテキスト（重なりの文脈）の理解が重要で、transform や opacity を指定した要素は新しいスタッキングコンテキストを作ります。',
+        'position プロパティで要素の配置方法を制御します。static(デフォルト: 通常フロー)、relative(自身の元位置からのオフセット)、absolute(最寄りの positioned 祖先からの絶対位置)、fixed(ビューポート基準の固定位置)、sticky(スクロールで固定化)。z-index は位置指定された要素と、flex / grid コンテナの子要素の重なり順序を制御します。スタッキングコンテキスト（重なりの文脈）の理解が重要で、transform や opacity を指定した要素は新しいスタッキングコンテキストを作ります。',
       task: 'fixed でヘッダーを画面上部に固定し、absolute でバッジを右上に配置してください。',
       initialCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  body { margin: 0; padding-top: 60px; }\n  .fixed-header {\n    /* 画面上部に固定 */\n    background: #2c3e50;\n    color: white;\n    padding: 16px;\n    width: 100%;\n    z-index: 100;\n  }\n  .card {\n    /* relative で基準に */\n    margin: 20px;\n    padding: 20px;\n    background: #ecf0f1;\n    border-radius: 8px;\n  }\n  .badge {\n    /* absolute で右上に配置 */\n    background: #e74c3c;\n    color: white;\n    padding: 4px 8px;\n    border-radius: 50%;\n    font-size: 12px;\n  }\n</style>\n</head>\n<body>\n  <div class="fixed-header">Fixed Header</div>\n  <div class="card">\n    カードの内容\n    <span class="badge">3</span>\n  </div>\n</body>\n</html>',
       solutionCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  body { margin: 0; padding-top: 60px; }\n  .fixed-header {\n    position: fixed;\n    top: 0;\n    left: 0;\n    background: #2c3e50;\n    color: white;\n    padding: 16px;\n    width: 100%;\n    z-index: 100;\n  }\n  .card {\n    position: relative;\n    margin: 20px;\n    padding: 20px;\n    background: #ecf0f1;\n    border-radius: 8px;\n  }\n  .badge {\n    position: absolute;\n    top: -8px;\n    right: -8px;\n    background: #e74c3c;\n    color: white;\n    padding: 4px 8px;\n    border-radius: 50%;\n    font-size: 12px;\n  }\n</style>\n</head>\n<body>\n  <div class="fixed-header">Fixed Header</div>\n  <div class="card">\n    カードの内容\n    <span class="badge">3</span>\n  </div>\n</body>\n</html>',
@@ -327,7 +327,7 @@ const course: LangCourse = {
       hints: [
         'position: fixed + top: 0 でヘッダー固定',
         'absolute の基準は最寄りの position: relative 祖先',
-        'z-index は positioned 要素にのみ有効',
+        'z-index は positioned 要素と、flex / grid コンテナの子要素に有効',
         'position: sticky; top: 0; でスクロール追従型固定',
       ],
       explanation:
@@ -396,7 +396,7 @@ const course: LangCourse = {
       title: 'Container Queries',
       difficulty: 'advanced',
       description:
-        'Container Queries（@container）は親コンテナのサイズに基づいてスタイルを変更する CSS の最新機能です。従来の @media がビューポート全体の幅を見ていたのに対し、@container は特定のコンテナ要素の幅を見ます。これにより、同じコンポーネントがサイドバーに置かれた時とメインエリアに置かれた時で自動的にレイアウトが変わる、真のコンポーネント指向レスポンシブデザインが可能になります。container-type: inline-size を親に設定し、@container (min-width: ...) でスタイルを分岐します。',
+        'Container Queries（@container）は親コンテナのサイズに基づいてスタイルを変更する CSS の機能です。従来の @media がビューポート全体の幅を見ていたのに対し、@container は特定のコンテナ要素の幅を見ます。これにより、同じコンポーネントがサイドバーに置かれた時とメインエリアに置かれた時で自動的にレイアウトが変わる、真のコンポーネント指向レスポンシブデザインが可能になります。container-type: inline-size を親に設定し、@container (min-width: ...) でスタイルを分岐します。',
       task: 'Container Queries でカードコンポーネントがコンテナ幅 400px 以上で横並びレイアウトに切り替わるようにしてください。',
       initialCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .wide, .narrow {\n    /* container-type を設定 */\n    border: 2px dashed #ccc;\n    padding: 16px;\n    margin: 16px 0;\n  }\n  .wide { width: 600px; }\n  .narrow { width: 300px; }\n  .card {\n    background: #f8f9fa;\n    border-radius: 8px;\n    overflow: hidden;\n  }\n  .card-image { width: 100%; height: 120px; background: #3498db; }\n  .card-content { padding: 16px; }\n  /* @container で横並びに切替 */\n\n</style>\n</head>\n<body>\n  <div class="wide">\n    <div class="card"><div class="card-image"></div><div class="card-content"><h3>Wide</h3><p>広いコンテナ</p></div></div>\n  </div>\n  <div class="narrow">\n    <div class="card"><div class="card-image"></div><div class="card-content"><h3>Narrow</h3><p>狭いコンテナ</p></div></div>\n  </div>\n</body>\n</html>',
       solutionCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .wide, .narrow {\n    container-type: inline-size;\n    border: 2px dashed #ccc;\n    padding: 16px;\n    margin: 16px 0;\n  }\n  .wide { width: 600px; }\n  .narrow { width: 300px; }\n  .card {\n    background: #f8f9fa;\n    border-radius: 8px;\n    overflow: hidden;\n  }\n  .card-image { width: 100%; height: 120px; background: #3498db; }\n  .card-content { padding: 16px; }\n  @container (min-width: 400px) {\n    .card {\n      display: flex;\n    }\n    .card-image {\n      width: 200px;\n      height: auto;\n      min-height: 120px;\n    }\n  }\n</style>\n</head>\n<body>\n  <div class="wide">\n    <div class="card"><div class="card-image"></div><div class="card-content"><h3>Wide</h3><p>広いコンテナ</p></div></div>\n  </div>\n  <div class="narrow">\n    <div class="card"><div class="card-image"></div><div class="card-content"><h3>Narrow</h3><p>狭いコンテナ</p></div></div>\n  </div>\n</body>\n</html>',
@@ -427,7 +427,7 @@ const course: LangCourse = {
         '@media なしでレスポンシブが実現できる',
       ],
       explanation:
-        'auto-fit vs auto-fill: auto-fill はアイテムが足りない場合も空のトラックを生成（グリッド末にスペースが残る）。auto-fit は空トラックを0frに縮小しアイテムが引き伸ばされる。通常は auto-fit が望ましい。subgrid: grid-template-columns: subgrid; で親グリッドのトラックラインを子が継承。フォーム要素のラベルとインプットの幅揃えに便利。grid-auto-flow: dense; は前方の空きスペースに小さいアイテムを詰め込むパッキングアルゴリズム。Masonry レイアウトも将来的にはCSS Gridだけで可能になる予定です（grid-template-rows: masonry 提案中）。',
+        'auto-fit vs auto-fill: auto-fill はアイテムが足りない場合も空のトラックを生成（グリッド末にスペースが残る）。auto-fit は空トラックを0pxに縮小しアイテムが引き伸ばされる。通常は auto-fit が望ましい。subgrid: grid-template-columns: subgrid; で親グリッドのトラックラインを子が継承。フォーム要素のラベルとインプットの幅揃えに便利。grid-auto-flow: dense; は前方の空きスペースに小さいアイテムを詰め込むパッキングアルゴリズム。Masonry レイアウト（高さの違うアイテムを詰めて並べる配置）は、display: grid-lanes として標準化が進んでいます。対応は Safari が先行しており、2026年12月時点で Chrome と Firefox の正式版では使えません。',
     },
     {
       id: 23,
@@ -435,18 +435,18 @@ const course: LangCourse = {
       difficulty: 'advanced',
       description:
         'Webアクセシビリティ（a11y = accessibility の a と y の間の11文字）は、障がいのある人を含むすべてのユーザーがWebを利用できるようにする取り組みです。WCAG (Web Content Accessibility Guidelines) が国際標準で、A, AA, AAA の3レベルがあり、多くの法律はAAレベルを要求します。セマンティックHTML、キーボード操作、色のコントラスト比、ARIAロール、スクリーンリーダー対応が主要な領域です。',
-      task: 'aria-label、role 属性、キーボードナビゲーションを考慮したアクセシブルなナビゲーションを作ってください。',
-      initialCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .nav { display: flex; gap: 8px; background: #2c3e50; padding: 12px; }\n  .nav-link {\n    color: white;\n    text-decoration: none;\n    padding: 8px 16px;\n    border-radius: 4px;\n  }\n  /* フォーカススタイルを追加 */\n\n  .sr-only {\n    /* スクリーンリーダー専用（視覚的に非表示） */\n  }\n</style>\n</head>\n<body>\n  <!-- アクセシブルなナビゲーション -->\n\n  <main>\n    <h1>アクセシブルなページ</h1>\n  </main>\n</body>\n</html>',
-      solutionCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .nav { display: flex; gap: 8px; background: #2c3e50; padding: 12px; }\n  .nav-link {\n    color: white;\n    text-decoration: none;\n    padding: 8px 16px;\n    border-radius: 4px;\n    transition: background 0.2s;\n  }\n  .nav-link:hover,\n  .nav-link:focus-visible {\n    background: rgba(255,255,255,0.2);\n    outline: 2px solid #3498db;\n    outline-offset: 2px;\n  }\n  .sr-only {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    padding: 0;\n    margin: -1px;\n    overflow: hidden;\n    clip: rect(0,0,0,0);\n    white-space: nowrap;\n    border-width: 0;\n  }\n</style>\n</head>\n<body>\n  <a href="#main" class="sr-only">メインコンテンツにスキップ</a>\n  <nav aria-label="メインナビゲーション">\n    <div class="nav" role="menubar">\n      <a href="/" class="nav-link" role="menuitem">ホーム</a>\n      <a href="/about" class="nav-link" role="menuitem">概要</a>\n      <a href="/contact" class="nav-link" role="menuitem">問い合わせ</a>\n    </div>\n  </nav>\n  <main id="main">\n    <h1>アクセシブルなページ</h1>\n  </main>\n</body>\n</html>',
+      task: 'aria-label、スキップリンク、キーボードナビゲーションを考慮したアクセシブルなナビゲーションを作ってください。',
+      initialCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .nav { display: flex; gap: 8px; margin: 0; background: #2c3e50; padding: 12px; list-style: none; }\n  .nav-link {\n    display: block;\n    color: white;\n    text-decoration: none;\n    padding: 8px 16px;\n    border-radius: 4px;\n  }\n  /* フォーカススタイルを追加 */\n\n  .sr-only {\n    /* スクリーンリーダー専用（視覚的に非表示） */\n  }\n  .sr-only:focus {\n    /* フォーカス時は表示（スキップリンク用） */\n  }\n</style>\n</head>\n<body>\n  <!-- アクセシブルなナビゲーション -->\n\n  <main>\n    <h1>アクセシブルなページ</h1>\n  </main>\n</body>\n</html>',
+      solutionCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .nav { display: flex; gap: 8px; margin: 0; background: #2c3e50; padding: 12px; list-style: none; }\n  .nav-link {\n    display: block;\n    color: white;\n    text-decoration: none;\n    padding: 8px 16px;\n    border-radius: 4px;\n    transition: background 0.2s;\n  }\n  .nav-link:hover,\n  .nav-link:focus-visible {\n    background: rgba(255,255,255,0.2);\n    outline: 2px solid #3498db;\n    outline-offset: 2px;\n  }\n  .sr-only {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    padding: 0;\n    margin: -1px;\n    overflow: hidden;\n    clip-path: inset(50%);\n    white-space: nowrap;\n    border-width: 0;\n  }\n  .sr-only:focus {\n    position: static;\n    width: auto;\n    height: auto;\n    margin: 0;\n    overflow: visible;\n    clip-path: none;\n    white-space: normal;\n  }\n</style>\n</head>\n<body>\n  <a href="#main" class="sr-only">メインコンテンツにスキップ</a>\n  <nav aria-label="メインナビゲーション">\n    <ul class="nav">\n      <li><a href="/" class="nav-link">ホーム</a></li>\n      <li><a href="/about" class="nav-link">概要</a></li>\n      <li><a href="/contact" class="nav-link">問い合わせ</a></li>\n    </ul>\n  </nav>\n  <main id="main">\n    <h1>アクセシブルなページ</h1>\n  </main>\n</body>\n</html>',
       expectedOutput: '[ナビゲーション: ホーム | 概要 | 問い合わせ]\nアクセシブルなページ',
       hints: [
         'aria-label でナビに名前を付ける',
         ':focus-visible でキーボードフォーカス時のスタイル',
-        '.sr-only でスクリーンリーダー専用テキスト',
+        '.sr-only でスクリーンリーダー専用テキスト（.sr-only:focus でフォーカス時に表示）',
         'スキップリンクでキーボードユーザーの便宜を図る',
       ],
       explanation:
-        'a11y チェックリスト:\n1. セマンティックHTML: div乱用を避け、nav, main, article 等を使用\n2. 色のコントラスト比: テキスト/背景で4.5:1以上（WCAG AA）\n3. キーボード操作: Tab, Enter, Escape で全要素が操作可能\n4. :focus-visible でフォーカスリングを見やすく（outline を消さない）\n5. alt属性: 装飾画像は alt=""、情報画像は適切な説明\n6. ARIA: aria-label, aria-expanded, aria-hidden, role 等\n7. スキップリンク: キーボードユーザーがナビを飛ばしてメインへ\n8. 動的コンテンツ: aria-live="polite" で変更を通知\nLighthouse の Accessibility スコアやaxe DevTools でチェックできます。',
+        'a11y チェックリスト:\n1. セマンティックHTML: div乱用を避け、nav, main, article 等を使用\n2. 色のコントラスト比: テキスト/背景で4.5:1以上（WCAG AA）\n3. キーボード操作: Tab, Enter, Escape で全要素が操作可能\n4. :focus-visible でフォーカスリングを見やすく（outline を消さない）\n5. alt属性: 装飾画像は alt=""、情報画像は適切な説明\n6. ARIA: aria-label, aria-expanded, aria-hidden, role 等（通常のナビは nav と ul で伝わるため、role="menubar" は付けない）\n7. スキップリンク: キーボードユーザーがナビを飛ばしてメインへ（フォーカス時に表示する）\n8. 動的コンテンツ: aria-live="polite" で変更を通知\nLighthouse の Accessibility スコアやaxe DevTools でチェックできます。',
     },
     {
       id: 24,
@@ -456,23 +456,23 @@ const course: LangCourse = {
         'CSS Scroll Snap はスクロール位置をスナップポイントに吸着させる機能で、カルーセルやフルページスクロールをJSなしで実装できます。scroll-snap-type でスナップの方向と強制度を指定し、scroll-snap-align で各子要素の吸着位置を定義します。scroll-behavior: smooth でスムーズスクロール、overscroll-behavior でバウンス防止も可能です。scrollbar-gutter でスクロールバー分のレイアウトシフトを防止できます。',
       task: 'Scroll Snap で横にスワイプできるカルーセルを作ってください。',
       initialCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .carousel {\n    display: flex;\n    overflow-x: auto;\n    /* Scroll Snap 設定 */\n    gap: 16px;\n    padding: 16px;\n  }\n  .slide {\n    min-width: 300px;\n    height: 200px;\n    border-radius: 12px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    color: white;\n    font-size: 24px;\n    font-weight: bold;\n    flex-shrink: 0;\n    /* スナップ位置 */\n  }\n  .slide:nth-child(1) { background: #e74c3c; }\n  .slide:nth-child(2) { background: #3498db; }\n  .slide:nth-child(3) { background: #2ecc71; }\n  .slide:nth-child(4) { background: #f39c12; }\n</style>\n</head>\n<body>\n  <div class="carousel">\n    <div class="slide">Slide 1</div>\n    <div class="slide">Slide 2</div>\n    <div class="slide">Slide 3</div>\n    <div class="slide">Slide 4</div>\n  </div>\n</body>\n</html>',
-      solutionCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .carousel {\n    display: flex;\n    overflow-x: auto;\n    scroll-snap-type: x mandatory;\n    scroll-behavior: smooth;\n    gap: 16px;\n    padding: 16px;\n    -webkit-overflow-scrolling: touch;\n  }\n  .slide {\n    min-width: 300px;\n    height: 200px;\n    border-radius: 12px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    color: white;\n    font-size: 24px;\n    font-weight: bold;\n    flex-shrink: 0;\n    scroll-snap-align: start;\n  }\n  .slide:nth-child(1) { background: #e74c3c; }\n  .slide:nth-child(2) { background: #3498db; }\n  .slide:nth-child(3) { background: #2ecc71; }\n  .slide:nth-child(4) { background: #f39c12; }\n</style>\n</head>\n<body>\n  <div class="carousel">\n    <div class="slide">Slide 1</div>\n    <div class="slide">Slide 2</div>\n    <div class="slide">Slide 3</div>\n    <div class="slide">Slide 4</div>\n  </div>\n</body>\n</html>',
+      solutionCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .carousel {\n    display: flex;\n    overflow-x: auto;\n    scroll-snap-type: x mandatory;\n    scroll-behavior: smooth;\n    gap: 16px;\n    padding: 16px;\n  }\n  .slide {\n    min-width: 300px;\n    height: 200px;\n    border-radius: 12px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    color: white;\n    font-size: 24px;\n    font-weight: bold;\n    flex-shrink: 0;\n    scroll-snap-align: start;\n  }\n  .slide:nth-child(1) { background: #e74c3c; }\n  .slide:nth-child(2) { background: #3498db; }\n  .slide:nth-child(3) { background: #2ecc71; }\n  .slide:nth-child(4) { background: #f39c12; }\n</style>\n</head>\n<body>\n  <div class="carousel">\n    <div class="slide">Slide 1</div>\n    <div class="slide">Slide 2</div>\n    <div class="slide">Slide 3</div>\n    <div class="slide">Slide 4</div>\n  </div>\n</body>\n</html>',
       expectedOutput: '[スライド1] → スクロールでスナップ → [スライド2] → ...',
       hints: [
         'scroll-snap-type: x mandatory; で横方向に強制スナップ',
         'scroll-snap-align: start; で各スライドの先頭にスナップ',
         'scroll-behavior: smooth; でスムーズスクロール',
-        '-webkit-overflow-scrolling: touch; でiOSの慣性スクロール',
+        'overscroll-behavior-x: contain; で端に達したときに外側がスクロールするのを防ぐ',
       ],
       explanation:
-        'Scroll Snap プロパティ:\n【コンテナ】scroll-snap-type: x/y/both mandatory/proximity（mandatory=強制スナップ, proximity=近い時のみ）, scroll-padding: 値（スナップ位置のオフセット、固定ヘッダー分ずらす等）\n【子要素】scroll-snap-align: start/center/end, scroll-snap-stop: normal/always\nその他のスクロール系CSS: scroll-behavior: smooth(アンカーリンクのスムーズスクロール), overscroll-behavior: contain(バウンス/チェーンスクロール防止), scrollbar-width: thin/none, scrollbar-gutter: stable(スクロールバーのレイアウトシフト防止)。JSの Intersection Observer と組み合わせてスクロール連動UIも実装できます。',
+        'Scroll Snap プロパティ:\n【コンテナ】scroll-snap-type: x/y/both mandatory/proximity（mandatory=強制スナップ, proximity=近い時のみ）, scroll-padding: 値（スナップ位置のオフセット、固定ヘッダー分ずらす等）\n【子要素】scroll-snap-align: start/center/end, scroll-snap-stop: normal/always\nその他のスクロール系CSS: scroll-behavior: smooth(アンカーリンクのスムーズスクロール), overscroll-behavior: contain(バウンス/チェーンスクロール防止), scrollbar-width: thin/none, scrollbar-gutter: stable(スクロールバーのレイアウトシフト防止)。JSの Intersection Observer と組み合わせてスクロール連動UIも実装できます。CSS の animation-timeline: scroll() なら、JSなしでスクロール量に応じてアニメーションを進められます。',
     },
     {
       id: 25,
       title: 'View Transitions API',
       difficulty: 'advanced',
       description:
-        'View Transitions API はページ遷移やDOM変更時のアニメーションを宣言的に制御するブラウザAPI+CSSの組み合わせです。document.startViewTransition() でDOMの変更前後のスナップショットを取り、CSSの ::view-transition-old / ::view-transition-new 擬似要素でアニメーションを定義します。view-transition-name で特定要素に名前を付けると、そのの要素がページ間で「移動」するような演出が可能です。SPA (React/Vue等) でもMPA (SSR) でも利用できます。',
+        'View Transitions API はページ遷移やDOM変更時のアニメーションを宣言的に制御するブラウザAPI+CSSの組み合わせです。document.startViewTransition() でDOMの変更前後のスナップショットを取り、CSSの ::view-transition-old / ::view-transition-new 擬似要素でアニメーションを定義します。view-transition-name で特定要素に名前を付けると、その要素がページ間で「移動」するような演出が可能です。SPA (React/Vue等) でもMPA (SSR) でも利用できます。',
       task: 'view-transition-name を使って、タブ切り替え時に要素がフェードで遷移するUIを作ってください。',
       initialCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }\n  .tab {\n    padding: 8px 16px;\n    border: none;\n    border-radius: 8px;\n    cursor: pointer;\n    background: #e0e0e0;\n  }\n  .tab.active { background: #3498db; color: white; }\n  .content {\n    padding: 20px;\n    border-radius: 8px;\n    background: #f8f9fa;\n    min-height: 100px;\n    /* view-transition-name を設定 */\n  }\n  /* View Transition のCSS */\n\n</style>\n</head>\n<body>\n  <div class="tabs">\n    <button class="tab active" onclick="switchTab(1)">Tab 1</button>\n    <button class="tab" onclick="switchTab(2)">Tab 2</button>\n  </div>\n  <div class="content" id="content">Tab 1 の内容です。</div>\n  <script>\n    function switchTab(num) {\n      // View Transition で切替\n    }\n  </script>\n</body>\n</html>',
       solutionCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }\n  .tab {\n    padding: 8px 16px;\n    border: none;\n    border-radius: 8px;\n    cursor: pointer;\n    background: #e0e0e0;\n  }\n  .tab.active { background: #3498db; color: white; }\n  .content {\n    padding: 20px;\n    border-radius: 8px;\n    background: #f8f9fa;\n    min-height: 100px;\n    view-transition-name: content-panel;\n  }\n  ::view-transition-old(content-panel) {\n    animation: fadeOut 0.3s ease;\n  }\n  ::view-transition-new(content-panel) {\n    animation: fadeIn 0.3s ease;\n  }\n  @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }\n  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }\n</style>\n</head>\n<body>\n  <div class="tabs">\n    <button class="tab active" onclick="switchTab(1)">Tab 1</button>\n    <button class="tab" onclick="switchTab(2)">Tab 2</button>\n  </div>\n  <div class="content" id="content">Tab 1 の内容です。</div>\n  <script>\n    const data = { 1: "Tab 1 の内容です。", 2: "Tab 2 の内容です。" };\n    function switchTab(num) {\n      document.querySelectorAll(".tab").forEach((t, i) => t.classList.toggle("active", i === num - 1));\n      if (document.startViewTransition) {\n        document.startViewTransition(() => { document.getElementById("content").textContent = data[num]; });\n      } else {\n        document.getElementById("content").textContent = data[num];\n      }\n    }\n  </script>\n</body>\n</html>',
@@ -522,14 +522,14 @@ const course: LangCourse = {
         'transition: clip-path 0.3s; でアニメーション可能',
       ],
       explanation:
-        'clip-path の形状関数:\n- circle(半径 at 中心X 中心Y): 円\n- ellipse(横半径 横半径 at 中心X 中心Y): 楕円\n- polygon(x1 y1, x2 y2, ...): 多角形（任意の頂点数）\n- inset(上 右 下 左 round 角丸): 矩形切り抜き\n- path("SVG path データ"): SVGパスで複雑な形状\nクリエイティブな活用: hover でpolygon の頂点をアニメーションして形状モーフィング、スクロール連動で clip-path を変化させるリビール効果。Clippy (bennettfeely.com/clippy/) というツールでpolygonを視覚的に生成できます。shape-outside: circle(); と float を組み合わせると、テキストが円形に回り込むデザインも可能です。',
+        'clip-path の形状関数:\n- circle(半径 at 中心X 中心Y): 円\n- ellipse(横半径 縦半径 at 中心X 中心Y): 楕円\n- polygon(x1 y1, x2 y2, ...): 多角形（任意の頂点数）\n- inset(上 右 下 左 round 角丸): 矩形切り抜き\n- path("SVG path データ"): SVGパスで複雑な形状\nクリエイティブな活用: hover でpolygon の頂点をアニメーションして形状モーフィング、スクロール連動で clip-path を変化させるリビール効果。polygon の頂点は、Firefox の開発者ツールにあるシェイプパスエディターで、画面を見ながら調整できます。shape-outside: circle(); と float を組み合わせると、テキストが円形に回り込むデザインも可能です。',
     },
     {
       id: 28,
       title: 'CSS パフォーマンス最適化',
       difficulty: 'advanced',
       description:
-        'CSSパフォーマンスはレンダリング速度、ファイルサイズ、アニメーションの滑らかさに影響します。ブラウザのレンダリングパイプライン（Style → Layout → Paint → Composite）を理解し、どのプロパティ変更がどのステップを再実行させるかを知ることが重要です。transform/opacity はComposite のみ、width/height は Layout から再計算されます。Core Web Vitals（LCP, FID, CLS）のスコア改善にもCSS最適化が寄与します。',
+        'CSSパフォーマンスはレンダリング速度、ファイルサイズ、アニメーションの滑らかさに影響します。ブラウザのレンダリングパイプライン（Style → Layout → Paint → Composite）を理解し、どのプロパティ変更がどのステップを再実行させるかを知ることが重要です。transform/opacity はComposite のみ、width/height は Layout から再計算されます。Core Web Vitals（LCP, INP, CLS）のスコア改善にもCSS最適化が寄与します。',
       task: 'パフォーマンスを考慮したアニメーション（GPU加速対応）とクリティカルCSSの概念を示すコードを書いてください。',
       initialCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  /* クリティカルCSS: ファーストビューに必要な最小限のスタイル */\n\n  .animate-good {\n    /* パフォーマンスの良いアニメーション */\n  }\n  .animate-bad {\n    /* パフォーマンスの悪いアニメーション */\n  }\n</style>\n</head>\n<body>\n  <div class="animate-good">Good Animation</div>\n  <div class="animate-bad">Bad Animation</div>\n</body>\n</html>',
       solutionCode: '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<style>\n  body { font-family: sans-serif; padding: 20px; }\n\n  .animate-good {\n    padding: 20px;\n    background: #2ecc71;\n    color: white;\n    border-radius: 8px;\n    margin-bottom: 16px;\n    will-change: transform;\n    transition: transform 0.3s ease, opacity 0.3s ease;\n  }\n  .animate-good:hover {\n    transform: translateX(20px) scale(1.02);\n    opacity: 0.9;\n  }\n\n  .animate-bad {\n    padding: 20px;\n    background: #e74c3c;\n    color: white;\n    border-radius: 8px;\n    width: 300px;\n    transition: width 0.3s ease, margin-left 0.3s ease;\n  }\n  .animate-bad:hover {\n    width: 350px;\n    margin-left: 20px;\n  }\n\n  .content-visibility {\n    content-visibility: auto;\n    contain-intrinsic-size: 0 500px;\n  }\n</style>\n</head>\n<body>\n  <div class="animate-good">Good: transform + opacity (GPU)</div>\n  <div class="animate-bad">Bad: width + margin (Layout再計算)</div>\n  <div class="content-visibility">\n    <p>content-visibility: auto でオフスクリーンのレンダリングを遅延</p>\n  </div>\n</body>\n</html>',
@@ -560,7 +560,7 @@ const course: LangCourse = {
         'oklch は知覚的に均一な色空間',
       ],
       explanation:
-        'モダンカラー関数の利点:\n- oklch(): 知覚的に均一。同じ chroma 値なら異なる hue でも同程度の鮮やかさに見える（hsl の saturation は色相により知覚が異なる）。L=明度(0=黒,1=白), C=彩度(0=無彩色), H=色相(角度)\n- color-mix(in oklch, blue 60%, red 40%): 指定色空間で混色。in srgb, in oklch, in lab 等\n- relative color syntax: oklch(from var(--base) calc(l + 0.2) c h) で既存色から派生（まだ一部ブラウザ対応中）\n- @color-profile, color(): Display P3等の広色域対応\nデザインシステムでは oklch ベースでカラーパレットを構築し、CSS変数で管理するのが最新のベストプラクティスです。',
+        'モダンカラー関数の利点:\n- oklch(): 知覚的に均一。同じ chroma 値なら異なる hue でも同程度の鮮やかさに見える（hsl の saturation は色相により知覚が異なる）。L=明度(0=黒,1=白), C=彩度(0=無彩色), H=色相(角度)\n- color-mix(in oklch, blue 60%, red 40%): 指定色空間で混色。in srgb, in oklch, in lab 等\n- relative color syntax: oklch(from var(--base) calc(l + 0.2) c h) で既存色から派生（主要ブラウザすべてで利用可能）\n- color(): color(display-p3 1 0 0) のように Display P3 等の広色域の色を指定（独自の色プロファイルを読み込む @color-profile は、対応ブラウザがまだない）\nデザインシステムでは oklch ベースでカラーパレットを構築し、CSS変数で管理するのが最新のベストプラクティスです。',
     },
     {
       id: 30,

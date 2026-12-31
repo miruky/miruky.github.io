@@ -6,6 +6,7 @@ import { grammar650 } from '@/data/english/grammar-650';
 import { grammar800 } from '@/data/english/grammar-800';
 import { grammar950 } from '@/data/english/grammar-950';
 import { useEnglishProgress } from '@/hooks/useEnglishProgress';
+import { shuffleChoices } from '@/lib/shuffle-choices';
 import type { GrammarQuestion, ToeicLevel } from '@/data/english/types';
 
 type QuizMode = 'menu' | 'quiz' | 'result';
@@ -29,7 +30,7 @@ export default function GrammarQuiz({ onBack }: { onBack: () => void }) {
 
   const startQuiz = useCallback(() => {
     const pool = allByLevel[level];
-    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, batchSize);
+    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, batchSize).map(q => shuffleChoices(q));
     setQuestions(shuffled);
     setCurrent(0);
     setSelected(null);

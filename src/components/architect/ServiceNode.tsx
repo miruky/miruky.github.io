@@ -62,7 +62,7 @@ function ServiceNode({ data, selected }: NodeProps<ServiceNodeType>) {
 
       <div className="flex items-center gap-2">
         <AwsServiceIcon serviceId={data.serviceId} category={data.category} size={22} />
-        <span className="text-xs font-bold text-slate-700 whitespace-nowrap">{data.label}</span>
+        <span className="text-xs font-bold text-slate-700 dark:text-slate-100 whitespace-nowrap">{data.label}</span>
       </div>
     </div>
   );
