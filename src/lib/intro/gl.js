@@ -301,11 +301,12 @@ function makePost() {
 void main(){vec4 a=S(vec2(-2,2)),b=S(vec2(0,2)),c=S(vec2(2,2)),d=S(vec2(-2,0)),e=S(vec2(0)),f=S(vec2(2,0)),g=S(vec2(-2)),h=S(vec2(0,-2)),i=S(vec2(2,-2)),j=S(vec2(-1,1)),k=S(vec2(1)),l=S(vec2(-1)),m=S(vec2(1,-1));o=e*.125+(a+c+g+i)*.03125+(b+d+f+h)*.0625+(j+k+l+m)*.125;}`);
   const UP = prog(`uniform sampler2D s;uniform float k;void main(){vec2 q=1./vec2(textureSize(s,0));vec4 c=texture(s,uv)*4.;c+=(texture(s,uv+vec2(q.x,0))+texture(s,uv-vec2(q.x,0))+texture(s,uv+vec2(0,q.y))+texture(s,uv-vec2(0,q.y)))*2.;c+=texture(s,uv+q)+texture(s,uv-q)+texture(s,uv+vec2(q.x,-q.y))+texture(s,uv+vec2(-q.x,q.y));o=c/16.*k;}`);
   const AN = prog(`uniform sampler2D s;uniform float st;uniform float th;void main(){vec2 q=1./vec2(textureSize(s,0));vec3 c=vec3(0);float w=0.;for(int i=-7;i<=7;i++){float g=exp(-float(i*i)*.045);vec3 x=texture(s,uv+vec2(float(i)*st*q.x,0)).rgb;if(th>0.){x=max(x-th,0.);x/=1.+max(x.r,max(x.g,x.b))*.12;}c+=x*g;w+=g;}o=vec4(c/w,1);}`);
+  // 光だけの所にも、明るさぶんの不透明度を持たせる。0のままだと、画面の色に合わせる変換（sRGB以外のモニター）で光が消える
   const FIN = prog(`uniform sampler2D s,b,an;uniform float bl,ca,vg,gr,ex,anK,fr,sat2;uniform vec3 anC,flash;
 vec3 tm(vec3 v){v=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777)*v;v=(v*(v+.0245786)-.000090537)/(v*(.983729*v+.4329510)+.238081);v=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*v;return sat(v);}
 vec3 get(vec2 u){return texture(s,u).rgb+texture(b,u).rgb*bl;}
 void main(){vec2 d=uv-.5;float r2=dot(d,d);vec3 w=vec3(0),c=vec3(0);for(int i=0;i<5;i++){float k=float(i)/4.;vec3 m=vec3(sat(1.-k*2.),1.-abs(k*2.-1.),sat(k*2.-1.));c+=get(.5+d*(1.-(k-.5)*ca*r2*4.))*m;w+=m;}c/=w;
-c+=texture(an,uv).rgb*anC*anK;c+=flash;float cov=sat(texture(s,uv).a);c*=ex*mix(1.,1.-vg*r2*2.2,cov);float l=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(l),c,sat2),0.);c=pow(tm(c),vec3(1./2.2));float g=h21(gl_FragCoord.xy+fr*vec2(17.13,7.7))+h21(gl_FragCoord.xy*1.7+fr*3.1)-1.;c+=g*gr*(.35+.65*(1.-l/(1.+l)))*cov;c+=(h21(gl_FragCoord.xy+91.)-.5)/255.;o=vec4(max(c,0.),cov);}`);
+c+=texture(an,uv).rgb*anC*anK;c+=flash;float cov=sat(texture(s,uv).a);c*=ex*mix(1.,1.-vg*r2*2.2,cov);float l=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(l),c,sat2),0.);c=pow(tm(c),vec3(1./2.2));float g=h21(gl_FragCoord.xy+fr*vec2(17.13,7.7))+h21(gl_FragCoord.xy*1.7+fr*3.1)-1.;c+=g*gr*(.35+.65*(1.-l/(1.+l)))*cov;c+=(h21(gl_FragCoord.xy+91.)-.5)/255.;c=clamp(c,0.,1.);o=vec4(c,max(cov,max(c.r,max(c.g,c.b))));}`);
   // 光のにじむ幅が細かさで変わらないよう、縮小版の大きさは窓だけで決める
   const lv = (i) => target(() => [Math.max(2, Math.floor(VIEW[2]) >> i), Math.max(2, Math.floor(VIEW[3]) >> i)]);
   const M = [1, 2, 3, 4, 5, 6, 7].map((i) => [lv(i), lv(i)]);
