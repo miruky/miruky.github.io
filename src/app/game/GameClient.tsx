@@ -7,9 +7,11 @@ import dynamic from 'next/dynamic';
 const TypingGame = dynamic(() => import('@/components/TypingGame'), { ssr: false });
 const BlockGame = dynamic(() => import('@/components/BlockGame'), { ssr: false });
 const QuizGame = dynamic(() => import('@/components/QuizGame'), { ssr: false });
-const FPSGame = dynamic(() => import('@/components/fps/FPSGame'), { ssr: false });
 
-type GameMode = 'select' | 'typing' | 'blocks' | 'quiz' | 'fps';
+/** 別リポジトリで公開しているFPS。サイトへ戻る導線がないので別タブで開く */
+const FPS_URL = 'https://miruky.github.io/reflesh-fps-game-miruky/';
+
+type GameMode = 'select' | 'typing' | 'blocks' | 'quiz';
 
 export default function GameClient() {
   const [mode, setMode] = useState<GameMode>('select');
@@ -93,12 +95,14 @@ export default function GameClient() {
               <p className="text-xs text-slate-400">IPA試験レベルの選択問題</p>
             </motion.button>
 
-            {/* FPSゲーム */}
-            <motion.button
+            {/* FPSゲーム(外部) */}
+            <motion.a
+              href={FPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.55 }}
-              onClick={() => setMode('fps')}
               className="glass-card p-6 hover-card neon-border text-center group transition-all"
             >
               <div className="w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br from-red-500/20 to-orange-500/20 flex items-center justify-center border border-red-500/20 group-hover:border-red-500/40 transition-colors">
@@ -109,9 +113,9 @@ export default function GameClient() {
                   <line x1="8" y1="12" x2="16" y2="12" />
                 </svg>
               </div>
-              <h3 className="text-lg font-bold text-white mb-1">FPSシューティング</h3>
-              <p className="text-xs text-slate-400">3D本格FPS ― 敵を殲滅せよ</p>
-            </motion.button>
+              <h3 className="text-lg font-bold text-white mb-1">FPS-reFlesh</h3>
+              <p className="text-xs text-slate-400">PC向け3D FPS・別タブで開く</p>
+            </motion.a>
           </div>
 
           <p className="text-slate-600 text-[10px] mt-8">ゲーム内メニューからいつでも戻れます</p>
@@ -121,7 +125,6 @@ export default function GameClient() {
       {mode === 'typing' && <TypingGame onBack={() => setMode('select')} />}
       {mode === 'blocks' && <BlockGame onBack={() => setMode('select')} />}
       {mode === 'quiz' && <QuizGame onBack={() => setMode('select')} />}
-      {mode === 'fps' && <FPSGame onBack={() => setMode('select')} />}
     </div>
   );
 }
