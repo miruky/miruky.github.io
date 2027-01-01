@@ -181,6 +181,7 @@ export function play({ root, canvas, onStart, onHideSkip, onEnd }) {
     clearTimeout(limit);
 
     let t = 0;
+    let e = 0;
     let last = 0;
     let slow = 0;
     let shown = false;
@@ -192,7 +193,15 @@ export function play({ root, canvas, onStart, onHideSkip, onEnd }) {
       if (last && now - last < 12.5) return;
       const dt = last ? now - last : 0;
       last = now;
-      t += (Math.min(dt, 80) / 1000) * pace(t);
+      const d = Math.min(dt, 80) / 1000;
+      if (t === TIMES.warp) {
+        // ワープの間は映像の時計を止め、トンネルの時計だけを進める
+        e += d;
+        if (e >= TIMES.warpLen) { t += e - TIMES.warpLen; e = TIMES.warpLen; }
+      } else {
+        const next = t + d * pace(t);
+        t = t < TIMES.warp && next >= TIMES.warp ? TIMES.warp : next;
+      }
       // 遅れが続いたら、細かさを1段下げる
       if (dt > 0 && dt < 400) slow = Math.max(0, slow + (dt > 21 ? Math.min(dt / 17, 4) - 1 : -0.35));
       if (slow > 9 && t < TIMES.end) {
@@ -207,9 +216,9 @@ export function play({ root, canvas, onStart, onHideSkip, onEnd }) {
         root.style.background = 'none';
       }
       if (scene) {
-        const shake = scene.frame(t) * L.px;
+        const shake = scene.frame(t, e) * L.px;
         canvas.style.transform = shake > 0.2 ? `translate(${(Math.sin(t * 101) * shake).toFixed(1)}px,${(Math.cos(t * 87) * shake).toFixed(1)}px) scale(${(1 + shake / 420).toFixed(4)})` : '';
-        if (t > TIMES.scan + 1.6) release();
+        if (t > TIMES.scan + 1.72) release();
       }
       if (shown) anims.forEach((x) => x.seek(t));
       if (t > TIMES.land) root.style.pointerEvents = 'none';

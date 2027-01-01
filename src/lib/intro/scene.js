@@ -16,7 +16,9 @@ export const ASSET = {
 export const NOISE_K = { R: [0.807285, 0.5], B: [0.848281, 0.5], A: [0.875944, 0.5] };
 
 // 場面の時刻（秒）
-const T0=.25,WD=2.45,TR=2.70,MP=2.92,SKN=2.80,HIT=4.45,SLOW=HIT+.17,RS=5.72,XO=RS+.92,XD=.62,LA=XO+.50,AR=LA+.12,BK=8.62,END=9.67,WI=9.40,SC=9.33,LD=9.79;
+const T0=.25,WD=2.45,TR=2.70,MP=2.92,SKN=2.80,HIT=4.45,SLOW=HIT+.17,RS=5.72,XO=RS+.92,XD=.62,LA=XO+.50,AR=LA+.12,BK=8.62,END=9.67,WI=9.40,SC=9.33,LD=9.95;
+// ワープの場面。時計を WT で止めて、トンネルだけを WL 秒走らせる（WT では裏の銀河がもう映っていない）
+const WT=6.625,WL=1.25;
 const D=1500,I=[1010,522],TH=17,GC=[985,520],rad=Math.PI/180,TK=[139.7,35.7];
 const CT=[['',103.8,1.35],['',151.2,-33.9],['',72.9,19.1],['',55.3,25.2],['',8.7,50.1],['',-.1,51.5],['',18.4,-33.9],['',-122.4,37.8],['',-74,40.7],['',-46.6,-23.5],['',36.8,-1.3],['',18.1,59.3],['',100.5,13.8],['',-3.7,40.4]];
 const km=(a,b)=>{const p=a[1]*rad,q=b[1]*rad,h=Math.sin((q-p)/2)**2+Math.cos(p)*Math.cos(q)*Math.sin((b[0]-a[0])*rad/2)**2;return 2*6371*Math.asin(Math.sqrt(h))};
@@ -189,7 +191,7 @@ const astro=(tx,L)=>{
   draw(t,GA,lp){const m=at(t),hit=t>=HIT;wipe(F);
    let ld,lc,amb,ex=1,rk,ref;if(hit){const dx=GC[0]-m.x,dy=GC[1]-m.y,l=Math.hypot(dx,dy)+1;ld=[dx/l,dy/l];const f=Math.exp(-(t-HIT)*4);lc=[1.7+5*f,1.15+5*f,.95+5.4*f];amb=[.92,.78,.66];rk=.8;ref=.42;ex=1+1.6*E.i2(m.u)}else{const c=seg(t,HIT-1,HIT),g=[mix(1330,I[0],c*c),mix(200,I[1],c*c)],p=c>0?g:lp,dx=p[0]-m.x,dy=p[1]-m.y,l=Math.hypot(dx,dy)+1,n=Math.exp(-l*l/90000)*(c>0?E.s(c)*1.6:lp[2]);ld=[dx/l,dy/l];lc=c>0?[.9*n,1.15*n,1.6*n]:[1.6*n,1.2*n,.85*n];amb=[.52,.52,.62];rk=.7;ref=.35}
    clip(F,[m.x-m.h,m.y-m.h,m.x+m.h,m.y+m.h]);full(MP2,F,{t,uI:im,uH:GA,c:[m.x,m.y],ld,sz:m.h,ro:m.ro,sq:m.sq,bend:m.bend,blink:m.blink,ex,ref,rk,lod:Math.max(0,Math.log2(708/m.h*W/F.w)-.35),lm:m.lm,lc,amb});clip(F);mips(F)},
-  over(t,T,al=1){const m=at(t);if(m.u>0){const b=at(t-.10);full(TL,T,{t,a:[b.x,b.y],b:[m.x,m.y],w:Math.max(m.h*.42,10),k:E.s(seg(m.u,.03,.25))*(1-E.s(seg(t,LN1-.03,LN1+.05)))},'add')}al*=1-E.s(seg(m.u,.74,.90));if(al>0)full(CP,T,{t,uS:F,al},'over')}}};
+  over(t,T,al=1){const m=at(t);if(m.u>0){const b=at(t-.10);full(TL,T,{t,a:[b.x,b.y],b:[m.x,m.y],w:Math.max(m.h*.42,10),k:E.s(seg(m.u,.03,.25))*(1-E.s(seg(t,LN1-.11,LN1-.04)))},'add')}al*=1-E.s(seg(m.u,.74,.90));if(al>0)full(CP,T,{t,uS:F,al},'over')}}};
 
 // ---------------- 割れるガラス ----------------
 const glass=(tx,GA,INK,am,L,ql,S)=>{
@@ -289,8 +291,11 @@ in vec3 P,Nr;in vec2 lp;in vec4 ed;flat in float ty2;out vec4 o;uniform float ha
   return{ap}}}};
 
 // ---------------- 光のトンネル（銀河の芯を抜けた先） ----------------
-const tunnel=()=>prog(`uniform sampler2D uS,uH;uniform vec2 C;uniform float Rw,k,rim,tun,dim,glw;void main(){vec4 s=texture(uS,uv);s.rgb*=dim;s.a=1.;vec2 d=px-C;float r=length(d);vec2 n=d/max(r,1e-3);
-  if(tun>0.){float an=atan(d.y,d.x);float z=420./(r+30.);an+=z*.10;vec3 q=vec3(cos(an),sin(an),0.)*.55+vec3(0,0,z*.16+t*1.25);float a=ridge(q*vec3(1.6,1.6,.55)),b=texture(uN,vec3(cos(an)*2.3,sin(an)*2.3,z*.05+t*.8)).b;float st=pow(a,3.)*1.3+pow(smoothstep(.55,.9,b),2.)*2.6;vec3 c=mix(vec3(.10,.30,1.2),vec3(.85,.20,1.0),texture(uN,vec3(n*.5,t*.2)).r*1.6-.3);c=mix(c,vec3(1.5,.92,.45),smoothstep(700.,40.,r)*.55);s.rgb+=c*st*tun*smoothstep(Rw*.98,Rw*1.5+60.,r)*(.35+r/900.);}
+const tunnel=()=>prog(`uniform sampler2D uS,uH;uniform vec2 C;uniform float Rw,k,rim,tun,dim,glw,wa,ro;void main(){vec4 s=texture(uS,uv);s.rgb*=dim;s.a=1.;vec2 d=px-C;float r=length(d);vec2 n=d/max(r,1e-3);
+  if(tun>0.){float an=atan(d.y,d.x);float z=420./(r+30.);an+=z*.10+ro;vec3 q=vec3(cos(an),sin(an),0.)*.55+vec3(0,0,z*.16+t*1.25);float a=ridge(q*vec3(1.6,1.6,.55)),b=texture(uN,vec3(cos(an)*2.3,sin(an)*2.3,z*.05+t*.8)).b;float st=pow(a,3.)*1.3+pow(smoothstep(.55,.9,b),2.)*2.6;vec3 c=mix(vec3(.10,.30,1.2),vec3(.85,.20,1.0),texture(uN,vec3(n*.5,t*.2)).r*1.6-.3);c=mix(c,vec3(1.5,.92,.45),smoothstep(700.,40.,r)*.55);s.rgb+=c*st*tun*smoothstep(Rw*.98,Rw*1.5+60.,r)*(.35+r/900.);
+   // 加速している間だけ、細い光の線が手前へ流れる
+   if(wa>0.)for(int i=0;i<2;i++){float N=i<1?150.:230.,ac=(atan(d.y,d.x)+ro*.6)/6.2832*N,id=mod(floor(ac),N),h=h21(vec2(id,7.+float(i)*31.)),h2=h21(vec2(id,53.+float(i)*17.));if(h2<.45)continue;float f=fract(h*7.3+t*(.75+h*.6)-log(r*.02+.35)*.42),ln=smoothstep(.0,.03,f)*smoothstep(.34,.03,f),x=(fract(ac)-.5)/N*6.2832*r/(.9+r*.0022);
+    s.rgb+=mix(vec3(.55,.85,1.7),vec3(1.5,1.1,1.7),h)*exp(-x*x)*ln*smoothstep(40.,330.,r)*wa*(.9+1.9*h2);}}
   s.rgb+=glw*vec3(1.25,1.05,1.65)*(exp(-r/55.)*3.2+exp(-r/210.)*.75);
   if(Rw>0.){float u=r/Rw,e=smoothstep(1.,1.-2.5/Rw,u);if(u<1.){float src=mix(.53565*length(uV.zw)*tan(u*1.22)/tan(1.22),r,k);vec2 q=C+n*src;vec2 hu=(q-uV.xy)/uV.zw;vec4 hc=vec4(0);for(int i=0;i<5;i++){float ca=(float(i)-2.)*.006*(1.-k)*u*u;vec2 z=clamp(hu+(hu-.5)*ca,0.,1.);vec4 x=texture(uH,vec2(z.x,1.-z.y));hc+=vec4(x.rgb*vec3(i<3,i>0&&i<4,i>1)/3.,x.a*.2);}
     vec2 ee=min(hu,1.-hu);float hw=.002+.16*(1.-k);hc.rgb*=smoothstep(0.,hw,min(ee.x,ee.y)+.002*k)*(1.+.7*(1.-k));s=mix(s,hc,e);}
@@ -320,8 +325,9 @@ const sheet=(net,L)=>{
   float A=2.*h.x,B=2.*h.y,Q=1.5708*r,P=2.*(A+B)+4.*Q,U=u*P,s;
   if(q.x>0.&&q.y>0.)s=(p.y<0.?(p.x>0.?A:2.*(A+B)+3.*Q):(p.x>0.?A+Q+B:2.*A+B+2.*Q))+r*((p.x>0.)==(p.y>0.)?atan(q.y,q.x):atan(q.x,q.y));
   else if(q.y>q.x)s=p.y<0.?p.x+h.x:A+B+2.*Q+h.x-p.x;else s=p.x>0.?A+Q+p.y+h.y:2.*A+B+3.*Q+h.y-p.y;
-  float w=U-s,x=U>P-30.?mod(w+30.,P)-30.:w;
-  float on=(w>=0.?1.:exp(-w*w*.35))*mix(smoothstep(-2.,18.,s),1.,smoothstep(P-110.,P-10.,U));
+  // 書き始めは長いぼかしにしておき、一周してきた先頭の光が、その上をなぞって埋める。どの瞬間にも切れ目ができない
+  float w=U-s,w2=w-P,x=U>P-30.?mod(w+30.,P)-30.:w;
+  float on=max((w>=0.?1.:exp(-w*w*.35))*smoothstep(0.,.17*P,s),w2>=0.?1.:exp(-w2*w2*.35));
   // 先頭の光。尾は線の太さまで細くなる
   float hd=(x>=0.?exp(-x/60.)*exp(-d*d*(.15+.010*x)):exp(-(x*x+d*d)*.15))*hg;
   o=vec4((vec3(.35,.9,1.5)*(exp(-d*d*1.6)*.75+exp(-d*.22)*.12)*on+vec3(3.2,3.84,4.8)*hd)*al,0.);}`);
@@ -377,15 +383,16 @@ const sheet=(net,L)=>{
   const e=pos.earth,rot=E.io(seg(t,LA+.15,BK+.75)),R=RR.earth*e.s,day=E.s(seg(t,SC+.30,SC+.72)),scan=t>SC?mix(e.x-R*1.25,e.x+R*1.3,E.s(seg(t,SC,SC+.66))):-1e4;
   net.globe(t,Ft,{ctr:[e.x,e.y],s:R,lon0:mix(156,9,rot),la0:mix(.60,.314,rot),al:1-E.s(seg(t,SC+.72,SC+1.0)),scan,arc:E.s(seg(t,AR-.1,AR))*(1-E.s(seg(t,SC+.25,SC+.70))),day,rk:1-E.s(seg(t,SC+.55,SC+1.0))});
   // 光の線が枠を描く
-  const fx=seg(t,SC-.10,SC+.86),fu=1.09*(fx<.18?fx*fx/.36:fx<.78?fx-.09:.8-(1-fx)*(1-fx)/.44)/.8;
-  // 一周したあとも先頭の光は少し進み、線になじんで消える。そのあと、本物の枠に入れ替わる
-  if(fx>0&&t<SC+1.56)full(FR,Ft,{u:fu,hg:1-E.s(seg(fu,.97,1.085)),al:.85*(1-E.s(seg(t,SC+.80,SC+1.55))),bx:L.panel,r:L.panelR},'add');
+  // 角を曲がって閉じるころには、ゆっくりになる
+  const fx=seg(t,SC-.20,SC+1.15),fu=1.18*(fx<.15?fx*fx/.3:fx<.6?fx-.075:.725-(1-fx)*(1-fx)/.8)/.725;
+  // 一周したあとも先頭の光は進み、書き始めのぼかしを埋めながら線になじんで消える。そのあと、本物の枠に入れ替わる
+  if(fx>0&&t<SC+1.70)full(FR,Ft,{u:fu,hg:1-E.s(seg(fu,1.03,1.175)),al:.85*(1-E.s(seg(t,SC+.95,SC+1.69))),bx:L.panel,r:L.panelR},'add');
   return{bk,cov}}}};
 
 /** ヒーローの部品をいつ、どう動かすか（t は秒） */
-export const TIMES={dur:11.4,reveal:BK-.1,wipe:WI,scan:SC,land:LD+.06,back:BK+.4,end:END,skipHide:XO+.2};
-/** 映像の時間の進み方。1が等速。銀河に吸い込まれる場面だけゆっくり進めて、約0.8秒長く見せる */
-export const pace=t=>1-.46*E.s(seg(t,RS-.30,RS-.04))*(1-E.s(seg(t,XO-.28,XO+.04)));
+export const TIMES={dur:11.56,warp:WT,warpLen:WL,reveal:BK-.1,wipe:WI,scan:SC,land:LD+.06,back:BK+.4,end:END,skipHide:XO+.2};
+/** 映像の時間の進み方。1が等速。銀河に吸い込まれる場面だけゆっくり進めて、約1秒長く見せる */
+export const pace=t=>1-.54*E.s(seg(t,RS-.30,RS-.04))*(1-E.s(seg(t,XO-.28,XO+.04)));
 export const ORDER=KS;
 
 export function createScene(L,ql){
@@ -394,15 +401,16 @@ export function createScene(L,ql){
  // ガラス越しに見える範囲（ずれて見えるぶんの余白つき）
  const seen=t=>{if(t>=HIT)return[win[0]-320,win[1]-320,win[2]+320,win[3]+320];const{foc,zm}=gs.cam(t),m=230;return[Math.min(foc[0]-vw/2/zm,L.box[0])-m,Math.min(foc[1]-vh/2/zm,L.box[1])-m,Math.max(foc[0]+vw/2/zm,L.box[2])+m,Math.max(foc[1]+vh/2/zm,L.box[3])+m]};
  return{prepare:gs.prepare,
-  /** t 秒の絵を描き、画面の揺れの大きさを返す */
-  frame(t){
+  /** t 秒の絵を描き、画面の揺れの大きさを返す。e はワープの場面に入ってからの秒 */
+  frame(t,e=0){
+   const held=e>0&&e<WL,wa=E.s(seg(e,0,.40))*(1-E.s(seg(e,WL-.42,WL)));
    const o1=seg(t,XO,XO+XD);let src=S,ap=0,sk=0,cov=1;
-   if(t<XO+.25){ga.draw(t,seen(t));{const p=tx.penAt(seg(t,T0,T0+WD));am.draw(t,ga.F,[p[0],p[1],E.s(seg(t,T0,T0+.2))*(1-E.s(seg(t,T0+WD,T0+WD+.3)))])}if(t>=HIT&&t<SW){am.over(t,ga.F);mips(ga.F)}if(t<HIT+.6)net.ink(t);ap=gs.draw(t).ap;if(t>HIT+.10&&t<SW)am.over(t,S,E.s(seg(t,HIT+.10,HIT+.50)));sk=t>=HIT?Math.exp(-(t-HIT)*7)*16:seg(t,HIT-.5,HIT)*1.1}
+   if(t<XO+.25&&!held){ga.draw(t,seen(t));{const p=tx.penAt(seg(t,T0,T0+WD));am.draw(t,ga.F,[p[0],p[1],E.s(seg(t,T0,T0+.2))*(1-E.s(seg(t,T0+WD,T0+WD+.3)))])}if(t>=HIT&&t<SW){am.over(t,ga.F);mips(ga.F)}if(t<HIT+.6)net.ink(t);ap=gs.draw(t).ap;if(t>HIT+.10&&t<SW)am.over(t,S,E.s(seg(t,HIT+.10,HIT+.50)));sk=t>=HIT?Math.exp(-(t-HIT)*7)*16:seg(t,HIT-.5,HIT)*1.1}
    if(t>=XO-.01)cov=sh.draw(t,GR).cov;
-   if(t>RS+.35&&o1<1){const Rw=o1>0?mix(2,1500,Math.pow(o1,2.4)):0,k=E.s(seg(o1,.30,.90));full(TN,S2,{uS:t<XO+.25?S:GR,uH:GR,t,C:GC,Rw,k,rim:o1>0?1-seg(o1,.7,1):0,tun:E.s(seg(t,RS+.42,RS+.80))*(1-seg(o1,.55,.95)),dim:1-E.s(seg(t,RS+.42,RS+.90)),glw:E.s(seg(t,RS+.36,RS+.66))*(1-E.s(seg(t,XO-.10,XO+.22)))});src=S2}else if(o1>=1)src=GR;
-   if(t>=SW&&t<XO+.06)am.over(t,src);
+   if(t>RS+.35&&o1<1){const Rw=o1>0?mix(2,1500,Math.pow(o1,2.4)):0,k=E.s(seg(o1,.30,.90));full(TN,S2,{uS:t<XO+.25?S:GR,uH:GR,t:t+e+.55*(e-Math.sin(e/WL*2*Math.PI)*WL/(2*Math.PI)),C:[GC[0]+wa*70*Math.sin(e*2.5),GC[1]+wa*38*Math.sin(e*3.4+.5)],Rw,k,rim:o1>0?1-seg(o1,.7,1):0,wa,ro:.9*E.io(seg(e,0,WL)),tun:E.s(seg(t,RS+.42,RS+.80))*(1-seg(o1,.55,.95)),dim:1-E.s(seg(t,RS+.42,RS+.90)),glw:E.s(seg(t,RS+.36,RS+.66))*(1-E.s(seg(t,XO-.10,XO+.22)))});src=S2}else if(o1>=1)src=GR;
+   if(t>=SW&&t<XO+.06&&!held)am.over(t,src);
    const dv=seg(t,RS,RS+.9)*(1-seg(o1,.4,1)),h=t>=HIT?Math.exp(-(t-HIT)*5):0,late=seg(t,XO,XO+XD);
-   finish(src,{t,fr:Math.round(t*60),ex:1.10,bl:mix(.46,.52,late),ca:.004*(1-seg(t,SC-.1,SC+.5))+.014*h+.026*dv,anK:(t<HIT?.05+.55*ap*ap:.8*Math.exp(-(t-HIT)*3)+.20)*(1-late)+.16*late,anC:[.62,.80,1.25],anT:1.9,gr:mix(.012,.022,seg(t,2.4,3)),vg:.5*cov,sat2:1.06,flash:[.62,.60,1.0].map(x=>x*.10*Math.exp(-Math.pow((t-RS-.70)/.10,2)))});
+   finish(src,{t,fr:Math.round((t+e)*60),ex:1.10,bl:mix(.46,.52,late),ca:.004*(1-seg(t,SC-.1,SC+.5))+.014*h+.026*dv,anK:(t<HIT?.05+.55*ap*ap:.8*Math.exp(-(t-HIT)*3)+.20)*(1-late)+.16*late,anC:[.62,.80,1.25],anT:1.9,gr:mix(.012,.022,seg(t,2.4,3)),vg:.5*cov,sat2:1.06,flash:[.62,.60,1.0].map(x=>x*.10*Math.exp(-Math.pow((t-RS-.70)/.10,2)))});
    return sk;
   }};
 }
