@@ -1,6 +1,6 @@
 // 映像の進行。準備 → 速さを測って細かさを決める → 再生 → 本物のヒーローに着地 → 片づけ
 import { initGL, ready, setScale, dispose, gl, E, seg, mix } from './gl.js';
-import { createScene, ASSET, NOISE_K, TIMES, ORDER } from './scene.js';
+import { createScene, ASSET, NOISE_K, TIMES, ORDER, pace } from './scene.js';
 import { measure, panelBox, heroPart } from './layout.js';
 
 /** 準備を待つ長さ（ミリ秒）。過ぎたら短い版にする */
@@ -25,10 +25,8 @@ function landing(a) {
   const out = [];
   const add = (el, from, to, f) => { if (el) out.push(track(el, from, to, f)); };
   const panel = heroPart('panel');
-  add(panel, a, a + 1.1, (t) => {
-    const u = E.o5(seg(t, a, a + 1.1));
-    return { opacity: E.s(seg(t, a, a + 0.7)), scale: mix(0.965, 1, u), translate: `0 ${mix(26, 0, u).toFixed(2)}px` };
-  });
+  // 枠は動かさない。光の線が描いた枠と、同じ位置で入れ替わる
+  add(panel, a, a + 0.8, (t) => ({ opacity: E.s(seg(t, a, a + 0.8)) }));
   const kids = panel ? [...panel.children] : [];
   kids.forEach((el, i) => add(el, a + 0.15, a + 1.15, (t) => {
     const u = E.o3(Math.min(1, Math.max(0, (seg(t, a + 0.15, a + 1.15) * (kids.length + 2)) / 3 - i / 3)));
@@ -194,7 +192,7 @@ export function play({ root, canvas, onStart, onHideSkip, onEnd }) {
       if (last && now - last < 12.5) return;
       const dt = last ? now - last : 0;
       last = now;
-      t += Math.min(dt, 80) / 1000;
+      t += (Math.min(dt, 80) / 1000) * pace(t);
       // 遅れが続いたら、細かさを1段下げる
       if (dt > 0 && dt < 400) slow = Math.max(0, slow + (dt > 21 ? Math.min(dt / 17, 4) - 1 : -0.35));
       if (slow > 9 && t < TIMES.end) {
@@ -211,7 +209,7 @@ export function play({ root, canvas, onStart, onHideSkip, onEnd }) {
       if (scene) {
         const shake = scene.frame(t) * L.px;
         canvas.style.transform = shake > 0.2 ? `translate(${(Math.sin(t * 101) * shake).toFixed(1)}px,${(Math.cos(t * 87) * shake).toFixed(1)}px) scale(${(1 + shake / 420).toFixed(4)})` : '';
-        if (t > TIMES.scan + 1.4) release();
+        if (t > TIMES.scan + 1.6) release();
       }
       if (shown) anims.forEach((x) => x.seek(t));
       if (t > TIMES.land) root.style.pointerEvents = 'none';

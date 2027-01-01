@@ -68,8 +68,17 @@ export function panelBox(L) {
   for (let e = p; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
   x -= window.scrollX;
   y -= window.scrollY;
-  const a = L.at(x, y);
-  const b = L.at(x + p.offsetWidth, y + p.offsetHeight);
+  let w = p.offsetWidth;
+  let h = p.offsetHeight;
+  // 動いていなければ、小数まで正確な位置を使う
+  const q = p.getBoundingClientRect();
+  if (Math.abs(q.width - w) < 1 && Math.abs(q.left - x) < 2 && Math.abs(q.top - y) < 2) { x = q.left; y = q.top; w = q.width; h = q.height; }
+  // 光の線の中心を、本物の枠線の中心に合わせる
+  const css = getComputedStyle(p);
+  const half = (parseFloat(css.borderTopWidth) || 0) / 2;
+  const a = L.at(x + half, y + half);
+  const b = L.at(x + w - half, y + h - half);
+  L.panelR = Math.max(1, (parseFloat(css.borderTopLeftRadius) || 0) - half) / L.px;
   L.panel = [a[0], a[1], b[0], b[1]];
 }
 

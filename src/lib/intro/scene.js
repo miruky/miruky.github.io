@@ -314,7 +314,17 @@ const sheet=(net,L)=>{
   vec2 d=s-vec2(${O[0]}.,${O[1]}.);float r=length(d),an=atan(-d.y,d.x);float fw=max(length(vec2(dFdx(r),dFdy(r))),.5);for(int i=0;i<6;i++){float R0=length(pl[i].xy-vec2(${O[0]}.,${O[1]}.));float a0=atan(-(pl[i].y-(${O[1]}.)),pl[i].x-(${O[0]}.));float k=1.-smoothstep(.7,.7+fw*1.1,abs(r-R0));float ah=mix(-.1,1.75,sat(orb*1.35-float(i)*.06));float vis=smoothstep(ah,ah-.01,an);float dash=smoothstep(.0,.12,abs(fract(an*R0/22.)-.5)-.12);c+=vec3(.35,.72,1.15)*k*vis*dash*.8;float ph=fract((an-a0)*.16-puls*(.35+.05*float(i)));float tl=pow(1.-ph,14.);c+=mix(vec3(.4,.85,1.6),vec3(1.6,.9,.4),float(i)/6.)*tl*(k*3.+exp(-abs(r-R0)/6.)*.5)*vis;}
   float dE=length(s-pl[5].xy);c+=vec3(.05,.55,.70)*lit*exp(-dE/190.)*(.22+f2*1.2+f1*.5);o=vec4(c*ed*fade,ed*.55*fade);}`,`layout(location=0)in vec2 a;out vec2 s;out float zz,dep;\${CAM}void main(){s=a;zz=well(a);vec3 q=cam(vec3(a,zz));dep=q.z;gl_Position=prj(q);if(q.z>1380.)gl_Position=vec4(2,2,2,1);}`.replace('${CAM}',CAM));
  const BG=prog(SKY+`uniform float th,cov;uniform vec2 uF;void main(){vec2 p=px;vec2 q=rot(uF.x*.0001)*(p-960.)+vec2(uF.x*.3,th*420.);float n=fbm(vec3(q/900.,.3));vec3 c=vec3(.0018,.0028,.009)+vec3(.045,.018,.085)*pow(n,3.2)*1.6+vec3(.006,.045,.085)*pow(ridge(vec3(q/1000.,.6)),2.8)*.9;c+=sky(q);o=vec4(c*cov,cov);}`);
- const FR=prog(`uniform float u,al;uniform vec4 bx;void main(){vec2 c=(bx.xy+bx.zw)*.5,h=(bx.zw-bx.xy)*.5;vec2 p=px-c;float r=16.;vec2 q=abs(p)-h+r;float d=abs(length(max(q,0.))+min(max(q.x,q.y),0.)-r);vec2 n=p/h;float a=abs(n.x)>abs(n.y)?(n.x>0.?1.+(n.y*.5+.5):3.+(.5-n.y*.5)):(n.y<0.?n.x*.5+.5:2.+(.5-n.x*.5));a/=4.;float on=step(a,u);float hd=exp(-abs(u-a)*60.)*on*step(u,.999);o=vec4((vec3(.35,.9,1.5)*(exp(-d*d*1.6)*.75+exp(-d*.22)*.12)*on+vec3(2.,2.4,3.)*hd*exp(-d*d*.15)*1.6)*al,0.);}`);
+ // 枠。左上の角を出た所から時計回りに、枠に沿った長さで同じ速さに描く。r は本物の枠と同じ丸み
+ const FR=prog(`uniform float u,al,r,hg;uniform vec4 bx;void main(){
+  vec2 h=(bx.zw-bx.xy)*.5-r,p=px-(bx.xy+bx.zw)*.5,q=abs(p)-h;float d=abs(length(max(q,0.))+min(max(q.x,q.y),0.)-r);
+  float A=2.*h.x,B=2.*h.y,Q=1.5708*r,P=2.*(A+B)+4.*Q,U=u*P,s;
+  if(q.x>0.&&q.y>0.)s=(p.y<0.?(p.x>0.?A:2.*(A+B)+3.*Q):(p.x>0.?A+Q+B:2.*A+B+2.*Q))+r*((p.x>0.)==(p.y>0.)?atan(q.y,q.x):atan(q.x,q.y));
+  else if(q.y>q.x)s=p.y<0.?p.x+h.x:A+B+2.*Q+h.x-p.x;else s=p.x>0.?A+Q+p.y+h.y:2.*A+B+3.*Q+h.y-p.y;
+  float w=U-s,x=U>P-30.?mod(w+30.,P)-30.:w;
+  float on=(w>=0.?1.:exp(-w*w*.35))*mix(smoothstep(-2.,18.,s),1.,smoothstep(P-110.,P-10.,U));
+  // 先頭の光。尾は線の太さまで細くなる
+  float hd=(x>=0.?exp(-x/60.)*exp(-d*d*(.15+.010*x)):exp(-(x*x+d*d)*.15))*hg;
+  o=vec4((vec3(.35,.9,1.5)*(exp(-d*d*1.6)*.75+exp(-d*.22)*.12)*on+vec3(3.2,3.84,4.8)*hd)*al,0.);}`);
  const ENV=`
  float sbox(vec3 d,vec3 c,vec3 u,vec2 s,float f){float z=dot(d,c);if(z<=0.)return 0.;vec3 v=cross(c,u);vec2 q=abs(vec2(dot(d,u),dot(d,v))/z)-s;return smoothstep(f,-f,max(q.x,q.y));}
  vec3 env(vec3 d){d.yz=rot(.12)*d.yz;d.xz=rot(t*.16+envA)*d.xz;float y=d.y;float hz=y+(texture(uN,d*.55+.2).r-.5)*.34+(textureLod(uN,d*1.7,1.).b-.5)*.07;vec3 up=mix(vec3(1.25,1.45,1.75),vec3(.10,.30,.78),smoothstep(.0,.30,hz));up=mix(up,vec3(.010,.022,.075),smoothstep(.22,.78,hz));vec3 dn=mix(vec3(.006,.004,.012),vec3(.30,.13,.42),smoothstep(-.10,-.85,hz));vec3 c=mix(dn,up,smoothstep(-.012,.012,hz));c=mix(c,c*c*.62,lum);
@@ -367,11 +377,15 @@ const sheet=(net,L)=>{
   const e=pos.earth,rot=E.io(seg(t,LA+.15,BK+.75)),R=RR.earth*e.s,day=E.s(seg(t,SC+.30,SC+.72)),scan=t>SC?mix(e.x-R*1.25,e.x+R*1.3,E.s(seg(t,SC,SC+.66))):-1e4;
   net.globe(t,Ft,{ctr:[e.x,e.y],s:R,lon0:mix(156,9,rot),la0:mix(.60,.314,rot),al:1-E.s(seg(t,SC+.72,SC+1.0)),scan,arc:E.s(seg(t,AR-.1,AR))*(1-E.s(seg(t,SC+.25,SC+.70))),day,rk:1-E.s(seg(t,SC+.55,SC+1.0))});
   // 光の線が枠を描く
-  const fu=E.io(seg(t,SC-.10,SC+.72));if(fu>0&&t<SC+1.5)full(FR,Ft,{u:fu,al:.85*(1-seg(t,SC+.75,SC+1.35)),bx:L.panel},'add');
+  const fx=seg(t,SC-.10,SC+.86),fu=1.09*(fx<.18?fx*fx/.36:fx<.78?fx-.09:.8-(1-fx)*(1-fx)/.44)/.8;
+  // 一周したあとも先頭の光は少し進み、線になじんで消える。そのあと、本物の枠に入れ替わる
+  if(fx>0&&t<SC+1.56)full(FR,Ft,{u:fu,hg:1-E.s(seg(fu,.97,1.085)),al:.85*(1-E.s(seg(t,SC+.80,SC+1.55))),bx:L.panel,r:L.panelR},'add');
   return{bk,cov}}}};
 
 /** ヒーローの部品をいつ、どう動かすか（t は秒） */
 export const TIMES={dur:11.4,reveal:BK-.1,wipe:WI,scan:SC,land:LD+.06,back:BK+.4,end:END,skipHide:XO+.2};
+/** 映像の時間の進み方。1が等速。銀河に吸い込まれる場面だけゆっくり進めて、約0.8秒長く見せる */
+export const pace=t=>1-.46*E.s(seg(t,RS-.30,RS-.04))*(1-E.s(seg(t,XO-.28,XO+.04)));
 export const ORDER=KS;
 
 export function createScene(L,ql){
@@ -388,7 +402,7 @@ export function createScene(L,ql){
    if(t>RS+.35&&o1<1){const Rw=o1>0?mix(2,1500,Math.pow(o1,2.4)):0,k=E.s(seg(o1,.30,.90));full(TN,S2,{uS:t<XO+.25?S:GR,uH:GR,t,C:GC,Rw,k,rim:o1>0?1-seg(o1,.7,1):0,tun:E.s(seg(t,RS+.42,RS+.80))*(1-seg(o1,.55,.95)),dim:1-E.s(seg(t,RS+.42,RS+.90)),glw:E.s(seg(t,RS+.36,RS+.66))*(1-E.s(seg(t,XO-.10,XO+.22)))});src=S2}else if(o1>=1)src=GR;
    if(t>=SW&&t<XO+.06)am.over(t,src);
    const dv=seg(t,RS,RS+.9)*(1-seg(o1,.4,1)),h=t>=HIT?Math.exp(-(t-HIT)*5):0,late=seg(t,XO,XO+XD);
-   finish(src,{t,fr:Math.round(t*60),ex:1.10,bl:mix(.46,.52,late),ca:.004+.014*h+.026*dv,anK:(t<HIT?.05+.55*ap*ap:.8*Math.exp(-(t-HIT)*3)+.20)*(1-late)+.16*late,anC:[.62,.80,1.25],anT:1.9,gr:mix(.012,.022,seg(t,2.4,3)),vg:.5*cov,sat2:1.06,flash:[.62,.60,1.0].map(x=>x*.10*Math.exp(-Math.pow((t-RS-.70)/.10,2)))});
+   finish(src,{t,fr:Math.round(t*60),ex:1.10,bl:mix(.46,.52,late),ca:.004*(1-seg(t,SC-.1,SC+.5))+.014*h+.026*dv,anK:(t<HIT?.05+.55*ap*ap:.8*Math.exp(-(t-HIT)*3)+.20)*(1-late)+.16*late,anC:[.62,.80,1.25],anT:1.9,gr:mix(.012,.022,seg(t,2.4,3)),vg:.5*cov,sat2:1.06,flash:[.62,.60,1.0].map(x=>x*.10*Math.exp(-Math.pow((t-RS-.70)/.10,2)))});
    return sk;
   }};
 }
