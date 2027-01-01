@@ -54,7 +54,8 @@ function planets() {
     if (!el) return;
     if (k === 'earth') { out.push(track(el, scan + 0.68, scan + 0.72, (t) => ({ opacity: seg(t, scan + 0.68, scan + 0.72) }))); return; }
     const s = wipe + i * 0.05;
-    out.push(track(el, s - 0.1, s + 1.2, (t) => ({ opacity: seg(t, s - 0.1, s + 0.05), filter: `brightness(${mix(1.45, 1, E.o3(seg(t, s + 0.2, s + 1.2))).toFixed(3)})` })));
+    // 立体映像の星は透けるので、本物は位置が重なってから、流れ落ちる直前に出す
+    out.push(track(el, s + 0.05, s + 1.2, (t) => ({ opacity: seg(t, s + 0.05, s + 0.17), filter: `brightness(${mix(1.45, 1, E.o3(seg(t, s + 0.2, s + 1.2))).toFixed(3)})` })));
   });
   return out;
 }

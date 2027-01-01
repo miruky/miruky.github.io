@@ -1,5 +1,5 @@
 // ローディングの映像。曇りガラスに題名を書く → 惑星の図 → 彗星がガラスを割る → 銀河へ飛び込む
-//   → 光の地球儀と金属の玉が方眼に乗る → 本物のヒーローの惑星と枠に重なって終わる
+//   → 光の地球儀と立体映像の星が方眼に乗る → 本物のヒーローの惑星と枠に重なって終わる
 import { W, H, VIEW, SCALE, gl, prog, setProgram, full, strip, inst, blend, to, wipe, mips, clip, target, view, tex, wait, finish, shared, rnds, SKY, E, seg, mix, clamp } from './gl.js';
 import { LAND } from './land.js';
 import { PEN } from './pen.js';
@@ -302,8 +302,10 @@ const tunnel=()=>prog(`uniform sampler2D uS,uH;uniform vec2 C;uniform float Rw,k
    float w=6.+Rw*.012;s.rgb+=rim*(vec3(.9,1.1,1.6)*exp(-pow((r-Rw)/w,2.))*2.4+vec3(.35,.5,1.3)*exp(-abs(r-Rw)/(w*5.))*.7+vec3(1.4,.7,.3)*exp(-pow((r-Rw*.93)/(w*.8),2.))*.5);}
   o=s;}`);
 
-// ---------------- たわむ方眼、地球儀、金属の玉 ----------------
+// ---------------- たわむ方眼、地球儀、立体映像の星 ----------------
 const KS=['saturn','mars','moon','jupiter','venus','earth'],MASS={earth:[400,235],jupiter:[250,140],saturn:[185,115],mars:[130,95],moon:[110,85],venus:[130,90]},O=[-300,1250];
+// 星ごとの色。玉、軌道、足もとの方眼に使う（並びは KS と同じ）
+const HUE=new Float32Array([1.35,.88,.30, 1.45,.33,.12, .72,.90,1.35, 1.30,.58,.26, 1.25,.98,.58, .10,1.0,1.1]);
 const sheet=(net,L)=>{
  const{PC,RR}=L,R0={earth:213,jupiter:86,saturn:52,mars:50,moon:35,venus:40};
  const NX=300,NY=190,X0=-1700,X1=3700,Y0=-1800,Y1=2500,vb=new Float32Array((NX+1)*(NY+1)*2);for(let j=0,o=0;j<=NY;j++)for(let i=0;i<=NX;i++){vb[o++]=mix(X0,X1,i/NX);vb[o++]=mix(Y0,Y1,j/NY)}
@@ -313,10 +315,14 @@ const sheet=(net,L)=>{
  float well(vec2 s){float z=0.;for(int i=0;i<6;i++){vec2 d=s-pl[i].xy;z-=ms[i].x/sqrt(1.+dot(d,d)/(ms[i].y*ms[i].y));}float d=length(s-pl[5].xy);z=z*wl+34.*sin(d/44.-rp*13.)*exp(-d/620.-rp*1.9)*smoothstep(0.,60.,rp*1300.-d)*step(.001,rp);return z;}
  vec3 cam(vec3 q){q.xy-=uF;q.xy=rot(ya)*q.xy;float c=cos(th),s=sin(th);q=vec3(q.x,q.y*c-q.z*s,q.y*s+q.z*c);return q*zm;}
  vec4 prj(vec3 q){float w=1500.-q.z;w=max(w,1.);return vec4((q.xy*1500.+(vec2(960.,540.)-uV.xy)*w)/uV.zw*vec2(2.,-2.)+vec2(-1.,1.)*w,0.,w);}\n`;
- const SH=prog(`in vec2 s;in float zz,dep;out vec4 o;uniform float fade,orb,puls,lit;uniform vec4 pl[6];
+ const SH=prog(`in vec2 s;in float zz,dep;out vec4 o;uniform float fade,orb,puls,lit,hot,wide;uniform vec4 pl[6];uniform vec2 ms[6];uniform vec3 hue[6];
  float gd(vec2 p,float sp,float w){vec2 fw=max(fwidth(p),1e-3);vec2 q=abs(fract(p/sp-.5)-.5)*sp;vec2 a=(1.-smoothstep(vec2(w),w+fw*1.2,q))*sat(1.6-fw*3.2/sp)*sat(w*2.2/fw);return max(a.x,a.y);}
- void main(){float ed=1.-smoothstep(900.,1750.,length((s-vec2(960.,540.))*vec2(.72,1.)));float f1=gd(s,24.,.35),f2=gd(s,120.,.75);float hz=sat(-zz/260.);vec3 hl=mix(vec3(.10,.55,1.35),vec3(.95,.30,1.25),hz);hl+=vec3(.2,.9,1.1)*sat(zz/18.);vec3 c=vec3(.0047,.0113,.032)+hl*(f1*.10+f2*1.05)*(1.+1.6*hz);
-  vec2 d=s-vec2(${O[0]}.,${O[1]}.);float r=length(d),an=atan(-d.y,d.x);float fw=max(length(vec2(dFdx(r),dFdy(r))),.5);for(int i=0;i<6;i++){float R0=length(pl[i].xy-vec2(${O[0]}.,${O[1]}.));float a0=atan(-(pl[i].y-(${O[1]}.)),pl[i].x-(${O[0]}.));float k=1.-smoothstep(.7,.7+fw*1.1,abs(r-R0));float ah=mix(-.1,1.75,sat(orb*1.35-float(i)*.06));float vis=smoothstep(ah,ah-.01,an);float dash=smoothstep(.0,.12,abs(fract(an*R0/22.)-.5)-.12);c+=vec3(.35,.72,1.15)*k*vis*dash*.8;float ph=fract((an-a0)*.16-puls*(.35+.05*float(i)));float tl=pow(1.-ph,14.);c+=mix(vec3(.4,.85,1.6),vec3(1.6,.9,.4),float(i)/6.)*tl*(k*3.+exp(-abs(r-R0)/6.)*.5)*vis;}
+ void main(){float ed=1.-smoothstep(900.,1750.,length((s-vec2(960.,540.))*vec2(.72,1.)));float f1=gd(s,24.,.35),f2=gd(s,120.,.75);float hz=sat(-zz/260.);
+  // 沈むほど藍、紫、橙に変わり、星の近くは星の色に染まる。横長の画面では星が離れてくぼみが浅いので、境目も浅くする
+  vec3 gl=vec3(0);float gs=0.;for(int i=0;i<5;i++){float D=length(s-pl[i].xy)/ms[i].y,g=exp(-D*D*.55)*hot;gl+=hue[i]*g;gs+=g;}
+  float q=sat((-zz-mix(150.,42.,wide))/mix(330.,215.,wide));vec3 hl=mix(vec3(.13,.17,.95),vec3(.85,.10,.95),smoothstep(.0,.30,q));hl=mix(hl,vec3(1.5,.42,.10),smoothstep(.30,.62,q));hl=mix(hl,vec3(1.9,1.25,.5),smoothstep(.62,1.,q))/(1.+.9*hz);
+  hl=mix(hl,gl/max(gs,1e-3)*1.15,sat(gs*.45));vec3 c=vec3(.0047,.0113,.032)+hl*(f1*.10+f2*1.05)*(1.+1.6*hz)+gl*.16;
+  vec2 d=s-vec2(${O[0]}.,${O[1]}.);float r=length(d),an=atan(-d.y,d.x);float fw=max(length(vec2(dFdx(r),dFdy(r))),.5);for(int i=0;i<6;i++){float R0=length(pl[i].xy-vec2(${O[0]}.,${O[1]}.));float a0=atan(-(pl[i].y-(${O[1]}.)),pl[i].x-(${O[0]}.));float k=1.-smoothstep(.7,.7+fw*1.1,abs(r-R0));float ah=mix(-.1,1.75,sat(orb*1.35-float(i)*.06));float vis=smoothstep(ah,ah-.01,an);float dash=smoothstep(.0,.12,abs(fract(an*R0/22.)-.5)-.12);c+=hue[i]*1.15*(k*max(dash,.35)+exp(-abs(r-R0)/5.)*.10)*vis*.8;float ph=fract((an-a0)*.16-puls*(.35+.05*float(i)));float tl=pow(1.-ph,14.);c+=(hue[i]*2.2+.25)*tl*(k*3.+exp(-abs(r-R0)/6.)*.5)*vis;}
   float dE=length(s-pl[5].xy);c+=vec3(.05,.55,.70)*lit*exp(-dE/190.)*(.22+f2*1.2+f1*.5);o=vec4(c*ed*fade,ed*.55*fade);}`,`layout(location=0)in vec2 a;out vec2 s;out float zz,dep;\${CAM}void main(){s=a;zz=well(a);vec3 q=cam(vec3(a,zz));dep=q.z;gl_Position=prj(q);if(q.z>1380.)gl_Position=vec4(2,2,2,1);}`.replace('${CAM}',CAM));
  const BG=prog(SKY+`uniform float th,cov;uniform vec2 uF;void main(){vec2 p=px;vec2 q=rot(uF.x*.0001)*(p-960.)+vec2(uF.x*.3,th*420.);float n=fbm(vec3(q/900.,.3));vec3 c=vec3(.0018,.0028,.009)+vec3(.045,.018,.085)*pow(n,3.2)*1.6+vec3(.006,.045,.085)*pow(ridge(vec3(q/1000.,.6)),2.8)*.9;c+=sky(q);o=vec4(c*cov,cov);}`);
  // 枠。左上の角を出た所から時計回りに、枠に沿った長さで同じ速さに描く。r は本物の枠と同じ丸み
@@ -331,40 +337,44 @@ const sheet=(net,L)=>{
   // 先頭の光。尾は線の太さまで細くなる
   float hd=(x>=0.?exp(-x/60.)*exp(-d*d*(.15+.010*x)):exp(-(x*x+d*d)*.15))*hg;
   o=vec4((vec3(.35,.9,1.5)*(exp(-d*d*1.6)*.75+exp(-d*.22)*.12)*on+vec3(3.2,3.84,4.8)*hd)*al,0.);}`);
- const ENV=`
- float sbox(vec3 d,vec3 c,vec3 u,vec2 s,float f){float z=dot(d,c);if(z<=0.)return 0.;vec3 v=cross(c,u);vec2 q=abs(vec2(dot(d,u),dot(d,v))/z)-s;return smoothstep(f,-f,max(q.x,q.y));}
- vec3 env(vec3 d){d.yz=rot(.12)*d.yz;d.xz=rot(t*.16+envA)*d.xz;float y=d.y;float hz=y+(texture(uN,d*.55+.2).r-.5)*.34+(textureLod(uN,d*1.7,1.).b-.5)*.07;vec3 up=mix(vec3(1.25,1.45,1.75),vec3(.10,.30,.78),smoothstep(.0,.30,hz));up=mix(up,vec3(.010,.022,.075),smoothstep(.22,.78,hz));vec3 dn=mix(vec3(.006,.004,.012),vec3(.30,.13,.42),smoothstep(-.10,-.85,hz));vec3 c=mix(dn,up,smoothstep(-.012,.012,hz));c=mix(c,c*c*.62,lum);
-  float n=fbm(d*.42+vec3(1.3,.2,.7)),n2=ridge(d*.55+2.);c+=vec3(.85,.16,.95)*pow(n,3.4)*1.3*smoothstep(.2,-.5,y)*(1.-lum*.6)+vec3(.10,.60,1.1)*pow(n2,4.)*1.5+vec3(1.3,.7,.25)*pow(ridge(d*.8+7.),6.)*1.6*smoothstep(.1,-.5,y);
-  c+=vec3(2.6,3.1,4.0)*sbox(d,normalize(vec3(-.25,.80,.55)),normalize(vec3(.90,.28,0.)),vec2(.95,.20),.05);
-  c+=vec3(1.9,.55,2.2)*sbox(d,normalize(vec3(-.95,.10,.25)),normalize(vec3(.0,1.,0.)),vec2(.95,.13),.05);
-  c+=vec3(.35,1.7,2.5)*sbox(d,normalize(vec3(.93,.02,.33)),normalize(vec3(.12,1.,0.)),vec2(1.1,.10),.05);
-  c+=vec3(2.7,1.45,.55)*sbox(d,normalize(vec3(.35,-.70,.55)),normalize(vec3(1.,.2,0.)),vec2(.55,.07),.06);
-  c+=vec3(1.0,1.2,1.7)*sbox(d,normalize(vec3(.1,.35,-1.)),normalize(vec3(1.,.0,0.)),vec2(1.3,.12),.10);c+=lum*(vec3(.16,.22,.36)*smoothstep(.05,.55,y)+vec3(.30,.20,.46)*smoothstep(-.15,-.8,y)+vec3(2.6,2.8,3.2)*sbox(d,normalize(vec3(.0,.38,.92)),normalize(vec3(1.,.0,0.)),vec2(2.5,.10),.09));return c;}
-`;
- const MT=prog(SKY+`uniform vec4 sp[8];uniform int nS;uniform float T,Wd,rT,k,ya,xa,D,envA,wob,cov,wR,wipeS;uniform vec3 wC;uniform float wip[6];uniform vec4 hp[6];uniform float lum,zm;uniform vec2 foc;
- ${ENV}
- float map(vec3 p){float s=0.;float d=1e4;for(int i=0;i<nS;i++){float q=length(p-sp[i].xyz)-sp[i].w;if(q<k*7.)s+=exp(-q/k);d=min(d,q);}
-  d=s>0.?-k*log(s):d;
-  if(wob>0.){vec3 q=(p-wC)/wR;float f=sin(q.x*3.1+t*5.3+sin(q.y*2.3+t*3.1))*sin(q.y*3.7-t*4.1)*sin(q.z*2.9+t*3.7)+.18*sin(q.x*5.3-t*7.+q.z*3.)*sin(q.y*4.9+t*6.1);vec3 u=normalize(q+1e-4);float y2=(3.*u.y*u.y-1.)*sin(t*8.3)+(u.x*u.x-u.z*u.z)*1.6*sin(t*6.7+1.)+2.*u.x*u.y*sin(t*9.7+2.);d-=(f*.55+y2*.62)*wob*smoothstep(1.9,1.,length(q));}
-  return d;}
- vec3 nrm(vec3 p){vec2 e=vec2(1.,-1.)*.9/max(1.,zm*.8);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
- void main(){vec2 c=vec2(960.,540.);vec2 pw=foc+(px-c)/zm;vec3 ro=vec3(0.,0.,D),rd=normalize(vec3(pw-c,-D));mat2 Y=rot(ya),X=rot(xa);ro.yz=X*ro.yz;rd.yz=X*rd.yz;ro.xz=Y*ro.xz;rd.xz=Y*rd.xz;ro+=vec3(c,0.);
-  vec4 res=vec4(0.);
-  // 当たるものがある画素だけ進める
-  bool go=false;float zn=1e5,zf=-1e5;for(int i=0;i<nS;i++){vec3 o2=sp[i].xyz-ro;float b=dot(o2,rd);float l=length(o2-rd*b);float R=sp[i].w+k*3.+14.+wob*2.;if(l<R){go=true;zn=min(zn,b-R);zf=max(zf,b+R);}}
-  if(go){float s=zn,dm=1e4;vec3 pc=vec3(0);bool hit=false;for(int i=0;i<110;i++){vec3 p=ro+rd*s;float d=map(p);if(d<dm){dm=d;pc=p;}if(d<.06){hit=true;break;}s+=max(d*.82,.05);if(s>zf)break;}
-   float a=hit?1.:1.-smoothstep(0.,1.25*max(1.,uV.z/uFs.x)/zm,dm);if(a>0.){vec3 N=nrm(pc);N.y=N.y;vec3 V=-rd;float nv=sat(dot(N,V));vec3 r=reflect(rd,N);
-    vec3 rr=r,f0=vec3(.93,.95,.99);vec3 col;
-    // 玉どうしの映り込み
-    float q=6.;bool h2=false;vec3 p2;for(int i=0;i<26;i++){p2=pc+N*2.+r*q;float d=map(p2);if(d<.5){h2=true;break;}q+=max(d,1.5);if(q>420.)break;}
-    vec3 flip=vec3(1,-1,1);
-    if(h2){vec3 N2=nrm(p2);vec3 r2=reflect(r,N2);col=env(r2*flip)*vec3(.80,.82,.88)*.9;}else col=env(r*flip);
-    float fr=pow(1.-nv,5.);col*=mix(f0,vec3(1.),fr);vec3 ir=.5+.5*cos(6.2832*(nv*1.35+vec3(0.,.33,.67))+N.x*2.+t*.6);col*=mix(vec3(1.),ir*1.5,.20*(1.-nv*.55));col+=vec3(.25,.55,1.1)*fr*.35;
-    col=mix(col,col*col/(col+.75)*1.2,lum);
-    // 金属が流れ落ちて、下の惑星が出る
-    float al=a;vec3 ed=vec3(0);for(int i=0;i<6;i++){if(wip[i]<=0.)continue;vec2 z=(pw-hp[i].xy)/hp[i].z;if(dot(z,z)>1.6)continue;float sc=hp[i].z/213.;float zx=z.x*max(sc,.30);float w=textureLod(uN,vec3(zx*.42+float(i)*.3,t*.08,.4),2.6).r-.5,w2=textureLod(uN,vec3(zx*1.1+float(i)*.3,.7,t*.10),2.6).b-.5;float ln=z.y+(w*1.25+w2*.55)-mix(-1.75,1.75,wip[i]);float m=smoothstep(-.012,.012,ln);al*=m;ed+=vec3(.7,1.2,2.2)*exp(-abs(ln)*34.)*2.2*step(0.,ln)+vec3(1.4,.5,1.8)*exp(-abs(ln)*9.)*.45*step(0.,ln);}
-    col+=ed;res.rgb=mix(res.rgb,col,al);res.a=mix(res.a,1.,al);res.rgb*=1.;}}
-  o=res;}`);
+// 立体映像の星。燃える模様を、球に沿って曲がる走査線で描く。まわりの光と土星の輪も一緒に描く
+ const ST=prog(`uniform vec4 sp[5],hp[6];uniform float wip[6],glow;uniform vec3 hue[6];
+ // 燃える模様の明るさ。土星と木星は縞、火星は溶岩、月と金星はまだら
+ float burn(vec3 n,int id,float fi){vec3 m=vec3(rot(.35)*n.xy,n.z);m.xz=rot(t*.7+fi)*m.xz;
+  float a=textureLod(uN,m*.33+vec3(fi*.37,t*.05,0.),0.).r,b=textureLod(uN,m*.9+a*.35+vec3(0.,t*.07,fi*.21),0.).b;
+  if(id==0||id==3){vec2 q=rot(id==0?-.72:.06)*n.xy;return sat((.5+.5*sin(q.y*(id==3?11.:8.)+(a-.5)*1.5+(b-.5)*(id==3?1.5:.7)))*.72+(b-.5)*.55+.08);}
+  if(id==1)return sat(pow(ridge(m*.22+a*.16),2.2)*1.25+smoothstep(.35,.8,a)*.30);
+  if(id==2)return sat(smoothstep(.22,.80,a)*.62+pow(ridge(m*.20+1.7),2.4)*.45);
+  return smoothstep(.25,.85,a*.65+b*.55);}
+ // 土星の輪。fr=1 で手前の半分、0で奥の半分
+ vec3 halo(vec2 d,float l,float e,float fr){vec2 q=rot(-.72)*d;q.y/=.30;if((fr>.5)==(q.y<0.))return vec3(0);float r=length(q),b=smoothstep(1.36-e,1.36+e,r)*smoothstep(2.32+e,2.32-e,r);if(b<=0.)return vec3(0);
+  float s=.55+.225*sin(r*34.)+.25*sin(r*13.+1.);s*=1.-.85*smoothstep(.06,.0,abs(r-1.98));s*=.35+.85*smoothstep(.1,.7,.5+.5*cos(r*40.-t*3.));s*=.55+1.1*pow(fract(atan(q.y,q.x)/6.2832+t*.22),3.);
+  return hue[0]*b*max(s,0.)*1.31*(fr>.5?1.:smoothstep(.97,1.03,l));}
+ void main(){vec3 c=vec3(0);float A=0.;for(int i=0;i<5;i++){if(sp[i].w<1.)continue;float R=sp[i].w,px1=uV.z/uFs.x/R,fi=float(i),on=(1.-wip[i])*glow;vec2 d=(px-sp[i].xy)/R;float l=length(d);if(l>5.)continue;vec3 cc=hue[i],bg=vec3(0);
+  // まわりの光と、外へ伸びる炎の筋
+  float e1=max(l-1.,0.),out1=smoothstep(.90,1.03,l)*on*smoothstep(5.,3.6,l);bg+=cc*.41*out1*(exp(-e1*2.6)*.7+exp(-e1*.95)*.22);
+  if(i>0&&e1<1.6&&out1>0.){vec2 u=d/max(l,1e-3);bg+=cc*out1*pow(ridge(vec3(u*.9,t*.35+fi)),3.)*2.1*exp(-e1*4.5);}
+  if(i==0)bg+=halo(d,l,max(px1*3.,.01),0.)*on;
+  // 映像の乱れ。ときどき、星を横に切った帯が少しずれる
+  vec2 z=d;if(abs(d.y)<1.02){float h=h21(vec2(floor(d.y*8.)+fi*17.,floor(t*9.)+3.));z.x+=step(.86,h)*(h-.93)*3.4*step(.52,h21(vec2(floor(t*2.2+fi*.37),fi*5.+1.)));}
+  float lz=length(z),a=1.-smoothstep(0.,1.25*max(px1,1./R),lz-1.);vec3 col=vec3(0);float al=0.,ha=0.;
+  if(a>0.){float nz=sqrt(max(0.,1.-lz*lz)),h=burn(vec3(z,nz),i,fi);vec3 cs=pow(cc/1.45,vec3(1.5))*1.45;
+   col=mix((cc*cc*.10+cc*.035)*.8,cs*.95,smoothstep(.10,.62,h));col=mix(col,cs*1.6+.22*h,smoothstep(.62,1.,h));col*=.55+.5*nz;col+=cs*pow(1.-nz,2.6)*1.9;
+   col*=mix(.30,1.45,smoothstep(.12,.85,h));col=max(mix(vec3(dot(col,vec3(.3,.6,.1))),col,1.22),0.);
+   // 走査線。細かすぎて描けない所は、ならした明るさにする
+   float S=.4078,C=.9131,by=clamp(-z.y*C+nz*S,-1.,1.),cnt=clamp(R*.30,13.,40.)/1.5708,ph=asin(by)*cnt,fw=(abs(S*z.x)+abs(C*nz+S*z.y))/max(nz,.05)/sqrt(max(1.-by*by,.01))*cnt*px1;
+   float ln=mix(smoothstep(.12,.80,.5+.5*cos((ph+t*1.6)*6.2832)),.55,smoothstep(.45,1.,fw));
+   col*=mix(.07,1.30,ln);col+=cs*(.02+.07*ln);col+=cc*pow(1.-nz,3.2)*1.15;
+   // ふちの左は水色、右は桃色ににじむ
+   col+=(vec3(.10,.75,1.25)*sat(.35-z.x*1.1)+vec3(1.25,.22,.95)*sat(.35+z.x*1.1))*pow(1.-nz,4.5)*1.1;
+   // 上から下へ流れる、読み取りの光
+   float y=z.y-(fract(t*.42+fi*.29)*2.9-1.3);col+=(cc*.95+.22)*(exp(-abs(y)*30.)+.22*exp(-max(-y,0.)*5.)*step(y,0.))*(.25+.75*ln);
+   al=a;ha=.62+.30*h;
+   // 映像が流れ落ちて、下の惑星が出る
+   if(wip[i]>0.){vec2 w=(px-hp[i].xy)/hp[i].z;float zx=w.x*max(hp[i].z/213.,.30),n1=textureLod(uN,vec3(zx*.42+fi*.3,t*.08,.4),2.6).r-.5,n2=textureLod(uN,vec3(zx*1.1+fi*.3,.7,t*.10),2.6).b-.5,b=w.y+(n1*1.25+n2*.55)-mix(-1.75,1.75,wip[i]);
+    al*=smoothstep(-.012,.012,b);col+=((cc*1.3+.3)*exp(-abs(b)*34.)*1.9+cc*exp(-abs(b)*9.)*.5)*step(0.,b);}}
+  c=c*(1.-al*ha)+bg*(1.-al*ha)+col*al;A=mix(A,1.,al*ha);if(i==0)c+=halo(d,l,max(px1*3.,.01),1.)*on;}
+  o=vec4(c,A);}`);
  const pl=new Float32Array(24),ms=new Float32Array(12);KS.forEach((k,i)=>{pl.set([PC[k][0],PC[k][1],RR[k],0],i*4);ms.set(MASS[k].map(x=>x*RR[k]/R0[k]),i*2)});const hp=new Float32Array(24);KS.forEach((k,i)=>hp.set([PC[k][0],PC[k][1],RR[k],0],i*4));
  return{draw(t,Ft){
   const bk=E.io(seg(t,BK-.15,END)),k3=1-bk,fl=E.io(seg(t,XO-.1,XO+1.1));const F0=[mix(960,960+(PC.earth[0]-960)*.3226,fl),mix(610,640,fl)];
@@ -372,13 +382,13 @@ const sheet=(net,L)=>{
   const land=k=>LA+[.10,.16,.22,.06,.13,0][KS.indexOf(k)];let wA=0;const wl=E.back(seg(t,LA-.03,LA+.62))*(1-E.io(seg(t,BK+.05,END-.25)));
   const fade=(1-E.s(seg(t,BK+.35,END-.10))),cov=1-E.s(seg(t,BK+.35,END)),cu={uF:F,th,ya,zm,wl,pl,ms,rp:Math.max(t-LA,0)*k3};
   if(cov>0)full(BG,Ft,{t,th,uF:F,cov});else wipe(Ft);
-  if(fade>0){to(Ft);blend('over');gl.bindVertexArray(va);setProgram(SH,{...cu,t,fade,orb:E.s(seg(t,XO-.1,LA+.3)),puls:Math.max(0,t-XO)*.55,lit:E.s(seg(t,LA-.1,LA+.3))*k3});gl.drawElements(gl.TRIANGLES,ib.length,gl.UNSIGNED_INT,0)}
+  if(fade>0){to(Ft);blend('over');gl.bindVertexArray(va);setProgram(SH,{...cu,t,fade,hue:HUE,wide:clamp((L.width/L.height-1.85)/.6),hot:E.s(seg(t,LA-.05,LA+.45)),orb:E.s(seg(t,XO-.1,LA+.3)),puls:Math.max(0,t-XO)*.55,lit:E.s(seg(t,LA-.1,LA+.3))*k3});gl.drawElements(gl.TRIANGLES,ib.length,gl.UNSIGNED_INT,0)}
   // 紙の上の位置を画面の位置へ
   const wz=s=>{let z=0;for(let i=0;i<6;i++){const dx=s[0]-pl[i*4],dy=s[1]-pl[i*4+1];z-=ms[i*2]/Math.sqrt(1+(dx*dx+dy*dy)/(ms[i*2+1]*ms[i*2+1]))}return z*wl};
   const pos={};for(const k of KS){const[x,y]=PC[k],tl=t-land(k),h=tl<0?900*(1-Math.pow(clamp(1+tl/.55),2.2)):0,bo=tl>0?26*Math.abs(Math.sin(tl*9))*Math.exp(-tl*6):0;let q=[x-F[0],y-F[1],wz([x,y])+RR[k]*1.03*Math.sin(Math.min(th/1.06,1)*Math.PI/2)+(h+bo)*k3];const c1=Math.cos(ya),s1=Math.sin(ya);q=[q[0]*c1+q[1]*s1,-q[0]*s1+q[1]*c1,q[2]];const c2=Math.cos(th),s2=Math.sin(th);q=[q[0]*zm,(q[1]*c2-q[2]*s2)*zm,(q[1]*s2+q[2]*c2)*zm];const w=1500/(1500-q[2]);pos[k]={x:960+q[0]*w,y:540+q[1]*w,s:zm*w,z:q[2]}}
-  // 金属の玉
-  const sp=new Float32Array(32),wip=new Float32Array(6);let n=0;KS.forEach((k,i)=>{if(k=='earth')return;const p=pos[k],tl=t-land(k),wb=1+(tl>0?.13*Math.sin(tl*22)*Math.exp(-tl*4.5):0),done=1-seg(t,WI+i*.05+.80,WI+i*.05+.82);const sg=mix(1.12,1,bk);sp.set([p.x,p.y,0,RR[k]*p.s*.997*sg*wb*done],4*n++);wip[i]=E.s(seg(t,WI+i*.05,WI+i*.05+.80))});
-  if(t<WI+1.2)full(MT,Ft,{t,sp,nS:n,k:4,ya:0,xa:0,D:3600,envA:t*.25,wob:0,wR:1,wC:[0,0,0],wip,hp,zm:1,foc:[960,540],lum:0},'over');
+  // 立体映像の星
+  const sp=new Float32Array(20),wip=new Float32Array(6);let n=0;KS.forEach((k,i)=>{if(k=='earth')return;const p=pos[k],tl=t-land(k),wb=1+(tl>0?.13*Math.sin(tl*22)*Math.exp(-tl*4.5):0),done=1-seg(t,WI+i*.05+.80,WI+i*.05+.82);const sg=mix(1.12,1,bk);sp.set([p.x,p.y,0,RR[k]*p.s*.997*sg*wb*done],4*n++);wip[i]=E.s(seg(t,WI+i*.05,WI+i*.05+.80))});
+  if(t<WI+1.2)full(ST,Ft,{t,sp,wip,hp,hue:HUE,glow:E.s(seg(t,XO,LA+.25))},'over');
   // 光の地球儀 → 本物の地球
   const e=pos.earth,rot=E.io(seg(t,LA+.15,BK+.75)),R=RR.earth*e.s,day=E.s(seg(t,SC+.30,SC+.72)),scan=t>SC?mix(e.x-R*1.25,e.x+R*1.3,E.s(seg(t,SC,SC+.66))):-1e4;
   net.globe(t,Ft,{ctr:[e.x,e.y],s:R,lon0:mix(156,9,rot),la0:mix(.60,.314,rot),al:1-E.s(seg(t,SC+.72,SC+1.0)),scan,arc:E.s(seg(t,AR-.1,AR))*(1-E.s(seg(t,SC+.25,SC+.70))),day,rk:1-E.s(seg(t,SC+.55,SC+1.0))});
